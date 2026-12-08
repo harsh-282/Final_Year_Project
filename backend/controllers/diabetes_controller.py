@@ -1,35 +1,186 @@
 """
 Controller for the Diabetes Prediction module.
 
-This module is intentionally independent from Heart Disease and CKD so a
-dedicated team member can implement dataset preprocessing, ensemble model
-loading, and SHAP/LIME explainability without affecting other modules.
+Loads the verified provisional final Random Forest pipeline once at module
+startup, validates incoming feature payloads in exact feature order, and
+returns predicted class labels and probabilities.
 """
 
-from utils.response import build_prediction_response, build_error_response
+import json
+import math
+from pathlib import Path
+from flask import jsonify
+import joblib
+import numpy as np
+import pandas as pd
+
+from config import PROJECT_ROOT
+from database.mongodb import save_prediction_record
+from utils.response import build_error_response
+
+# Exact fallback feature order matching the PIMA Diabetes training pipeline
+DEFAULT_FEATURE_ORDER = [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+]
+
+# Physiological columns where 0 represents an unrecorded value during training
+ZERO_AS_MISSING_COLUMNS = {
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+}
+
+DIABETES_SAVED_MODELS_DIR = (
+    Path(PROJECT_ROOT) / "machine_learning" / "diabetes" / "saved_models"
+)
+MODEL_PATH = DIABETES_SAVED_MODELS_DIR / "diabetes_final_model.joblib"
+METADATA_PATH = DIABETES_SAVED_MODELS_DIR / "diabetes_model_metadata.json"
+
+_diabetes_model = None
+_feature_order: list[str] = list(DEFAULT_FEATURE_ORDER)
+_model_algorithm: str = "Random Forest"
+_model_load_failed: bool = False
+
+
+def _load_diabetes_artifacts() -> None:
+    """
+    Load the trained Diabetes pipeline and metadata once and cache in memory.
+    Errors are recorded internally without exposing server file paths to clients.
+    """
+    global _diabetes_model, _feature_order, _model_algorithm, _model_load_failed
+
+    if _diabetes_model is not None:
+        return
+
+    try:
+        if METADATA_PATH.exists():
+            with open(METADATA_PATH, "r", encoding="utf-8") as f:
+                metadata = json.load(f)
+            meta_features = metadata.get("input_feature_names")
+            if isinstance(meta_features, list) and len(meta_features) == 8:
+                _feature_order = meta_features
+            _model_algorithm = metadata.get("selected_algorithm", "Random Forest")
+
+        if not MODEL_PATH.exists():
+            _model_load_failed = True
+            return
+
+        _diabetes_model = joblib.load(MODEL_PATH)
+        _model_load_failed = False
+    except Exception:
+        _diabetes_model = None
+        _model_load_failed = True
+
+
+# Load once when the backend imports this controller
+_load_diabetes_artifacts()
+
+
+def _validate_and_parse_features(payload: dict) -> tuple[dict | None, str | None]:
+    """
+    Validate that all eight required Diabetes features are present and numeric.
+    Returns (parsed_features_dict, error_message).
+    """
+    missing = [
+        feat
+        for feat in _feature_order
+        if feat not in payload or payload[feat] is None or str(payload[feat]).strip() == ""
+    ]
+    if missing:
+        return None, f"Missing required input feature(s): {', '.join(missing)}."
+
+    parsed = {}
+    for feat in _feature_order:
+        raw_val = payload[feat]
+        if isinstance(raw_val, bool):
+            return None, f"Field '{feat}' must be a numeric value, not a boolean."
+        try:
+            num_val = float(raw_val)
+        except (TypeError, ValueError):
+            return None, f"Field '{feat}' must be a valid numeric value."
+
+        if math.isnan(num_val) or math.isinf(num_val):
+            return None, f"Field '{feat}' must be a finite number."
+        if num_val < 0:
+            return None, f"Field '{feat}' cannot be negative."
+
+        parsed[feat] = num_val
+
+    return parsed, None
 
 
 def predict_diabetes(payload):
     """
-    Placeholder prediction handler for Diabetes.
-
-    TODO (Diabetes Module Owner):
-    1. Validate feature schema against the verified Diabetes dataset.
-    2. Apply saved preprocessing pipeline (imputation/scaling via Joblib).
-    3. Load trained ensemble model from `backend/models/diabetes/`.
-    4. Compute prediction, probability, and SHAP/LIME feature explanations.
-    5. Optionally persist prediction history via `database.mongodb.save_prediction_record`.
+    Validate Diabetes input features and run inference using the cached
+    Random Forest pipeline (`diabetes_final_model.joblib`).
     """
     if payload is None or not isinstance(payload, dict):
         return build_error_response(
             "Request body must be a valid JSON object.", status_code=400
         )
 
-    # Return standardized null-value placeholder until the ML model is trained
-    return build_prediction_response(
-        disease="diabetes",
-        prediction=None,
-        probability=None,
-        model_name=None,
-        explanation=None,
-    )
+    if _diabetes_model is None:
+        _load_diabetes_artifacts()
+    if _diabetes_model is None or _model_load_failed:
+        return build_error_response(
+            "Diabetes prediction model is currently unavailable.", status_code=503
+        )
+
+    parsed_features, validation_error = _validate_and_parse_features(payload)
+    if validation_error is not None:
+        return build_error_response(validation_error, status_code=400)
+
+    try:
+        # Match training preprocessing: convert 0 in unrecorded physiological columns to NaN
+        model_row = {
+            feat: (np.nan if feat in ZERO_AS_MISSING_COLUMNS and val == 0 else val)
+            for feat, val in parsed_features.items()
+        }
+        input_df = pd.DataFrame([model_row], columns=_feature_order)
+
+        pred_class = int(_diabetes_model.predict(input_df)[0])
+        probs = _diabetes_model.predict_proba(input_df)[0]
+
+        prob_no_diabetes = round(float(probs[0]), 4)
+        prob_diabetes = round(float(probs[1]), 4)
+        pred_label = "No Diabetes" if pred_class == 0 else "Diabetes"
+
+        response_payload = {
+            "success": True,
+            "disease": "Diabetes",
+            "prediction": pred_class,
+            "prediction_label": pred_label,
+            "probability": {
+                "no_diabetes": prob_no_diabetes,
+                "diabetes": prob_diabetes,
+            },
+            "message": "Prediction generated successfully",
+        }
+
+        # Non-blocking MongoDB history logging (silently skips if DB is offline)
+        save_prediction_record(
+            disease="diabetes",
+            input_features=parsed_features,
+            prediction_result={
+                "prediction": pred_class,
+                "probability": response_payload["probability"],
+                "model_name": _model_algorithm,
+                "explanation": None,
+            },
+        )
+
+        return jsonify(response_payload), 200
+    except Exception:
+        return build_error_response(
+            "An unexpected error occurred while generating the Diabetes prediction.",
+            status_code=500,
+        )

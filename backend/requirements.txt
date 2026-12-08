@@ -2,5 +2,7 @@ Flask>=3.0.0
 Flask-CORS>=4.0.0
 pymongo>=4.6.0
 python-dotenv>=1.0.0
-# Add joblib (and scikit-learn/xgboost/shap/lime) when integrating trained ML models in Phase 3/4.
-# See machine_learning/requirements.txt and README.md (Windows Long Path note).
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+joblib>=1.3.0

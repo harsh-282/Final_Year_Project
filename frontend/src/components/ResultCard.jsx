@@ -3,6 +3,9 @@
  * and Chronic Kidney Disease (CKD) modules.
  */
 function ResultCard({ title, result, loading, error }) {
+  const isPlaceholder =
+    result && (result.prediction === null || result.prediction === undefined);
+
   const formatValue = (value) => {
     if (value === null || value === undefined) {
       return "null (pending model integration)";
@@ -13,13 +16,25 @@ function ResultCard({ title, result, loading, error }) {
     return String(value);
   };
 
+  const formatProbability = (probability) => {
+    if (probability === null || probability === undefined) {
+      return "null (pending model integration)";
+    }
+    if (typeof probability === "object") {
+      return Object.entries(probability)
+        .map(([k, v]) => `${k}: ${(Number(v) * 100).toFixed(2)}%`)
+        .join(" | ");
+    }
+    return `${(Number(probability) * 100).toFixed(2)}%`;
+  };
+
   return (
     <section className="surface-card result-card" aria-live="polite">
       <h2>{title || "Prediction Output"}</h2>
 
       {loading && (
         <div className="result-empty">
-          Sending configurable feature payload to Flask backend...
+          Sending feature payload to Flask backend...
         </div>
       )}
 
@@ -27,18 +42,26 @@ function ResultCard({ title, result, loading, error }) {
 
       {!loading && !error && !result && (
         <div className="result-empty">
-          Submit the configurable input form to test the backend API contract
-          and inspect the standardized response payload.
+          Submit the input form to run the backend prediction API and inspect
+          the response payload.
         </div>
       )}
 
       {!loading && !error && result && (
         <div>
-          <div className="notice-banner" style={{ marginBottom: "14px" }}>
-            <strong>Placeholder API Active:</strong> ML model inference is not
-            yet attached. Values remain <code>null</code> until verified
-            ensemble models are trained and saved.
-          </div>
+          {isPlaceholder ? (
+            <div className="notice-banner" style={{ marginBottom: "14px" }}>
+              <strong>Placeholder API Active:</strong> ML model inference is not
+              yet attached. Values remain <code>null</code> until verified
+              ensemble models are trained and saved.
+            </div>
+          ) : (
+            <div className="notice-banner" style={{ marginBottom: "14px" }}>
+              <strong>Academic Research Output:</strong>{" "}
+              {result.message || "Prediction generated."} This is a prototype ML
+              prediction, not a confirmed medical diagnosis.
+            </div>
+          )}
 
           <div className="result-kv-list">
             <div className="result-kv-item">
@@ -52,27 +75,33 @@ function ResultCard({ title, result, loading, error }) {
             <div className="result-kv-item">
               <span className="result-kv-key">prediction</span>
               <span className="result-kv-val">
-                {formatValue(result.prediction)}
+                {result.prediction_label
+                  ? `${result.prediction} (${result.prediction_label})`
+                  : formatValue(result.prediction)}
               </span>
             </div>
             <div className="result-kv-item">
               <span className="result-kv-key">probability</span>
               <span className="result-kv-val">
-                {formatValue(result.probability)}
+                {formatProbability(result.probability)}
               </span>
             </div>
-            <div className="result-kv-item">
-              <span className="result-kv-key">model_name</span>
-              <span className="result-kv-val">
-                {formatValue(result.model_name)}
-              </span>
-            </div>
-            <div className="result-kv-item">
-              <span className="result-kv-key">explanation</span>
-              <span className="result-kv-val">
-                {formatValue(result.explanation)}
-              </span>
-            </div>
+            {result.model_name !== undefined && (
+              <div className="result-kv-item">
+                <span className="result-kv-key">model_name</span>
+                <span className="result-kv-val">
+                  {formatValue(result.model_name)}
+                </span>
+              </div>
+            )}
+            {result.explanation !== undefined && (
+              <div className="result-kv-item">
+                <span className="result-kv-key">explanation</span>
+                <span className="result-kv-val">
+                  {formatValue(result.explanation)}
+                </span>
+              </div>
+            )}
           </div>
 
           <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>

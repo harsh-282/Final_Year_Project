@@ -1,0 +1,373 @@
+{
+  "note": "SHAP and LIME values explain how input features contributed to each model's predicted probability; they do not establish medical causality.",
+  "explained_test_sample": {
+    "test_index": 63,
+    "actual_outcome": 1,
+    "raw_features": {
+      "Pregnancies": 4.0,
+      "Glucose": 171.0,
+      "BloodPressure": 72.0,
+      "SkinThickness": null,
+      "Insulin": null,
+      "BMI": 43.6,
+      "DiabetesPedigreeFunction": 0.479,
+      "Age": 26.0
+    },
+    "random_forest_prob_diabetes": 0.94,
+    "soft_voting_prob_diabetes": 0.9307
+  },
+  "random_forest": {
+    "shap_explainer": "TreeExplainer",
+    "global_shap_importance": [
+      {
+        "feature": "Glucose",
+        "mean_abs_shap": 0.13532
+      },
+      {
+        "feature": "BMI",
+        "mean_abs_shap": 0.07532
+      },
+      {
+        "feature": "Age",
+        "mean_abs_shap": 0.05506
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "mean_abs_shap": 0.04118
+      },
+      {
+        "feature": "Insulin",
+        "mean_abs_shap": 0.03414
+      },
+      {
+        "feature": "Pregnancies",
+        "mean_abs_shap": 0.02808
+      },
+      {
+        "feature": "SkinThickness",
+        "mean_abs_shap": 0.02063
+      },
+      {
+        "feature": "BloodPressure",
+        "mean_abs_shap": 0.01411
+      }
+    ],
+    "local_shap": {
+      "base_value": 0.34663,
+      "shap_sum_plus_base": 0.94,
+      "positive_contributions": [
+        {
+          "feature": "Glucose",
+          "raw_value": 171.0,
+          "shap_value": 0.41333,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BMI",
+          "raw_value": 43.6,
+          "shap_value": 0.12606,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Insulin",
+          "raw_value": null,
+          "shap_value": 0.03994,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BloodPressure",
+          "raw_value": 72.0,
+          "shap_value": 0.0291,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "raw_value": 0.479,
+          "shap_value": 0.01409,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "SkinThickness",
+          "raw_value": null,
+          "shap_value": 0.00862,
+          "direction": "increases_diabetes_risk"
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "Age",
+          "raw_value": 26.0,
+          "shap_value": -0.03048,
+          "direction": "decreases_diabetes_risk"
+        },
+        {
+          "feature": "Pregnancies",
+          "raw_value": 4.0,
+          "shap_value": -0.00729,
+          "direction": "decreases_diabetes_risk"
+        }
+      ],
+      "all_contributions_ranked": [
+        {
+          "feature": "Glucose",
+          "raw_value": 171.0,
+          "shap_value": 0.41333,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BMI",
+          "raw_value": 43.6,
+          "shap_value": 0.12606,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Insulin",
+          "raw_value": null,
+          "shap_value": 0.03994,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Age",
+          "raw_value": 26.0,
+          "shap_value": -0.03048,
+          "direction": "decreases_diabetes_risk"
+        },
+        {
+          "feature": "BloodPressure",
+          "raw_value": 72.0,
+          "shap_value": 0.0291,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "raw_value": 0.479,
+          "shap_value": 0.01409,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "SkinThickness",
+          "raw_value": null,
+          "shap_value": 0.00862,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Pregnancies",
+          "raw_value": 4.0,
+          "shap_value": -0.00729,
+          "direction": "decreases_diabetes_risk"
+        }
+      ]
+    },
+    "local_lime": [
+      {
+        "rule": "Glucose > 140.00",
+        "weight": 0.33418
+      },
+      {
+        "rule": "BMI > 36.50",
+        "weight": 0.12211
+      },
+      {
+        "rule": "24.00 < Age <= 29.00",
+        "weight": -0.05512
+      },
+      {
+        "rule": "120.00 < Insulin <= 125.00",
+        "weight": 0.04542
+      },
+      {
+        "rule": "25.00 < SkinThickness <= 29.00",
+        "weight": -0.02027
+      },
+      {
+        "rule": "64.00 < BloodPressure <= 72.00",
+        "weight": 0.01541
+      },
+      {
+        "rule": "3.00 < Pregnancies <= 6.00",
+        "weight": -0.01342
+      },
+      {
+        "rule": "0.38 < DiabetesPedigreeFunction <= 0.64",
+        "weight": 0.00511
+      }
+    ]
+  },
+  "soft_voting_ensemble": {
+    "shap_explainer": "KernelExplainer (50-sample background, nsamples=100)",
+    "global_shap_importance": [
+      {
+        "feature": "Glucose",
+        "mean_abs_shap": 0.15075
+      },
+      {
+        "feature": "BMI",
+        "mean_abs_shap": 0.06436
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "mean_abs_shap": 0.04073
+      },
+      {
+        "feature": "Age",
+        "mean_abs_shap": 0.03878
+      },
+      {
+        "feature": "Pregnancies",
+        "mean_abs_shap": 0.03271
+      },
+      {
+        "feature": "Insulin",
+        "mean_abs_shap": 0.01763
+      },
+      {
+        "feature": "BloodPressure",
+        "mean_abs_shap": 0.01134
+      },
+      {
+        "feature": "SkinThickness",
+        "mean_abs_shap": 0.01041
+      }
+    ],
+    "local_shap": {
+      "base_value": 0.27284,
+      "shap_sum_plus_base": 0.9307,
+      "positive_contributions": [
+        {
+          "feature": "Glucose",
+          "raw_value": 171.0,
+          "shap_value": 0.50878,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BMI",
+          "raw_value": 43.6,
+          "shap_value": 0.11267,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Insulin",
+          "raw_value": null,
+          "shap_value": 0.01721,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BloodPressure",
+          "raw_value": 72.0,
+          "shap_value": 0.01599,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "raw_value": 0.479,
+          "shap_value": 0.01593,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "SkinThickness",
+          "raw_value": null,
+          "shap_value": 0.00022,
+          "direction": "increases_diabetes_risk"
+        }
+      ],
+      "negative_contributions": [
+        {
+          "feature": "Age",
+          "raw_value": 26.0,
+          "shap_value": -0.01252,
+          "direction": "decreases_diabetes_risk"
+        },
+        {
+          "feature": "Pregnancies",
+          "raw_value": 4.0,
+          "shap_value": -0.00044,
+          "direction": "decreases_diabetes_risk"
+        }
+      ],
+      "all_contributions_ranked": [
+        {
+          "feature": "Glucose",
+          "raw_value": 171.0,
+          "shap_value": 0.50878,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BMI",
+          "raw_value": 43.6,
+          "shap_value": 0.11267,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Insulin",
+          "raw_value": null,
+          "shap_value": 0.01721,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "BloodPressure",
+          "raw_value": 72.0,
+          "shap_value": 0.01599,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "raw_value": 0.479,
+          "shap_value": 0.01593,
+          "direction": "increases_diabetes_risk"
+        },
+        {
+          "feature": "Age",
+          "raw_value": 26.0,
+          "shap_value": -0.01252,
+          "direction": "decreases_diabetes_risk"
+        },
+        {
+          "feature": "Pregnancies",
+          "raw_value": 4.0,
+          "shap_value": -0.00044,
+          "direction": "decreases_diabetes_risk"
+        },
+        {
+          "feature": "SkinThickness",
+          "raw_value": null,
+          "shap_value": 0.00022,
+          "direction": "increases_diabetes_risk"
+        }
+      ]
+    },
+    "local_lime": [
+      {
+        "rule": "Glucose > 140.00",
+        "weight": 0.40555
+      },
+      {
+        "rule": "BMI > 36.50",
+        "weight": 0.15511
+      },
+      {
+        "rule": "24.00 < Age <= 29.00",
+        "weight": -0.04453
+      },
+      {
+        "rule": "120.00 < Insulin <= 125.00",
+        "weight": 0.02273
+      },
+      {
+        "rule": "25.00 < SkinThickness <= 29.00",
+        "weight": -0.01489
+      },
+      {
+        "rule": "64.00 < BloodPressure <= 72.00",
+        "weight": 0.01141
+      },
+      {
+        "rule": "0.38 < DiabetesPedigreeFunction <= 0.64",
+        "weight": 0.0047
+      },
+      {
+        "rule": "3.00 < Pregnancies <= 6.00",
+        "weight": -0.00135
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model": "Soft Voting Ensemble (LR + RF + SVM + XGBoost)",
+  "voting": "soft",
+  "saved_pipeline": "saved_models\\diabetes_soft_voting_ensemble.joblib",
+  "cv_5fold": {
+    "accuracy_mean": 0.7752,
+    "f1_mean": 0.6463,
+    "f1_std": 0.0219,
+    "roc_auc_mean": 0.8292,
+    "brier_scores_train_cv": {
+      "lr": 0.1503,
+      "rf": 0.1623,
+      "svm": 0.1584,
+      "xgb": 0.2072,
+      "soft_voting_ensemble": 0.1584
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.7727,
+    "precision": 0.7111,
+    "recall": 0.5926,
+    "f1_score": 0.6465,
+    "roc_auc": 0.822,
+    "brier_score": 0.1663,
+    "confusion_matrix": [
+      [
+        87,
+        13
+      ],
+      [
+        22,
+        32
+      ]
+    ]
+  },
+  "per_class_report": {
+    "No Diabetes (0)": {
+      "precision": 0.7981651376146789,
+      "recall": 0.87,
+      "f1-score": 0.8325358851674641,
+      "support": 100.0
+    },
+    "Diabetes (1)": {
+      "precision": 0.7111111111111111,
+      "recall": 0.5925925925925926,
+      "f1-score": 0.6464646464646465,
+      "support": 54.0
+    },
+    "accuracy": 0.7727272727272727,
+    "macro avg": {
+      "precision": 0.754638124362895,
+      "recall": 0.7312962962962963,
+      "f1-score": 0.7395002658160553,
+      "support": 154.0
+    },
+    "weighted avg": {
+      "precision": 0.7676396997497915,
+      "recall": 0.7727272727272727,
+      "f1-score": 0.7672901261418008,
+      "support": 154.0
+    }
+  }
+}

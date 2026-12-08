@@ -62,7 +62,8 @@ a {
 
 /* Navbar */
 .navbar {
-  background-color: var(--bg-surface);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -75,6 +76,31 @@ a {
   justify-content: space-between;
   gap: 20px;
   min-height: 68px;
+}
+
+.navbar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-toggle:hover {
+  background-color: var(--bg-subtle);
 }
 
 .brand {
@@ -137,12 +163,14 @@ a {
 
 /* Hero / Page Header */
 .hero-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 65%, #e6f4f1 100%);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  padding: 32px;
+  padding: 36px 32px;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .hero-badge {
@@ -159,8 +187,9 @@ a {
 }
 
 .hero-card h1 {
-  font-size: 1.85rem;
-  line-height: 1.25;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
   margin-bottom: 12px;
   color: var(--text-primary);
 }
@@ -171,11 +200,43 @@ a {
   font-size: 0.98rem;
 }
 
-.status-strip {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 22px;
+}
+
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
   margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(219, 227, 238, 0.8);
+}
+
+.btn-refresh {
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .status-pill {
@@ -240,12 +301,29 @@ a {
   box-shadow: var(--shadow-sm);
 }
 
+.home-section {
+  margin-bottom: 32px;
+}
+
 .disease-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  gap: 18px;
+  border-top: 3px solid var(--primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.disease-card--rose {
+  border-top-color: #dc2626;
+}
+
+.disease-card--blue {
+  border-top-color: #0284c7;
+}
+
+.disease-card--teal {
+  border-top-color: var(--primary);
 }
 
 .disease-card:hover {
@@ -270,6 +348,59 @@ a {
   font-size: 0.9rem;
   background-color: var(--primary-soft);
   color: var(--primary);
+}
+
+.disease-icon--rose {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.disease-icon--blue {
+  background-color: #eff6ff;
+  color: #0284c7;
+}
+
+.disease-icon--teal {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+.disease-card-footer {
+  display: grid;
+  gap: 12px;
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.pipeline-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pipeline-step {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.pipeline-card h3 {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.pipeline-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 .module-tag {
@@ -519,7 +650,50 @@ a {
 
   .navbar-inner {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
     padding: 12px 0;
+  }
+
+  .navbar-top-row {
+    width: 100%;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-card {
+    padding: 24px 20px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }

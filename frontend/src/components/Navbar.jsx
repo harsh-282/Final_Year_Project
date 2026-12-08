@@ -1,61 +1,99 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
+const NAV_ITEMS = [
+  { to: "/", label: "Home", end: true },
+  { to: "/heart-disease", label: "Heart Disease" },
+  { to: "/diabetes", label: "Diabetes" },
+  { to: "/ckd", label: "CKD" },
+  { to: "/about", label: "About" },
+];
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <NavLink to="/" className="brand">
-          <div className="brand-mark">CDS</div>
-          <div>
-            <div className="brand-title">Clinical Decision Support</div>
-            <div className="brand-subtitle">
-              Ensemble ML Chronic Disease Framework
+        <div className="navbar-top-row">
+          <NavLink to="/" className="brand" onClick={closeMenu}>
+            <div className="brand-mark" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
             </div>
-          </div>
-        </NavLink>
+            <div>
+              <div className="brand-title">Clinical Decision Support</div>
+              <div className="brand-subtitle">
+                Ensemble ML Chronic Disease Framework
+              </div>
+            </div>
+          </NavLink>
 
-        <nav className="nav-links" aria-label="Main navigation">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            Home
-          </NavLink>
-          <NavLink
-            to="/heart-disease"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            Heart Disease
-          </NavLink>
-          <NavLink
-            to="/diabetes"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            Diabetes
-          </NavLink>
-          <NavLink
-            to="/ckd"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            CKD
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            About
-          </NavLink>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? (
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </>
+              )}
+            </svg>
+          </button>
+        </div>
+
+        <nav
+          id="primary-navigation"
+          className={`nav-links ${menuOpen ? "is-open" : ""}`}
+          aria-label="Main navigation"
+        >
+          {NAV_ITEMS.map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? "active" : ""}`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
         </nav>
       </div>
     </header>

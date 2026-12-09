@@ -1,0 +1,539 @@
+{
+  "dataset": "kidney_disease.csv",
+  "shape": {
+    "rows": 400,
+    "columns": 26
+  },
+  "column_names": [
+    "id",
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane",
+    "classification"
+  ],
+  "dtypes": {
+    "id": "int64",
+    "age": "float64",
+    "bp": "float64",
+    "sg": "float64",
+    "al": "float64",
+    "su": "float64",
+    "rbc": "object",
+    "pc": "object",
+    "pcc": "object",
+    "ba": "object",
+    "bgr": "float64",
+    "bu": "float64",
+    "sc": "float64",
+    "sod": "float64",
+    "pot": "float64",
+    "hemo": "float64",
+    "pcv": "object",
+    "wc": "object",
+    "rc": "object",
+    "htn": "object",
+    "dm": "object",
+    "cad": "object",
+    "appet": "object",
+    "pe": "object",
+    "ane": "object",
+    "classification": "object"
+  },
+  "target_column": "classification",
+  "raw_target_distribution": {
+    "'ckd'": {
+      "count": 248,
+      "percentage": 62.0
+    },
+    "'notckd'": {
+      "count": 150,
+      "percentage": 37.5
+    },
+    "'ckd\\t'": {
+      "count": 2,
+      "percentage": 0.5
+    }
+  },
+  "missing_values": [
+    {
+      "Column": "id",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "age",
+      "NaN_Count": 9,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 9,
+      "Missing_Pct (%)": 2.25
+    },
+    {
+      "Column": "bp",
+      "NaN_Count": 12,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 12,
+      "Missing_Pct (%)": 3.0
+    },
+    {
+      "Column": "sg",
+      "NaN_Count": 47,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 47,
+      "Missing_Pct (%)": 11.75
+    },
+    {
+      "Column": "al",
+      "NaN_Count": 46,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 46,
+      "Missing_Pct (%)": 11.5
+    },
+    {
+      "Column": "su",
+      "NaN_Count": 49,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 49,
+      "Missing_Pct (%)": 12.25
+    },
+    {
+      "Column": "rbc",
+      "NaN_Count": 152,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 152,
+      "Missing_Pct (%)": 38.0
+    },
+    {
+      "Column": "pc",
+      "NaN_Count": 65,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 65,
+      "Missing_Pct (%)": 16.25
+    },
+    {
+      "Column": "pcc",
+      "NaN_Count": 4,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 4,
+      "Missing_Pct (%)": 1.0
+    },
+    {
+      "Column": "ba",
+      "NaN_Count": 4,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 4,
+      "Missing_Pct (%)": 1.0
+    },
+    {
+      "Column": "bgr",
+      "NaN_Count": 44,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 44,
+      "Missing_Pct (%)": 11.0
+    },
+    {
+      "Column": "bu",
+      "NaN_Count": 19,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 19,
+      "Missing_Pct (%)": 4.75
+    },
+    {
+      "Column": "sc",
+      "NaN_Count": 17,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 17,
+      "Missing_Pct (%)": 4.25
+    },
+    {
+      "Column": "sod",
+      "NaN_Count": 87,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 87,
+      "Missing_Pct (%)": 21.75
+    },
+    {
+      "Column": "pot",
+      "NaN_Count": 88,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 88,
+      "Missing_Pct (%)": 22.0
+    },
+    {
+      "Column": "hemo",
+      "NaN_Count": 52,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 52,
+      "Missing_Pct (%)": 13.0
+    },
+    {
+      "Column": "pcv",
+      "NaN_Count": 70,
+      "Suspect_Token_Count": 1,
+      "Total_Missing": 71,
+      "Missing_Pct (%)": 17.75
+    },
+    {
+      "Column": "wc",
+      "NaN_Count": 105,
+      "Suspect_Token_Count": 1,
+      "Total_Missing": 106,
+      "Missing_Pct (%)": 26.5
+    },
+    {
+      "Column": "rc",
+      "NaN_Count": 130,
+      "Suspect_Token_Count": 1,
+      "Total_Missing": 131,
+      "Missing_Pct (%)": 32.75
+    },
+    {
+      "Column": "htn",
+      "NaN_Count": 2,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 2,
+      "Missing_Pct (%)": 0.5
+    },
+    {
+      "Column": "dm",
+      "NaN_Count": 2,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 2,
+      "Missing_Pct (%)": 0.5
+    },
+    {
+      "Column": "cad",
+      "NaN_Count": 2,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 2,
+      "Missing_Pct (%)": 0.5
+    },
+    {
+      "Column": "appet",
+      "NaN_Count": 1,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 1,
+      "Missing_Pct (%)": 0.25
+    },
+    {
+      "Column": "pe",
+      "NaN_Count": 1,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 1,
+      "Missing_Pct (%)": 0.25
+    },
+    {
+      "Column": "ane",
+      "NaN_Count": 1,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 1,
+      "Missing_Pct (%)": 0.25
+    },
+    {
+      "Column": "classification",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    }
+  ],
+  "duplicate_rows_full": 0,
+  "duplicate_rows_excluding_id": 0,
+  "features": {
+    "numeric_dtype_columns": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo"
+    ],
+    "object_dtype_columns": [
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "pcv",
+      "wc",
+      "rc",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ]
+  },
+  "descriptive_statistics_numeric": {
+    "id": {
+      "count": 400.0,
+      "mean": 199.5,
+      "std": 115.614,
+      "min": 0.0,
+      "25%": 99.75,
+      "50%": 199.5,
+      "75%": 299.25,
+      "max": 399.0
+    },
+    "age": {
+      "count": 391.0,
+      "mean": 51.483,
+      "std": 17.17,
+      "min": 2.0,
+      "25%": 42.0,
+      "50%": 55.0,
+      "75%": 64.5,
+      "max": 90.0
+    },
+    "bp": {
+      "count": 388.0,
+      "mean": 76.469,
+      "std": 13.684,
+      "min": 50.0,
+      "25%": 70.0,
+      "50%": 80.0,
+      "75%": 80.0,
+      "max": 180.0
+    },
+    "sg": {
+      "count": 353.0,
+      "mean": 1.017,
+      "std": 0.006,
+      "min": 1.005,
+      "25%": 1.01,
+      "50%": 1.02,
+      "75%": 1.02,
+      "max": 1.025
+    },
+    "al": {
+      "count": 354.0,
+      "mean": 1.017,
+      "std": 1.353,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 2.0,
+      "max": 5.0
+    },
+    "su": {
+      "count": 351.0,
+      "mean": 0.45,
+      "std": 1.099,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 5.0
+    },
+    "bgr": {
+      "count": 356.0,
+      "mean": 148.037,
+      "std": 79.282,
+      "min": 22.0,
+      "25%": 99.0,
+      "50%": 121.0,
+      "75%": 163.0,
+      "max": 490.0
+    },
+    "bu": {
+      "count": 381.0,
+      "mean": 57.426,
+      "std": 50.503,
+      "min": 1.5,
+      "25%": 27.0,
+      "50%": 42.0,
+      "75%": 66.0,
+      "max": 391.0
+    },
+    "sc": {
+      "count": 383.0,
+      "mean": 3.072,
+      "std": 5.741,
+      "min": 0.4,
+      "25%": 0.9,
+      "50%": 1.3,
+      "75%": 2.8,
+      "max": 76.0
+    },
+    "sod": {
+      "count": 313.0,
+      "mean": 137.529,
+      "std": 10.409,
+      "min": 4.5,
+      "25%": 135.0,
+      "50%": 138.0,
+      "75%": 142.0,
+      "max": 163.0
+    },
+    "pot": {
+      "count": 312.0,
+      "mean": 4.627,
+      "std": 3.194,
+      "min": 2.5,
+      "25%": 3.8,
+      "50%": 4.4,
+      "75%": 4.9,
+      "max": 47.0
+    },
+    "hemo": {
+      "count": 348.0,
+      "mean": 12.526,
+      "std": 2.913,
+      "min": 3.1,
+      "25%": 10.3,
+      "50%": 12.65,
+      "75%": 15.0,
+      "max": 17.8
+    }
+  },
+  "descriptive_statistics_categorical": {
+    "rbc": {
+      "count": 248,
+      "unique": 2,
+      "top": "normal",
+      "freq": 201
+    },
+    "pc": {
+      "count": 335,
+      "unique": 2,
+      "top": "normal",
+      "freq": 259
+    },
+    "pcc": {
+      "count": 396,
+      "unique": 2,
+      "top": "notpresent",
+      "freq": 354
+    },
+    "ba": {
+      "count": 396,
+      "unique": 2,
+      "top": "notpresent",
+      "freq": 374
+    },
+    "pcv": {
+      "count": 330,
+      "unique": 44,
+      "top": "41",
+      "freq": 21
+    },
+    "wc": {
+      "count": 295,
+      "unique": 92,
+      "top": "9800",
+      "freq": 11
+    },
+    "rc": {
+      "count": 270,
+      "unique": 49,
+      "top": "5.2",
+      "freq": 18
+    },
+    "htn": {
+      "count": 398,
+      "unique": 2,
+      "top": "no",
+      "freq": 251
+    },
+    "dm": {
+      "count": 398,
+      "unique": 5,
+      "top": "no",
+      "freq": 258
+    },
+    "cad": {
+      "count": 398,
+      "unique": 3,
+      "top": "no",
+      "freq": 362
+    },
+    "appet": {
+      "count": 399,
+      "unique": 2,
+      "top": "good",
+      "freq": 317
+    },
+    "pe": {
+      "count": 399,
+      "unique": 2,
+      "top": "no",
+      "freq": 323
+    },
+    "ane": {
+      "count": 399,
+      "unique": 2,
+      "top": "no",
+      "freq": 339
+    },
+    "classification": {
+      "count": 400,
+      "unique": 3,
+      "top": "ckd",
+      "freq": 248
+    }
+  },
+  "data_quality_issues": [
+    "Numeric column 'al' has 199 zero values (retained as observed; not assumed missing).",
+    "Numeric column 'su' has 290 zero values (retained as observed; not assumed missing).",
+    "Column 'pcv' is stored as object/string despite numeric values (non-numeric tokens: ['\\t?'], tabs: 2, whitespace: 2).",
+    "Column 'wc' is stored as object/string despite numeric values (non-numeric tokens: ['\\t?'], tabs: 3, whitespace: 3).",
+    "Column 'rc' is stored as object/string despite numeric values (non-numeric tokens: ['\\t?'], tabs: 1, whitespace: 1).",
+    "Column 'dm' raw labels=['\\tno', '\\tyes', ' yes', 'no', 'yes'] (whitespace issues: 6, tabs: 5, '?': 0).",
+    "Column 'cad' raw labels=['\\tno', 'no', 'yes'] (whitespace issues: 2, tabs: 2, '?': 0).",
+    "Column 'classification' raw labels=['ckd', 'ckd\\t', 'notckd'] (whitespace issues: 2, tabs: 2, '?': 0)."
+  ],
+  "uncertain_column_meanings": {
+    "id": "Row identifier (0..N-1), not a clinical predictor.",
+    "bp": "Blood pressure (verify whether systolic or diastolic, and unit mmHg).",
+    "sg": "Specific gravity of urine (discrete levels such as 1.005 - 1.025).",
+    "al": "Albumin level code (0-5 ordinal scale \u2014 verify exact scale).",
+    "su": "Sugar level code (0-5 ordinal scale \u2014 verify exact scale).",
+    "rbc": "Red blood cells in urine ('normal' / 'abnormal').",
+    "pc": "Pus cell in urine ('normal' / 'abnormal').",
+    "pcc": "Pus cell clumps ('present' / 'notpresent').",
+    "ba": "Bacteria ('present' / 'notpresent').",
+    "bgr": "Blood glucose random (verify unit, typically mg/dL).",
+    "bu": "Blood urea (verify unit, typically mg/dL).",
+    "sc": "Serum creatinine (verify unit, typically mg/dL).",
+    "sod": "Sodium (verify unit, typically mEq/L).",
+    "pot": "Potassium (verify unit, typically mEq/L).",
+    "hemo": "Hemoglobin (verify unit, typically gms).",
+    "pcv": "Packed cell volume (stored as object if tab/question-mark tokens exist).",
+    "wc": "White blood cell count (stored as object if tab/question-mark tokens exist).",
+    "rc": "Red blood cell count (stored as object if tab/question-mark tokens exist).",
+    "htn": "Hypertension ('yes' / 'no').",
+    "dm": "Diabetes mellitus (check for leading/trailing whitespace or tabs).",
+    "cad": "Coronary artery disease (check for leading/trailing whitespace or tabs).",
+    "appet": "Appetite ('good' / 'poor').",
+    "pe": "Pedal edema ('yes' / 'no').",
+    "ane": "Anemia ('yes' / 'no').",
+    "classification": "Target column (check for inconsistent whitespace/tab labels like 'ckd\\t')."
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "dataset": "heart_disease_cleveland.csv",
+  "shape": {
+    "rows": 303,
+    "columns": 14
+  },
+  "column_names": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+    "target"
+  ],
+  "dtypes": {
+    "age": "float64",
+    "sex": "float64",
+    "cp": "float64",
+    "trestbps": "float64",
+    "chol": "float64",
+    "fbs": "float64",
+    "restecg": "float64",
+    "thalach": "float64",
+    "exang": "float64",
+    "oldpeak": "float64",
+    "slope": "float64",
+    "ca": "float64",
+    "thal": "float64",
+    "target": "int64"
+  },
+  "target_column": "target",
+  "target_distribution": {
+    "0": {
+      "count": 164,
+      "percentage": 54.13
+    },
+    "1": {
+      "count": 139,
+      "percentage": 45.87
+    }
+  },
+  "missing_values": [
+    {
+      "Column": "age",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "sex",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "cp",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "trestbps",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "chol",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "fbs",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "restecg",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "thalach",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "exang",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "oldpeak",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "slope",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    },
+    {
+      "Column": "ca",
+      "NaN_Count": 4,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 4,
+      "Missing_Pct (%)": 1.32
+    },
+    {
+      "Column": "thal",
+      "NaN_Count": 2,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 2,
+      "Missing_Pct (%)": 0.66
+    },
+    {
+      "Column": "target",
+      "NaN_Count": 0,
+      "Suspect_Token_Count": 0,
+      "Total_Missing": 0,
+      "Missing_Pct (%)": 0.0
+    }
+  ],
+  "duplicate_rows": 0,
+  "features": {
+    "continuous_or_discrete_numeric": [
+      "age",
+      "trestbps",
+      "chol",
+      "thalach",
+      "oldpeak"
+    ],
+    "low_cardinality_numeric_codes": [
+      "sex",
+      "cp",
+      "fbs",
+      "restecg",
+      "exang",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "object_columns": []
+  },
+  "descriptive_statistics": {
+    "age": {
+      "count": 303.0,
+      "mean": 54.439,
+      "std": 9.039,
+      "min": 29.0,
+      "25%": 48.0,
+      "50%": 56.0,
+      "75%": 61.0,
+      "max": 77.0
+    },
+    "sex": {
+      "count": 303.0,
+      "mean": 0.68,
+      "std": 0.467,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "cp": {
+      "count": 303.0,
+      "mean": 3.158,
+      "std": 0.96,
+      "min": 1.0,
+      "25%": 3.0,
+      "50%": 3.0,
+      "75%": 4.0,
+      "max": 4.0
+    },
+    "trestbps": {
+      "count": 303.0,
+      "mean": 131.69,
+      "std": 17.6,
+      "min": 94.0,
+      "25%": 120.0,
+      "50%": 130.0,
+      "75%": 140.0,
+      "max": 200.0
+    },
+    "chol": {
+      "count": 303.0,
+      "mean": 246.693,
+      "std": 51.777,
+      "min": 126.0,
+      "25%": 211.0,
+      "50%": 241.0,
+      "75%": 275.0,
+      "max": 564.0
+    },
+    "fbs": {
+      "count": 303.0,
+      "mean": 0.149,
+      "std": 0.356,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    },
+    "restecg": {
+      "count": 303.0,
+      "mean": 0.99,
+      "std": 0.995,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "max": 2.0
+    },
+    "thalach": {
+      "count": 303.0,
+      "mean": 149.607,
+      "std": 22.875,
+      "min": 71.0,
+      "25%": 133.5,
+      "50%": 153.0,
+      "75%": 166.0,
+      "max": 202.0
+    },
+    "exang": {
+      "count": 303.0,
+      "mean": 0.327,
+      "std": 0.47,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "oldpeak": {
+      "count": 303.0,
+      "mean": 1.04,
+      "std": 1.161,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.8,
+      "75%": 1.6,
+      "max": 6.2
+    },
+    "slope": {
+      "count": 303.0,
+      "mean": 1.601,
+      "std": 0.616,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 2.0,
+      "max": 3.0
+    },
+    "ca": {
+      "count": 299.0,
+      "mean": 0.672,
+      "std": 0.937,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 3.0
+    },
+    "thal": {
+      "count": 301.0,
+      "mean": 4.734,
+      "std": 1.94,
+      "min": 3.0,
+      "25%": 3.0,
+      "50%": 3.0,
+      "75%": 7.0,
+      "max": 7.0
+    },
+    "target": {
+      "count": 303.0,
+      "mean": 0.459,
+      "std": 0.499,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    }
+  },
+  "data_quality_notes": [
+    "Column 'sex' has 97 zero values (retained as valid/observed; not assumed missing).",
+    "Column 'fbs' has 258 zero values (retained as valid/observed; not assumed missing).",
+    "Column 'restecg' has 151 zero values (retained as valid/observed; not assumed missing).",
+    "Column 'exang' has 204 zero values (retained as valid/observed; not assumed missing).",
+    "Column 'oldpeak' has 99 zero values (retained as valid/observed; not assumed missing).",
+    "Column 'ca' has 176 zero values (retained as valid/observed; not assumed missing)."
+  ],
+  "uncertain_column_meanings": {
+    "cp": "Chest pain type numeric code (exact category mapping 1-4 should be verified against dataset documentation).",
+    "restecg": "Resting ECG numeric code (0, 1, 2 category meanings should be verified).",
+    "slope": "Slope of peak exercise ST segment code (1, 2, 3 meanings should be verified).",
+    "ca": "Number of major vessels colored by fluoroscopy (verify valid range and any missing/unknown codes).",
+    "thal": "Thalassemia numeric code (e.g., 3, 6, 7 \u2014 verify exact clinical label mapping).",
+    "target": "Target column (verify whether 0/1 is binary presence or collapsed from UCI 0-4 severity grades)."
+  }
+}

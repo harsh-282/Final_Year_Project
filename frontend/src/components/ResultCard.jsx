@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 /**
  * Common prediction result component shared across Heart Disease, Diabetes,
  * and Chronic Kidney Disease (CKD) modules.
@@ -134,6 +136,34 @@ function ResultCard({ title, result, loading, error }) {
             Raw API Response
           </div>
           <pre className="json-preview">{JSON.stringify(result, null, 2)}</pre>
+
+          {!isPlaceholder && (
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: "10px",
+                marginTop: "14px",
+                paddingTop: "12px",
+                borderTop: "1px solid var(--border-color)",
+                fontSize: "0.84rem",
+              }}
+            >
+              <span style={{ color: "var(--text-secondary)" }}>
+                {result.saved_to_history
+                  ? "Saved to MongoDB Prediction History."
+                  : "MongoDB offline — prediction not persisted."}
+              </span>
+              <Link
+                to="/history"
+                style={{ color: "var(--primary)", fontWeight: 600 }}
+              >
+                View Prediction History →
+              </Link>
+            </div>
+          )}
         </div>
       )}
     </section>

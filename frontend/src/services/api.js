@@ -22,9 +22,16 @@ export async function fetchHealthStatus() {
 /**
  * Fetch prediction history from the backend.
  * @param {string} [disease] Optional disease key filter
+ * @param {number} [limit] Optional max number of records (1-100)
  */
-export async function fetchPredictionHistory(disease) {
-  const params = disease ? { disease } : {};
+export async function fetchPredictionHistory(disease, limit) {
+  const params = {};
+  if (disease) {
+    params.disease = disease;
+  }
+  if (limit) {
+    params.limit = limit;
+  }
   const response = await apiClient.get("/api/history", { params });
   return response.data;
 }

@@ -33,12 +33,38 @@ function ResultCard({ title, result, loading, error }) {
       <h2>{title || "Prediction Output"}</h2>
 
       {loading && (
-        <div className="result-empty">
-          Sending feature payload to Flask backend...
+        <div className="loading-state" role="status" aria-live="polite">
+          <span className="spinner spinner-dark spinner-lg" aria-hidden="true" />
+          <div>Running prediction request on Flask backend...</div>
         </div>
       )}
 
-      {!loading && error && <div className="result-error">{error}</div>}
+      {!loading && error && (
+        <div className="api-error-banner" role="alert" style={{ marginBottom: 0 }}>
+          <div className="api-error-content">
+            <svg
+              className="api-error-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <div>
+              <div className="api-error-title">API Error</div>
+              <div className="api-error-message">{error}</div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {!loading && !error && !result && (
         <div className="result-empty">

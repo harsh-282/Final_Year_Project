@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { to: "/heart-disease", label: "Heart Disease" },
   { to: "/diabetes", label: "Diabetes" },
   { to: "/ckd", label: "CKD" },
+  { to: "/history", label: "History" },
   { to: "/about", label: "About" },
 ];
 

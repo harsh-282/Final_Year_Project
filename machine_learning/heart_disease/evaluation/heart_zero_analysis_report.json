@@ -1,0 +1,247 @@
+{
+  "dataset": "heart_disease_cleveland.csv",
+  "total_rows": 303,
+  "columns": [
+    {
+      "column": "age",
+      "description": "Age in years",
+      "feature_type": "numeric",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 29.0,
+      "observed_max": 77.0,
+      "expected_range": [
+        20,
+        100
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "sex",
+      "description": "Sex (0=female, 1=male)",
+      "feature_type": "categorical_binary",
+      "zero_count": 97,
+      "zero_percentage": 32.01,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "expected_range": [
+        0,
+        1
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "cp",
+      "description": "Chest pain type (1-4)",
+      "feature_type": "categorical_nominal",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 1.0,
+      "observed_max": 4.0,
+      "expected_range": [
+        1,
+        4
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "trestbps",
+      "description": "Resting blood pressure (mmHg)",
+      "feature_type": "numeric",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 94.0,
+      "observed_max": 200.0,
+      "expected_range": [
+        70,
+        220
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "chol",
+      "description": "Serum cholesterol (mg/dL)",
+      "feature_type": "numeric",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 126.0,
+      "observed_max": 564.0,
+      "expected_range": [
+        100,
+        600
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "fbs",
+      "description": "Fasting blood sugar > 120 mg/dL (0=no, 1=yes)",
+      "feature_type": "categorical_binary",
+      "zero_count": 258,
+      "zero_percentage": 85.15,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "expected_range": [
+        0,
+        1
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "restecg",
+      "description": "Resting ECG code (0, 1, 2)",
+      "feature_type": "categorical_nominal",
+      "zero_count": 151,
+      "zero_percentage": 49.83,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 2.0,
+      "expected_range": [
+        0,
+        2
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "thalach",
+      "description": "Maximum heart rate achieved (bpm)",
+      "feature_type": "numeric",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 71.0,
+      "observed_max": 202.0,
+      "expected_range": [
+        60,
+        230
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "exang",
+      "description": "Exercise-induced angina (0=no, 1=yes)",
+      "feature_type": "categorical_binary",
+      "zero_count": 204,
+      "zero_percentage": 67.33,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "expected_range": [
+        0,
+        1
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "oldpeak",
+      "description": "ST depression induced by exercise relative to rest",
+      "feature_type": "numeric",
+      "zero_count": 99,
+      "zero_percentage": 32.67,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 6.2,
+      "expected_range": [
+        0.0,
+        10.0
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "slope",
+      "description": "Slope of peak exercise ST segment (1, 2, 3)",
+      "feature_type": "categorical_nominal",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 0,
+      "observed_min": 1.0,
+      "observed_max": 3.0,
+      "expected_range": [
+        1,
+        3
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "ca",
+      "description": "Major vessels colored by fluoroscopy (0-3)",
+      "feature_type": "ordinal_count",
+      "zero_count": 176,
+      "zero_percentage": 58.09,
+      "nan_count": 4,
+      "observed_min": 0.0,
+      "observed_max": 3.0,
+      "expected_range": [
+        0,
+        3
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    },
+    {
+      "column": "thal",
+      "description": "Thalassemia code (3=normal, 6=fixed, 7=reversible)",
+      "feature_type": "categorical_nominal",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "nan_count": 2,
+      "observed_min": 3.0,
+      "observed_max": 7.0,
+      "expected_range": [
+        3,
+        7
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "target",
+      "description": "Target class (0=no disease, 1=heart disease)",
+      "feature_type": "target",
+      "zero_count": 164,
+      "zero_percentage": 54.13,
+      "nan_count": 0,
+      "observed_min": 0.0,
+      "observed_max": 1.0,
+      "expected_range": [
+        0,
+        1
+      ],
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (do NOT replace with NaN)"
+    }
+  ],
+  "suspicious_zero_columns": [],
+  "out_of_range_columns": [],
+  "decision": "All observed zero values (sex=97, fbs=258, restecg=151, exang=204, oldpeak=99, ca=176, target=164) are valid category or measurement values. No zero values should be replaced with NaN."
+}

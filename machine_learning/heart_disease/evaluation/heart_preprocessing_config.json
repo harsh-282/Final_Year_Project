@@ -1,0 +1,78 @@
+{
+  "dataset": "heart_disease_cleveland.csv",
+  "target_column": "target",
+  "original_feature_order": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "numeric_features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+  ],
+  "ordinal_binary_features": [
+    "sex",
+    "fbs",
+    "exang",
+    "ca"
+  ],
+  "nominal_features": [
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "transformed_feature_count": 22,
+  "transformed_feature_names": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "sex",
+    "fbs",
+    "exang",
+    "ca",
+    "cp_1.0",
+    "cp_2.0",
+    "cp_3.0",
+    "cp_4.0",
+    "restecg_0.0",
+    "restecg_1.0",
+    "restecg_2.0",
+    "slope_1.0",
+    "slope_2.0",
+    "slope_3.0",
+    "thal_3.0",
+    "thal_6.0",
+    "thal_7.0"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_samples": 242,
+    "test_samples": 61,
+    "train_class_counts": {
+      "0": 131,
+      "1": 111
+    },
+    "test_class_counts": {
+      "0": 33,
+      "1": 28
+    }
+  }
+}

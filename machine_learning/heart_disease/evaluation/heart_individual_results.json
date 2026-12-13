@@ -1,0 +1,158 @@
+[
+  {
+    "Model": "Logistic Regression",
+    "CV_Acc": 0.8429,
+    "CV_Prec": 0.8589,
+    "CV_Rec": 0.7925,
+    "CV_F1": 0.8223,
+    "CV_ROC_AUC": 0.9065,
+    "Test_Acc": 0.8689,
+    "Test_Prec": 0.8125,
+    "Test_Rec": 0.9286,
+    "Test_F1": 0.8667,
+    "Test_ROC_AUC": 0.9578,
+    "Test_PR_AUC": 0.9408,
+    "Test_Brier": 0.0854,
+    "confusion_matrix": [
+      [
+        27,
+        6
+      ],
+      [
+        2,
+        26
+      ]
+    ],
+    "saved_file": "heart_logistic_regression_pipeline.joblib"
+  },
+  {
+    "Model": "Decision Tree",
+    "CV_Acc": 0.7067,
+    "CV_Prec": 0.6814,
+    "CV_Rec": 0.6842,
+    "CV_F1": 0.6813,
+    "CV_ROC_AUC": 0.7048,
+    "Test_Acc": 0.7213,
+    "Test_Prec": 0.6774,
+    "Test_Rec": 0.75,
+    "Test_F1": 0.7119,
+    "Test_ROC_AUC": 0.7235,
+    "Test_PR_AUC": 0.6228,
+    "Test_Brier": 0.2787,
+    "confusion_matrix": [
+      [
+        23,
+        10
+      ],
+      [
+        7,
+        21
+      ]
+    ],
+    "saved_file": "heart_decision_tree_pipeline.joblib"
+  },
+  {
+    "Model": "Random Forest",
+    "CV_Acc": 0.8221,
+    "CV_Prec": 0.839,
+    "CV_Rec": 0.7648,
+    "CV_F1": 0.7963,
+    "CV_ROC_AUC": 0.8864,
+    "Test_Acc": 0.9016,
+    "Test_Prec": 0.8438,
+    "Test_Rec": 0.9643,
+    "Test_F1": 0.9,
+    "Test_ROC_AUC": 0.9443,
+    "Test_PR_AUC": 0.9203,
+    "Test_Brier": 0.0998,
+    "confusion_matrix": [
+      [
+        28,
+        5
+      ],
+      [
+        1,
+        27
+      ]
+    ],
+    "saved_file": "heart_random_forest_pipeline.joblib"
+  },
+  {
+    "Model": "SVM",
+    "CV_Acc": 0.818,
+    "CV_Prec": 0.8378,
+    "CV_Rec": 0.7561,
+    "CV_F1": 0.7908,
+    "CV_ROC_AUC": 0.8866,
+    "Test_Acc": 0.918,
+    "Test_Prec": 0.871,
+    "Test_Rec": 0.9643,
+    "Test_F1": 0.9153,
+    "Test_ROC_AUC": 0.9567,
+    "Test_PR_AUC": 0.9097,
+    "Test_Brier": 0.0876,
+    "confusion_matrix": [
+      [
+        29,
+        4
+      ],
+      [
+        1,
+        27
+      ]
+    ],
+    "saved_file": "heart_svm_pipeline.joblib"
+  },
+  {
+    "Model": "KNN",
+    "CV_Acc": 0.8014,
+    "CV_Prec": 0.7969,
+    "CV_Rec": 0.7652,
+    "CV_F1": 0.7798,
+    "CV_ROC_AUC": 0.8628,
+    "Test_Acc": 0.8689,
+    "Test_Prec": 0.8125,
+    "Test_Rec": 0.9286,
+    "Test_F1": 0.8667,
+    "Test_ROC_AUC": 0.9475,
+    "Test_PR_AUC": 0.9034,
+    "Test_Brier": 0.0944,
+    "confusion_matrix": [
+      [
+        27,
+        6
+      ],
+      [
+        2,
+        26
+      ]
+    ],
+    "saved_file": "heart_knn_pipeline.joblib"
+  },
+  {
+    "Model": "XGBoost",
+    "CV_Acc": 0.7642,
+    "CV_Prec": 0.7462,
+    "CV_Rec": 0.7474,
+    "CV_F1": 0.7444,
+    "CV_ROC_AUC": 0.8623,
+    "Test_Acc": 0.8689,
+    "Test_Prec": 0.8125,
+    "Test_Rec": 0.9286,
+    "Test_F1": 0.8667,
+    "Test_ROC_AUC": 0.9221,
+    "Test_PR_AUC": 0.9001,
+    "Test_Brier": 0.1128,
+    "confusion_matrix": [
+      [
+        27,
+        6
+      ],
+      [
+        2,
+        26
+      ]
+    ],
+    "saved_file": "heart_xgboost_pipeline.joblib"
+  }
+]

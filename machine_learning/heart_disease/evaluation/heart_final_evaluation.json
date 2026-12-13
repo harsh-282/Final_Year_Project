@@ -1,0 +1,469 @@
+{
+  "selected_model_by_cv_roc_auc": "Logistic Regression",
+  "split": {
+    "train": 242,
+    "test": 61,
+    "random_state": 42
+  },
+  "models": {
+    "Logistic Regression": {
+      "best_params": {
+        "C": 0.1
+      },
+      "metrics": {
+        "Model": "Logistic Regression",
+        "CV_Acc": 0.8428,
+        "CV_F1": 0.822,
+        "CV_ROC_AUC": 0.9099,
+        "Test_Acc": 0.8689,
+        "Test_Prec": 0.8125,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8667,
+        "Test_ROC_AUC": 0.961,
+        "Test_PR_AUC": 0.9446,
+        "Test_Brier": 0.0873
+      },
+      "confusion_matrix": [
+        [
+          27,
+          6
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9310344827586207,
+          "recall": 0.8181818181818182,
+          "f1-score": 0.8709677419354839,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8125,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.8666666666666667,
+          "support": 28.0
+        },
+        "accuracy": 0.8688524590163934,
+        "macro avg": {
+          "precision": 0.8717672413793103,
+          "recall": 0.8733766233766234,
+          "f1-score": 0.8688172043010753,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8766252119841718,
+          "recall": 0.8688524590163934,
+          "f1-score": 0.8689934778776661,
+          "support": 61.0
+        }
+      }
+    },
+    "Decision Tree": {
+      "best_params": {
+        "max_depth": 3,
+        "min_samples_split": 2
+      },
+      "metrics": {
+        "Model": "Decision Tree",
+        "CV_Acc": 0.7728,
+        "CV_F1": 0.7428,
+        "CV_ROC_AUC": 0.8319,
+        "Test_Acc": 0.8689,
+        "Test_Prec": 0.8571,
+        "Test_Rec": 0.8571,
+        "Test_F1": 0.8571,
+        "Test_ROC_AUC": 0.8712,
+        "Test_PR_AUC": 0.8086,
+        "Test_Brier": 0.1328
+      },
+      "confusion_matrix": [
+        [
+          29,
+          4
+        ],
+        [
+          4,
+          24
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.8787878787878788,
+          "recall": 0.8787878787878788,
+          "f1-score": 0.8787878787878788,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.8571428571428571,
+          "support": 28.0
+        },
+        "accuracy": 0.8688524590163934,
+        "macro avg": {
+          "precision": 0.8679653679653679,
+          "recall": 0.8679653679653679,
+          "f1-score": 0.8679653679653679,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8688524590163934,
+          "recall": 0.8688524590163934,
+          "f1-score": 0.8688524590163934,
+          "support": 61.0
+        }
+      }
+    },
+    "Random Forest": {
+      "best_params": {
+        "max_depth": 4,
+        "min_samples_split": 5,
+        "n_estimators": 200
+      },
+      "metrics": {
+        "Model": "Random Forest",
+        "CV_Acc": 0.8305,
+        "CV_F1": 0.8022,
+        "CV_ROC_AUC": 0.9023,
+        "Test_Acc": 0.8852,
+        "Test_Prec": 0.8387,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8814,
+        "Test_ROC_AUC": 0.9513,
+        "Test_PR_AUC": 0.9405,
+        "Test_Brier": 0.1059
+      },
+      "confusion_matrix": [
+        [
+          28,
+          5
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8484848484848485,
+          "f1-score": 0.8888888888888888,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8387096774193549,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.8813559322033898,
+          "support": 28.0
+        },
+        "accuracy": 0.8852459016393442,
+        "macro avg": {
+          "precision": 0.886021505376344,
+          "recall": 0.8885281385281385,
+          "f1-score": 0.8851224105461393,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8898995240613432,
+          "recall": 0.8852459016393442,
+          "f1-score": 0.8854311382791517,
+          "support": 61.0
+        }
+      }
+    },
+    "SVM": {
+      "best_params": {
+        "C": 0.5,
+        "kernel": "linear"
+      },
+      "metrics": {
+        "Model": "SVM",
+        "CV_Acc": 0.8469,
+        "CV_F1": 0.8229,
+        "CV_ROC_AUC": 0.9043,
+        "Test_Acc": 0.8689,
+        "Test_Prec": 0.8125,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8667,
+        "Test_ROC_AUC": 0.9567,
+        "Test_PR_AUC": 0.9361,
+        "Test_Brier": 0.0898
+      },
+      "confusion_matrix": [
+        [
+          27,
+          6
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9310344827586207,
+          "recall": 0.8181818181818182,
+          "f1-score": 0.8709677419354839,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8125,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.8666666666666667,
+          "support": 28.0
+        },
+        "accuracy": 0.8688524590163934,
+        "macro avg": {
+          "precision": 0.8717672413793103,
+          "recall": 0.8733766233766234,
+          "f1-score": 0.8688172043010753,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8766252119841718,
+          "recall": 0.8688524590163934,
+          "f1-score": 0.8689934778776661,
+          "support": 61.0
+        }
+      }
+    },
+    "KNN": {
+      "best_params": {
+        "n_neighbors": 15,
+        "weights": "distance"
+      },
+      "metrics": {
+        "Model": "KNN",
+        "CV_Acc": 0.8223,
+        "CV_F1": 0.7961,
+        "CV_ROC_AUC": 0.8887,
+        "Test_Acc": 0.9016,
+        "Test_Prec": 0.8667,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8966,
+        "Test_ROC_AUC": 0.9665,
+        "Test_PR_AUC": 0.9407,
+        "Test_Brier": 0.0811
+      },
+      "confusion_matrix": [
+        [
+          29,
+          4
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9354838709677419,
+          "recall": 0.8787878787878788,
+          "f1-score": 0.90625,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8666666666666667,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.896551724137931,
+          "support": 28.0
+        },
+        "accuracy": 0.9016393442622951,
+        "macro avg": {
+          "precision": 0.9010752688172043,
+          "recall": 0.9036796536796536,
+          "f1-score": 0.9014008620689655,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.9038956460426582,
+          "recall": 0.9016393442622951,
+          "f1-score": 0.9017983323911815,
+          "support": 61.0
+        }
+      }
+    },
+    "XGBoost": {
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 50
+      },
+      "metrics": {
+        "Model": "XGBoost",
+        "CV_Acc": 0.8304,
+        "CV_F1": 0.8091,
+        "CV_ROC_AUC": 0.8864,
+        "Test_Acc": 0.8852,
+        "Test_Prec": 0.8621,
+        "Test_Rec": 0.8929,
+        "Test_F1": 0.8772,
+        "Test_ROC_AUC": 0.9491,
+        "Test_PR_AUC": 0.9482,
+        "Test_Brier": 0.1039
+      },
+      "confusion_matrix": [
+        [
+          29,
+          4
+        ],
+        [
+          3,
+          25
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.90625,
+          "recall": 0.8787878787878788,
+          "f1-score": 0.8923076923076924,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8620689655172413,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.8771929824561403,
+          "support": 28.0
+        },
+        "accuracy": 0.8852459016393442,
+        "macro avg": {
+          "precision": 0.8841594827586207,
+          "recall": 0.8858225108225108,
+          "f1-score": 0.8847503373819163,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.88597018089316,
+          "recall": 0.8852459016393442,
+          "f1-score": 0.8853697927037013,
+          "support": 61.0
+        }
+      }
+    },
+    "Soft Voting (Tuned)": {
+      "best_params": {
+        "estimators": [
+          "lr",
+          "rf",
+          "svm",
+          "xgb"
+        ],
+        "voting": "soft"
+      },
+      "metrics": {
+        "Model": "Soft Voting (Tuned)",
+        "CV_Acc": 0.8305,
+        "CV_F1": 0.8022,
+        "CV_ROC_AUC": 0.9068,
+        "Test_Acc": 0.8852,
+        "Test_Prec": 0.8387,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8814,
+        "Test_ROC_AUC": 0.961,
+        "Test_PR_AUC": 0.9523,
+        "Test_Brier": 0.0924
+      },
+      "confusion_matrix": [
+        [
+          28,
+          5
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8484848484848485,
+          "f1-score": 0.8888888888888888,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8387096774193549,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.8813559322033898,
+          "support": 28.0
+        },
+        "accuracy": 0.8852459016393442,
+        "macro avg": {
+          "precision": 0.886021505376344,
+          "recall": 0.8885281385281385,
+          "f1-score": 0.8851224105461393,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8898995240613432,
+          "recall": 0.8852459016393442,
+          "f1-score": 0.8854311382791517,
+          "support": 61.0
+        }
+      }
+    },
+    "Stacking (Tuned)": {
+      "best_params": {
+        "estimators": [
+          "lr",
+          "rf",
+          "svm",
+          "xgb"
+        ],
+        "meta_learner": "LogisticRegression"
+      },
+      "metrics": {
+        "Model": "Stacking (Tuned)",
+        "CV_Acc": 0.8346,
+        "CV_F1": 0.8111,
+        "CV_ROC_AUC": 0.9061,
+        "Test_Acc": 0.8852,
+        "Test_Prec": 0.8387,
+        "Test_Rec": 0.9286,
+        "Test_F1": 0.8814,
+        "Test_ROC_AUC": 0.9665,
+        "Test_PR_AUC": 0.9597,
+        "Test_Brier": 0.084
+      },
+      "confusion_matrix": [
+        [
+          28,
+          5
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "classification_report": {
+        "No Heart Disease (0)": {
+          "precision": 0.9333333333333333,
+          "recall": 0.8484848484848485,
+          "f1-score": 0.8888888888888888,
+          "support": 33.0
+        },
+        "Heart Disease (1)": {
+          "precision": 0.8387096774193549,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.8813559322033898,
+          "support": 28.0
+        },
+        "accuracy": 0.8852459016393442,
+        "macro avg": {
+          "precision": 0.886021505376344,
+          "recall": 0.8885281385281385,
+          "f1-score": 0.8851224105461393,
+          "support": 61.0
+        },
+        "weighted avg": {
+          "precision": 0.8898995240613432,
+          "recall": 0.8852459016393442,
+          "f1-score": 0.8854311382791517,
+          "support": 61.0
+        }
+      }
+    }
+  }
+}

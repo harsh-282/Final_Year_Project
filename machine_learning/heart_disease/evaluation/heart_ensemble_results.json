@@ -1,0 +1,54 @@
+[
+  {
+    "Model": "Soft Voting Ensemble",
+    "CV_Acc": 0.8097,
+    "CV_Prec": 0.8225,
+    "CV_Rec": 0.7561,
+    "CV_F1": 0.7841,
+    "CV_ROC_AUC": 0.8941,
+    "Test_Acc": 0.9016,
+    "Test_Prec": 0.8438,
+    "Test_Rec": 0.9643,
+    "Test_F1": 0.9,
+    "Test_ROC_AUC": 0.9491,
+    "Test_PR_AUC": 0.9029,
+    "Test_Brier": 0.0855,
+    "confusion_matrix": [
+      [
+        28,
+        5
+      ],
+      [
+        1,
+        27
+      ]
+    ],
+    "saved_file": "heart_soft_voting_ensemble.joblib"
+  },
+  {
+    "Model": "Stacking Ensemble",
+    "CV_Acc": 0.8264,
+    "CV_Prec": 0.8373,
+    "CV_Rec": 0.783,
+    "CV_F1": 0.8046,
+    "CV_ROC_AUC": 0.899,
+    "Test_Acc": 0.8852,
+    "Test_Prec": 0.8182,
+    "Test_Rec": 0.9643,
+    "Test_F1": 0.8852,
+    "Test_ROC_AUC": 0.9535,
+    "Test_PR_AUC": 0.9066,
+    "Test_Brier": 0.0844,
+    "confusion_matrix": [
+      [
+        27,
+        6
+      ],
+      [
+        1,
+        27
+      ]
+    ],
+    "saved_file": "heart_stacking_ensemble.joblib"
+  }
+]

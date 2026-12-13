@@ -1,0 +1,219 @@
+{
+  "note": "Model explanations reflect feature influence on model output, not medical causation.",
+  "selected_model": "Logistic Regression (C=0.1, Tuned)",
+  "shap_explainer": "LinearExplainer (log-odds space)",
+  "explained_test_sample": {
+    "test_index": 41,
+    "actual_target": 1,
+    "predicted_prob_heart_disease": 0.987,
+    "raw_features": {
+      "age": 58.0,
+      "sex": 1.0,
+      "cp": 4.0,
+      "trestbps": 128.0,
+      "chol": 216.0,
+      "fbs": 0.0,
+      "restecg": 2.0,
+      "thalach": 131.0,
+      "exang": 1.0,
+      "oldpeak": 2.2,
+      "slope": 2.0,
+      "ca": 3.0,
+      "thal": 7.0
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "ca",
+      "mean_abs_shap": 0.73796
+    },
+    {
+      "feature": "sex",
+      "mean_abs_shap": 0.46169
+    },
+    {
+      "feature": "exang",
+      "mean_abs_shap": 0.30456
+    },
+    {
+      "feature": "thalach",
+      "mean_abs_shap": 0.26753
+    },
+    {
+      "feature": "cp_4.0",
+      "mean_abs_shap": 0.25855
+    },
+    {
+      "feature": "thal_7.0",
+      "mean_abs_shap": 0.22792
+    },
+    {
+      "feature": "thal_3.0",
+      "mean_abs_shap": 0.22106
+    },
+    {
+      "feature": "oldpeak",
+      "mean_abs_shap": 0.21072
+    },
+    {
+      "feature": "slope_2.0",
+      "mean_abs_shap": 0.15304
+    },
+    {
+      "feature": "slope_1.0",
+      "mean_abs_shap": 0.13157
+    },
+    {
+      "feature": "trestbps",
+      "mean_abs_shap": 0.12755
+    },
+    {
+      "feature": "cp_3.0",
+      "mean_abs_shap": 0.11844
+    },
+    {
+      "feature": "chol",
+      "mean_abs_shap": 0.10298
+    },
+    {
+      "feature": "restecg_2.0",
+      "mean_abs_shap": 0.06977
+    },
+    {
+      "feature": "restecg_0.0",
+      "mean_abs_shap": 0.06183
+    },
+    {
+      "feature": "fbs",
+      "mean_abs_shap": 0.04708
+    },
+    {
+      "feature": "cp_1.0",
+      "mean_abs_shap": 0.02029
+    },
+    {
+      "feature": "cp_2.0",
+      "mean_abs_shap": 0.01425
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.00941
+    },
+    {
+      "feature": "slope_3.0",
+      "mean_abs_shap": 0.00567
+    },
+    {
+      "feature": "thal_6.0",
+      "mean_abs_shap": 0.00429
+    },
+    {
+      "feature": "restecg_1.0",
+      "mean_abs_shap": 0.00099
+    }
+  ],
+  "local_shap_top12": [
+    {
+      "feature": "ca",
+      "shap_value": 1.98181,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "exang",
+      "shap_value": 0.47279,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "sex",
+      "shap_value": 0.34511,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "thalach",
+      "shap_value": 0.27913,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "cp_4.0",
+      "shap_value": 0.27597,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "thal_7.0",
+      "shap_value": 0.27038,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "oldpeak",
+      "shap_value": 0.25299,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "thal_3.0",
+      "shap_value": 0.23969,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "slope_2.0",
+      "shap_value": 0.17486,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "slope_1.0",
+      "shap_value": 0.13603,
+      "direction": "increases_heart_disease_risk"
+    },
+    {
+      "feature": "chol",
+      "shap_value": -0.09455,
+      "direction": "decreases_heart_disease_risk"
+    },
+    {
+      "feature": "cp_3.0",
+      "shap_value": 0.07998,
+      "direction": "increases_heart_disease_risk"
+    }
+  ],
+  "local_lime_top10": [
+    {
+      "rule": "ca > 1.00",
+      "weight": 0.32857
+    },
+    {
+      "rule": "0.00 < sex <= 1.00",
+      "weight": 0.20322
+    },
+    {
+      "rule": "0.00 < exang <= 1.00",
+      "weight": 0.13792
+    },
+    {
+      "rule": "thalach <= 134.50",
+      "weight": 0.13676
+    },
+    {
+      "rule": "oldpeak > 1.60",
+      "weight": 0.09349
+    },
+    {
+      "rule": "fbs <= 0.00",
+      "weight": 0.04207
+    },
+    {
+      "rule": "0.00 < restecg <= 2.00",
+      "weight": 0.02495
+    },
+    {
+      "rule": "120.00 < trestbps <= 130.00",
+      "weight": -0.0163
+    },
+    {
+      "rule": "212.00 < chol <= 244.50",
+      "weight": -0.0084
+    },
+    {
+      "rule": "3.00 < cp <= 4.00",
+      "weight": 0.00336
+    }
+  ]
+}

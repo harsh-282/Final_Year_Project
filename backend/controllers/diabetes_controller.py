@@ -14,7 +14,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from config import PROJECT_ROOT
+from config import BACKEND_DIR, PROJECT_ROOT
 from database.mongodb import save_prediction_record
 from utils.response import build_error_response
 
@@ -42,7 +42,13 @@ ZERO_AS_MISSING_COLUMNS = {
 DIABETES_SAVED_MODELS_DIR = (
     Path(PROJECT_ROOT) / "machine_learning" / "diabetes" / "saved_models"
 )
-MODEL_PATH = DIABETES_SAVED_MODELS_DIR / "diabetes_final_model.joblib"
+BACKEND_DIABETES_MODELS_DIR = Path(BACKEND_DIR) / "models" / "diabetes"
+MODEL_CANDIDATE_PATHS = [
+    DIABETES_SAVED_MODELS_DIR / "diabetes_final_model.joblib",
+    DIABETES_SAVED_MODELS_DIR / "diabetes_model.joblib",
+    BACKEND_DIABETES_MODELS_DIR / "diabetes_final_model.joblib",
+    BACKEND_DIABETES_MODELS_DIR / "diabetes_model.joblib",
+]
 METADATA_PATH = DIABETES_SAVED_MODELS_DIR / "diabetes_model_metadata.json"
 
 _diabetes_model = None
@@ -70,11 +76,12 @@ def _load_diabetes_artifacts() -> None:
                 _feature_order = meta_features
             _model_algorithm = metadata.get("selected_algorithm", "Random Forest")
 
-        if not MODEL_PATH.exists():
+        model_path = next((p for p in MODEL_CANDIDATE_PATHS if p.exists()), None)
+        if model_path is None:
             _model_load_failed = True
             return
 
-        _diabetes_model = joblib.load(MODEL_PATH)
+        _diabetes_model = joblib.load(model_path)
         _model_load_failed = False
     except Exception:
         _diabetes_model = None
@@ -163,11 +170,13 @@ def predict_diabetes(payload):
                 "no_diabetes": prob_no_diabetes,
                 "diabetes": prob_diabetes,
             },
+            "model_name": _model_algorithm,
+            "explanation": None,
             "message": "Prediction generated successfully",
         }
 
         # Non-blocking MongoDB history logging (silently skips if DB is offline)
-        save_prediction_record(
+        record_id = save_prediction_record(
             disease="diabetes",
             input_features=parsed_features,
             prediction_result={
@@ -177,6 +186,7 @@ def predict_diabetes(payload):
                 "explanation": None,
             },
         )
+        response_payload["saved_to_history"] = record_id is not None
 
         return jsonify(response_payload), 200
     except Exception:

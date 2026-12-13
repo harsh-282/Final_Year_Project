@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import HeartDisease from "./pages/HeartDisease";
 import Diabetes from "./pages/Diabetes";
 import CKD from "./pages/CKD";
+import History from "./pages/History";
 import About from "./pages/About";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
             <Route path="/heart-disease" element={<HeartDisease />} />
             <Route path="/diabetes" element={<Diabetes />} />
             <Route path="/ckd" element={<CKD />} />
+            <Route path="/history" element={<History />} />
             <Route path="/about" element={<About />} />
           </Routes>
         </main>

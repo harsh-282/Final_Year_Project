@@ -17,6 +17,7 @@ import pandas as pd
 from config import BACKEND_DIR, PROJECT_ROOT
 from database.mongodb import save_prediction_record
 from utils.response import build_error_response
+from utils.xai import compute_local_explanation
 
 # Exact fallback feature order matching the PIMA Diabetes training pipeline
 DEFAULT_FEATURE_ORDER = [
@@ -161,6 +162,14 @@ def predict_diabetes(payload):
         prob_diabetes = round(float(probs[1]), 4)
         pred_label = "No Diabetes" if pred_class == 0 else "Diabetes"
 
+        xai_method = str(payload.get("xai_method", "SHAP")).strip().upper()
+        if xai_method not in ("SHAP", "LIME"):
+            xai_method = "SHAP"
+
+        explanation = compute_local_explanation(
+            "diabetes", parsed_features, method=xai_method, top_k=6
+        )
+
         response_payload = {
             "success": True,
             "disease": "Diabetes",
@@ -171,7 +180,7 @@ def predict_diabetes(payload):
                 "diabetes": prob_diabetes,
             },
             "model_name": _model_algorithm,
-            "explanation": None,
+            "explanation": explanation,
             "message": "Prediction generated successfully",
         }
 
@@ -183,7 +192,7 @@ def predict_diabetes(payload):
                 "prediction": pred_class,
                 "probability": response_payload["probability"],
                 "model_name": _model_algorithm,
-                "explanation": None,
+                "explanation": explanation,
             },
         )
         response_payload["saved_to_history"] = record_id is not None

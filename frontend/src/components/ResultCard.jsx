@@ -1,5 +1,38 @@
 import { Link } from "react-router-dom";
 
+function getPositiveRiskPercent(result) {
+  if (!result || result.probability === null || result.probability === undefined) {
+    return null;
+  }
+  const prob = result.probability;
+  if (typeof prob === "number") {
+    return Math.round(prob * 1000) / 10;
+  }
+  if (typeof prob === "object") {
+    const positiveKey = Object.keys(prob).find(
+      (k) => !k.startsWith("no_") && !k.startsWith("not_")
+    );
+    const val = positiveKey ? prob[positiveKey] : Object.values(prob)[0];
+    if (val !== undefined && val !== null) {
+      return Math.round(Number(val) * 1000) / 10;
+    }
+  }
+  return null;
+}
+
+function getRiskLevelClass(percent) {
+  if (percent >= 65) return "is-high";
+  if (percent >= 35) return "is-medium";
+  return "is-low";
+}
+
+function getExplanationFeatures(explanation) {
+  if (!explanation || typeof explanation !== "object") return [];
+  if (Array.isArray(explanation.features)) return explanation.features;
+  if (Array.isArray(explanation.top_features)) return explanation.top_features;
+  return [];
+}
+
 /**
  * Common prediction result component shared across Heart Disease, Diabetes,
  * and Chronic Kidney Disease (CKD) modules.
@@ -7,6 +40,9 @@ import { Link } from "react-router-dom";
 function ResultCard({ title, result, loading, error }) {
   const isPlaceholder =
     result && (result.prediction === null || result.prediction === undefined);
+
+  const riskPercent = getPositiveRiskPercent(result);
+  const xaiFeatures = getExplanationFeatures(result?.explanation);
 
   const formatValue = (value) => {
     if (value === null || value === undefined) {
@@ -91,11 +127,22 @@ function ResultCard({ title, result, loading, error }) {
             </div>
           )}
 
-          <div className="result-kv-list">
-            <div className="result-kv-item">
-              <span className="result-kv-key">success</span>
-              <span className="result-kv-val">{String(result.success)}</span>
+          {!isPlaceholder && riskPercent !== null && (
+            <div className="risk-meter">
+              <div className="risk-meter-header">
+                <strong>Positive Class Risk Probability</strong>
+                <span style={{ fontWeight: 700 }}>{riskPercent.toFixed(1)}%</span>
+              </div>
+              <div className="risk-meter-track">
+                <div
+                  className={`risk-meter-fill ${getRiskLevelClass(riskPercent)}`}
+                  style={{ width: `${Math.min(100, Math.max(0, riskPercent))}%` }}
+                />
+              </div>
             </div>
+          )}
+
+          <div className="result-kv-list">
             <div className="result-kv-item">
               <span className="result-kv-key">disease</span>
               <span className="result-kv-val">{formatValue(result.disease)}</span>
@@ -122,15 +169,48 @@ function ResultCard({ title, result, loading, error }) {
                 </span>
               </div>
             )}
-            {result.explanation !== undefined && (
-              <div className="result-kv-item">
-                <span className="result-kv-key">explanation</span>
-                <span className="result-kv-val">
-                  {formatValue(result.explanation)}
+          </div>
+
+          {xaiFeatures.length > 0 && (
+            <div className="xai-section">
+              <div className="xai-header">
+                <span className="xai-title">Top Feature Contributions</span>
+                <span className="badge badge-disease">
+                  {result.explanation?.method || "XAI"}
                 </span>
               </div>
-            )}
-          </div>
+              <div className="xai-cards">
+                {xaiFeatures.map((item, idx) => {
+                  const rawScore =
+                    item.contribution !== undefined
+                      ? Number(item.contribution)
+                      : Number(item.impact ?? 0);
+                  const isPositive =
+                    item.direction === "positive" || rawScore >= 0;
+                  const sign = rawScore >= 0 ? "+" : "";
+
+                  return (
+                    <div key={`${item.feature}-${idx}`} className="xai-card">
+                      <div>
+                        <div className="xai-feature-name">{item.feature}</div>
+                        <div className="xai-feature-val">
+                          Input: {String(item.value)}
+                        </div>
+                      </div>
+                      <span
+                        className={`xai-impact ${
+                          isPositive ? "is-positive" : "is-negative"
+                        }`}
+                      >
+                        {sign}
+                        {rawScore.toFixed(4)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
             Raw API Response

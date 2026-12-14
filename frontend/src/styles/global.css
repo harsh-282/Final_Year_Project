@@ -919,6 +919,119 @@ a {
   color: #78350f;
 }
 
+/* Risk Probability Bar & XAI Cards */
+.risk-meter {
+  margin: 14px 0 18px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.risk-meter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.risk-meter-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.risk-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.risk-meter-fill.is-low {
+  background-color: var(--primary);
+}
+
+.risk-meter-fill.is-medium {
+  background-color: #d97706;
+}
+
+.risk-meter-fill.is-high {
+  background-color: var(--danger);
+}
+
+.xai-section {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: #fafcff;
+}
+
+.xai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.xai-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.xai-cards {
+  display: grid;
+  gap: 8px;
+}
+
+.xai-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  font-size: 0.84rem;
+}
+
+.xai-feature-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.xai-feature-val {
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.xai-impact {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.xai-impact.is-positive {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.xai-impact.is-negative {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
 @media (max-width: 900px) {
   .module-layout {
     grid-template-columns: 1fr;

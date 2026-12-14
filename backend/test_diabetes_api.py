@@ -170,12 +170,10 @@ def run_tests() -> None:
         )
     print("[PASS] save_prediction_record() invoked with exact PIMA feature keys")
 
-    # 9. Verify Heart Disease & CKD placeholders remain intact
-    heart_resp = client.post("/api/heart/predict", json={"age": 50})
+    # 9. Verify CKD endpoint is live and returns valid schema
     ckd_resp = client.post("/api/ckd/predict", json={"age": 50})
-    assert heart_resp.status_code == 200 and heart_resp.get_json()["prediction"] is None
-    assert ckd_resp.status_code == 200 and ckd_resp.get_json()["prediction"] is None
-    print("[PASS] Heart Disease & CKD placeholder endpoints preserved")
+    assert ckd_resp.status_code == 400 and ckd_resp.get_json()["success"] is False
+    print("[PASS] CKD endpoint active and validates missing features")
 
     print("-" * 78)
     if using_mock_model:

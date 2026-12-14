@@ -1,0 +1,716 @@
+{
+  "diabetes": {
+    "shap_example": {
+      "disease": "diabetes",
+      "model_name": "Random Forest",
+      "prediction": {
+        "class": 1,
+        "label": "Diabetes",
+        "probability": 0.84
+      },
+      "explanation": {
+        "method": "SHAP",
+        "type": "local",
+        "features": [
+          {
+            "feature": "Glucose",
+            "value": 168.0,
+            "contribution": 0.28656,
+            "direction": "positive"
+          },
+          {
+            "feature": "Age",
+            "value": 50.0,
+            "contribution": 0.05542,
+            "direction": "positive"
+          },
+          {
+            "feature": "Insulin",
+            "value": 190.0,
+            "contribution": 0.04284,
+            "direction": "positive"
+          },
+          {
+            "feature": "DiabetesPedigreeFunction",
+            "value": 0.627,
+            "contribution": 0.04043,
+            "direction": "positive"
+          },
+          {
+            "feature": "BMI",
+            "value": 34.8,
+            "contribution": 0.03781,
+            "direction": "positive"
+          },
+          {
+            "feature": "SkinThickness",
+            "value": 35.0,
+            "contribution": 0.03713,
+            "direction": "positive"
+          },
+          {
+            "feature": "Pregnancies",
+            "value": 6.0,
+            "contribution": -0.02507,
+            "direction": "negative"
+          },
+          {
+            "feature": "BloodPressure",
+            "value": 74.0,
+            "contribution": 0.01826,
+            "direction": "positive"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "Glucose",
+          "importance": 0.13532
+        },
+        {
+          "feature": "BMI",
+          "importance": 0.07532
+        },
+        {
+          "feature": "Age",
+          "importance": 0.05506
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "importance": 0.04118
+        },
+        {
+          "feature": "Insulin",
+          "importance": 0.03414
+        },
+        {
+          "feature": "Pregnancies",
+          "importance": 0.02808
+        },
+        {
+          "feature": "SkinThickness",
+          "importance": 0.02063
+        },
+        {
+          "feature": "BloodPressure",
+          "importance": 0.01411
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "lime_example": {
+      "disease": "diabetes",
+      "model_name": "Random Forest",
+      "prediction": {
+        "class": 1,
+        "label": "Diabetes",
+        "probability": 0.84
+      },
+      "explanation": {
+        "method": "LIME",
+        "type": "local",
+        "features": [
+          {
+            "feature": "Glucose > 140.00",
+            "value": 168.0,
+            "contribution": 0.29858,
+            "direction": "positive"
+          },
+          {
+            "feature": "Age > 41.00",
+            "value": 50.0,
+            "contribution": 0.09866,
+            "direction": "positive"
+          },
+          {
+            "feature": "SkinThickness > 32.00",
+            "value": 35.0,
+            "contribution": 0.06295,
+            "direction": "positive"
+          },
+          {
+            "feature": "Insulin > 130.00",
+            "value": 190.0,
+            "contribution": 0.03303,
+            "direction": "positive"
+          },
+          {
+            "feature": "72.00 < BloodPressure <= 80.00",
+            "value": 74.0,
+            "contribution": 0.00345,
+            "direction": "positive"
+          },
+          {
+            "feature": "0.38 < DiabetesPedigreeFunction <= 0.64",
+            "value": 0.627,
+            "contribution": 0.00211,
+            "direction": "positive"
+          },
+          {
+            "feature": "3.00 < Pregnancies <= 6.00",
+            "value": 6.0,
+            "contribution": -0.00186,
+            "direction": "negative"
+          },
+          {
+            "feature": "32.40 < BMI <= 36.50",
+            "value": 34.8,
+            "contribution": -0.00137,
+            "direction": "negative"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "Glucose",
+          "importance": 0.13532
+        },
+        {
+          "feature": "BMI",
+          "importance": 0.07532
+        },
+        {
+          "feature": "Age",
+          "importance": 0.05506
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "importance": 0.04118
+        },
+        {
+          "feature": "Insulin",
+          "importance": 0.03414
+        },
+        {
+          "feature": "Pregnancies",
+          "importance": 0.02808
+        },
+        {
+          "feature": "SkinThickness",
+          "importance": 0.02063
+        },
+        {
+          "feature": "BloodPressure",
+          "importance": 0.01411
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "history_record_example": {
+      "disease": "diabetes",
+      "model_name": "Random Forest",
+      "prediction": 1,
+      "probability": 0.84,
+      "explanation_method": "SHAP",
+      "top_features": [
+        {
+          "feature": "Glucose",
+          "value": 168.0,
+          "contribution": 0.28656,
+          "direction": "positive"
+        },
+        {
+          "feature": "Age",
+          "value": 50.0,
+          "contribution": 0.05542,
+          "direction": "positive"
+        },
+        {
+          "feature": "Insulin",
+          "value": 190.0,
+          "contribution": 0.04284,
+          "direction": "positive"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "value": 0.627,
+          "contribution": 0.04043,
+          "direction": "positive"
+        },
+        {
+          "feature": "BMI",
+          "value": 34.8,
+          "contribution": 0.03781,
+          "direction": "positive"
+        }
+      ],
+      "created_at": "2026-12-13T17:14:30.572208+00:00"
+    }
+  },
+  "heart_disease": {
+    "shap_example": {
+      "disease": "heart_disease",
+      "model_name": "Logistic Regression (C=0.1)",
+      "prediction": {
+        "class": 1,
+        "label": "Heart Disease",
+        "probability": 0.9818
+      },
+      "explanation": {
+        "method": "SHAP",
+        "type": "local",
+        "features": [
+          {
+            "feature": "ca",
+            "value": 2.0,
+            "contribution": 1.17291,
+            "direction": "positive"
+          },
+          {
+            "feature": "exang",
+            "value": 1.0,
+            "contribution": 0.47279,
+            "direction": "positive"
+          },
+          {
+            "feature": "thalach",
+            "value": 125.0,
+            "contribution": 0.36275,
+            "direction": "positive"
+          },
+          {
+            "feature": "sex",
+            "value": 1.0,
+            "contribution": 0.34511,
+            "direction": "positive"
+          },
+          {
+            "feature": "oldpeak",
+            "value": 2.4,
+            "contribution": 0.2911,
+            "direction": "positive"
+          },
+          {
+            "feature": "cp_4.0",
+            "value": 4.0,
+            "contribution": 0.27597,
+            "direction": "positive"
+          },
+          {
+            "feature": "thal_7.0",
+            "value": 7.0,
+            "contribution": 0.27038,
+            "direction": "positive"
+          },
+          {
+            "feature": "thal_3.0",
+            "value": 7.0,
+            "contribution": 0.23969,
+            "direction": "positive"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "ca",
+          "importance": 0.73796
+        },
+        {
+          "feature": "sex",
+          "importance": 0.46169
+        },
+        {
+          "feature": "exang",
+          "importance": 0.30456
+        },
+        {
+          "feature": "thalach",
+          "importance": 0.26753
+        },
+        {
+          "feature": "cp_4.0",
+          "importance": 0.25855
+        },
+        {
+          "feature": "thal_7.0",
+          "importance": 0.22792
+        },
+        {
+          "feature": "thal_3.0",
+          "importance": 0.22106
+        },
+        {
+          "feature": "oldpeak",
+          "importance": 0.21072
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "lime_example": {
+      "disease": "heart_disease",
+      "model_name": "Logistic Regression (C=0.1)",
+      "prediction": {
+        "class": 1,
+        "label": "Heart Disease",
+        "probability": 0.9818
+      },
+      "explanation": {
+        "method": "LIME",
+        "type": "local",
+        "features": [
+          {
+            "feature": "ca > 1.00",
+            "value": 2.0,
+            "contribution": 0.329,
+            "direction": "positive"
+          },
+          {
+            "feature": "0.00 < sex <= 1.00",
+            "value": 1.0,
+            "contribution": 0.21044,
+            "direction": "positive"
+          },
+          {
+            "feature": "0.00 < exang <= 1.00",
+            "value": 1.0,
+            "contribution": 0.13295,
+            "direction": "positive"
+          },
+          {
+            "feature": "thalach <= 134.50",
+            "value": 125.0,
+            "contribution": 0.11746,
+            "direction": "positive"
+          },
+          {
+            "feature": "oldpeak > 1.60",
+            "value": 2.4,
+            "contribution": 0.08642,
+            "direction": "positive"
+          },
+          {
+            "feature": "trestbps > 140.00",
+            "value": 148.0,
+            "contribution": 0.07478,
+            "direction": "positive"
+          },
+          {
+            "feature": "fbs <= 0.00",
+            "value": 0.0,
+            "contribution": 0.03424,
+            "direction": "positive"
+          },
+          {
+            "feature": "0.00 < restecg <= 2.00",
+            "value": 2.0,
+            "contribution": 0.01397,
+            "direction": "positive"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "ca",
+          "importance": 0.73796
+        },
+        {
+          "feature": "sex",
+          "importance": 0.46169
+        },
+        {
+          "feature": "exang",
+          "importance": 0.30456
+        },
+        {
+          "feature": "thalach",
+          "importance": 0.26753
+        },
+        {
+          "feature": "cp_4.0",
+          "importance": 0.25855
+        },
+        {
+          "feature": "thal_7.0",
+          "importance": 0.22792
+        },
+        {
+          "feature": "thal_3.0",
+          "importance": 0.22106
+        },
+        {
+          "feature": "oldpeak",
+          "importance": 0.21072
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "history_record_example": {
+      "disease": "heart_disease",
+      "model_name": "Logistic Regression (C=0.1)",
+      "prediction": 1,
+      "probability": 0.9818,
+      "explanation_method": "SHAP",
+      "top_features": [
+        {
+          "feature": "ca",
+          "value": 2.0,
+          "contribution": 1.17291,
+          "direction": "positive"
+        },
+        {
+          "feature": "exang",
+          "value": 1.0,
+          "contribution": 0.47279,
+          "direction": "positive"
+        },
+        {
+          "feature": "thalach",
+          "value": 125.0,
+          "contribution": 0.36275,
+          "direction": "positive"
+        },
+        {
+          "feature": "sex",
+          "value": 1.0,
+          "contribution": 0.34511,
+          "direction": "positive"
+        },
+        {
+          "feature": "oldpeak",
+          "value": 2.4,
+          "contribution": 0.2911,
+          "direction": "positive"
+        }
+      ],
+      "created_at": "2026-12-13T17:14:30.748511+00:00"
+    }
+  },
+  "ckd": {
+    "shap_example": {
+      "disease": "ckd",
+      "model_name": "Soft Voting Ensemble (Tuned)",
+      "prediction": {
+        "class": 1,
+        "label": "CKD",
+        "probability": 0.9986
+      },
+      "explanation": {
+        "method": "SHAP",
+        "type": "local",
+        "features": [
+          {
+            "feature": "su",
+            "value": 2,
+            "contribution": 0.0622,
+            "direction": "positive"
+          },
+          {
+            "feature": "dm_yes",
+            "value": "yes",
+            "contribution": 0.05892,
+            "direction": "positive"
+          },
+          {
+            "feature": "cad_no",
+            "value": "no",
+            "contribution": 0.05386,
+            "direction": "positive"
+          },
+          {
+            "feature": "al",
+            "value": 3,
+            "contribution": 0.0533,
+            "direction": "positive"
+          },
+          {
+            "feature": "sc",
+            "value": 3.4,
+            "contribution": 0.0417,
+            "direction": "positive"
+          },
+          {
+            "feature": "hemo",
+            "value": 9.8,
+            "contribution": 0.04054,
+            "direction": "positive"
+          },
+          {
+            "feature": "rbc_normal",
+            "value": "abnormal",
+            "contribution": 0.03458,
+            "direction": "positive"
+          },
+          {
+            "feature": "ane_yes",
+            "value": "yes",
+            "contribution": 0.02192,
+            "direction": "positive"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "hemo",
+          "importance": 0.09686
+        },
+        {
+          "feature": "sg",
+          "importance": 0.09282
+        },
+        {
+          "feature": "al",
+          "importance": 0.04579
+        },
+        {
+          "feature": "pcv",
+          "importance": 0.04131
+        },
+        {
+          "feature": "sc",
+          "importance": 0.04013
+        },
+        {
+          "feature": "rc",
+          "importance": 0.02059
+        },
+        {
+          "feature": "htn_no",
+          "importance": 0.01751
+        },
+        {
+          "feature": "bgr",
+          "importance": 0.01407
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "lime_example": {
+      "disease": "ckd",
+      "model_name": "Soft Voting Ensemble (Tuned)",
+      "prediction": {
+        "class": 1,
+        "label": "CKD",
+        "probability": 0.9986
+      },
+      "explanation": {
+        "method": "LIME",
+        "type": "local",
+        "features": [
+          {
+            "feature": "sg <= 1.01",
+            "value": 1.01,
+            "contribution": 0.14737,
+            "direction": "positive"
+          },
+          {
+            "feature": "hemo <= 10.90",
+            "value": 9.8,
+            "contribution": 0.10641,
+            "direction": "positive"
+          },
+          {
+            "feature": "sc > 2.80",
+            "value": 3.4,
+            "contribution": 0.08236,
+            "direction": "positive"
+          },
+          {
+            "feature": "al > 2.00",
+            "value": 3,
+            "contribution": 0.07257,
+            "direction": "positive"
+          },
+          {
+            "feature": "pcv <= 34.00",
+            "value": "abnormal",
+            "contribution": 0.062,
+            "direction": "positive"
+          },
+          {
+            "feature": "htn=yes",
+            "value": "yes",
+            "contribution": 0.06058,
+            "direction": "positive"
+          },
+          {
+            "feature": "dm=yes",
+            "value": "yes",
+            "contribution": 0.05008,
+            "direction": "positive"
+          },
+          {
+            "feature": "rc <= 4.50",
+            "value": "3.8",
+            "contribution": 0.04062,
+            "direction": "positive"
+          }
+        ]
+      },
+      "global_feature_importance": [
+        {
+          "feature": "hemo",
+          "importance": 0.09686
+        },
+        {
+          "feature": "sg",
+          "importance": 0.09282
+        },
+        {
+          "feature": "al",
+          "importance": 0.04579
+        },
+        {
+          "feature": "pcv",
+          "importance": 0.04131
+        },
+        {
+          "feature": "sc",
+          "importance": 0.04013
+        },
+        {
+          "feature": "rc",
+          "importance": 0.02059
+        },
+        {
+          "feature": "htn_no",
+          "importance": 0.01751
+        },
+        {
+          "feature": "bgr",
+          "importance": 0.01407
+        }
+      ],
+      "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+    },
+    "history_record_example": {
+      "disease": "ckd",
+      "model_name": "Soft Voting Ensemble (Tuned)",
+      "prediction": 1,
+      "probability": 0.9986,
+      "explanation_method": "SHAP",
+      "top_features": [
+        {
+          "feature": "su",
+          "value": 2,
+          "contribution": 0.0622,
+          "direction": "positive"
+        },
+        {
+          "feature": "dm_yes",
+          "value": "yes",
+          "contribution": 0.05892,
+          "direction": "positive"
+        },
+        {
+          "feature": "cad_no",
+          "value": "no",
+          "contribution": 0.05386,
+          "direction": "positive"
+        },
+        {
+          "feature": "al",
+          "value": 3,
+          "contribution": 0.0533,
+          "direction": "positive"
+        },
+        {
+          "feature": "sc",
+          "value": 3.4,
+          "contribution": 0.0417,
+          "direction": "positive"
+        }
+      ],
+      "created_at": "2026-12-13T17:14:33.564294+00:00"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "project": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "module": "machine_learning/ckd/",
+  "overall_conclusion": "AUDIT PASSED WITH WARNINGS",
+  "reason_for_warnings": "No confirmed data leakage was found in splitting, preprocessing, cross-validation, hyperparameter tuning, or evaluation. However, reliability warnings apply due to the small 400-row single-cohort dataset, high univariate separability, and high missingness in several laboratory features.",
+  "audit_areas": [
+    {
+      "area": "Train-test leakage",
+      "status": "PASS",
+      "findings": "train_test_split (80/20, random_state=42, stratify=y) occurs before fitting any imputers, StandardScaler, or OneHotEncoder. All training/tuning scripts wrap ColumnTransformer inside Pipeline and evaluate X_test only after training."
+    },
+    {
+      "area": "CV leakage",
+      "status": "PASS",
+      "findings": "StratifiedKFold(5, shuffle=True, random_state=42) is used with full Pipeline objects in cross_validate and GridSearchCV, fitting preprocessing inside each fold. StackingClassifier uses out-of-fold predict_proba."
+    },
+    {
+      "area": "Dataset leakage",
+      "status": "WARNING",
+      "findings": "id is excluded from ALL_FEATURES (24 features) and classification is used only as target. However, UCI CKD has strong univariate predictors (hemo=0.9688, sg=0.9213, pcv=0.9524, sc=0.9227) and block-ordered ids (id-target corr=-0.8385), making the 400-row cohort unusually easy to separate."
+    },
+    {
+      "area": "Duplicate records",
+      "status": "PASS",
+      "findings": "0 full-row duplicates, 0 duplicates excluding id, 0 cleaned-feature duplicates, 0 train-test index overlaps, 0 cross-split exact feature duplicates, and 3 test samples within Euclidean distance < 1.0 of train samples."
+    },
+    {
+      "area": "Target encoding",
+      "status": "PASS",
+      "findings": "classification cleaned cleanly ({'ckd': 248, 'notckd': 150, 'ckd\\t': 2} -> {'ckd': 250, 'notckd': 150}, 0 dropped); positive class consistently mapped to ckd=1 (train=62.5%, test=62.5%)."
+    },
+    {
+      "area": "Model evaluation",
+      "status": "PASS",
+      "findings": "Independent re-evaluation of ckd_model.joblib on 80 held-out test rows matched reported metrics exactly (match=True): {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_score': 1.0, 'roc_auc': 1.0, 'pr_auc': 1.0, 'brier_score': 0.0065, 'confusion_matrix': [[30, 0], [0, 50]]}."
+    },
+    {
+      "area": "SHAP/LIME verification",
+      "status": "PASS",
+      "findings": "SHAP (KernelExplainer on 34 encoded features) and LIME (24 raw features) explain Soft Voting (Tuned); Test Sample #48 actual=1 (match=True) and P(CKD)=0.9987 (match=True)."
+    },
+    {
+      "area": "Independent evaluation",
+      "status": "PASS WITH WARNINGS",
+      "findings": "50-fold RepeatedStratifiedKFold on 320 train rows: Acc=0.9944\u00b10.0107, F1=0.9956\u00b10.0084, ROC-AUC=1.0000\u00b10.0002. High scores reflect cohort separability; external hospital validation is still required."
+    }
+  ],
+  "detailed_checks": {
+    "id_excluded": true,
+    "exact_dups_raw": 0,
+    "exact_dups_no_id": 0,
+    "exact_dups_cleaned_features": 0,
+    "index_overlap": 0,
+    "cross_split_exact_dups": 0,
+    "near_dup_count_dist_lt_1": 3,
+    "id_target_corr": -0.8385,
+    "univariate_roc_aucs": {
+      "hemo": 0.9688,
+      "pcv": 0.9524,
+      "rc": 0.9243,
+      "sc": 0.9227,
+      "sg": 0.9213,
+      "al": 0.8708,
+      "sod": 0.8039,
+      "bu": 0.7513,
+      "bgr": 0.7473,
+      "bp": 0.6656,
+      "age": 0.6655,
+      "su": 0.6481,
+      "wc": 0.6136,
+      "pot": 0.5088
+    },
+    "verified_test_metrics": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier_score": 0.0065,
+      "confusion_matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    "metrics_match_reported": true,
+    "csv_unchanged": true,
+    "model_unchanged": true
+  }
+}

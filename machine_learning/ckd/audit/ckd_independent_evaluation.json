@@ -1,0 +1,32 @@
+{
+  "procedure": "RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)",
+  "total_folds": 50,
+  "development_samples": 320,
+  "held_out_test_samples_untouched": 80,
+  "metrics": {
+    "accuracy": {
+      "mean": 0.9944,
+      "std": 0.0107,
+      "min": 0.9531,
+      "max": 1.0
+    },
+    "f1_score": {
+      "mean": 0.9956,
+      "std": 0.0084,
+      "min": 0.9639,
+      "max": 1.0
+    },
+    "roc_auc": {
+      "mean": 1.0,
+      "std": 0.0002,
+      "min": 0.999,
+      "max": 1.0
+    }
+  },
+  "limitations": [
+    "Small dataset (400 total rows; 320 train, 80 test) from a single UCI cohort.",
+    "High class separability (e.g., hemo univariate ROC-AUC = 0.9688, sg = 0.9213, sc = 0.9227) yields near-1.0 scores across multiple models.",
+    "Original CSV is block-ordered by class (id correlates strongly with target: r=-0.8385), though id is properly excluded and train_test_split shuffles rows.",
+    "100% test accuracy on 80 held-out rows does not guarantee clinical validity on external hospitals."
+  ]
+}

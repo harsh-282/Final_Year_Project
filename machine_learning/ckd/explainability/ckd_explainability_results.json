@@ -1,0 +1,210 @@
+{
+  "note": "Model explanations reflect feature influence on model output, not medical causation.",
+  "selected_model": "Soft Voting (Tuned)",
+  "shap_explainer": "KernelExplainer (40-sample background, nsamples=80)",
+  "explained_test_sample": {
+    "test_index": 48,
+    "actual_target": 1,
+    "predicted_prob_ckd": 0.9987,
+    "raw_features": {
+      "age": 68.0,
+      "bp": 70.0,
+      "sg": 1.015,
+      "al": 3.0,
+      "su": 1.0,
+      "rbc": null,
+      "pc": "normal",
+      "pcc": "present",
+      "ba": "notpresent",
+      "bgr": 208.0,
+      "bu": 72.0,
+      "sc": 2.1,
+      "sod": 138.0,
+      "pot": 5.8,
+      "hemo": 9.7,
+      "pcv": 28.0,
+      "wc": 12200.0,
+      "rc": 3.4,
+      "htn": "yes",
+      "dm": "yes",
+      "cad": "yes",
+      "appet": "poor",
+      "pe": "yes",
+      "ane": "no"
+    }
+  },
+  "global_shap_importance_top15": [
+    {
+      "feature": "hemo",
+      "mean_abs_shap": 0.09686
+    },
+    {
+      "feature": "sg",
+      "mean_abs_shap": 0.09282
+    },
+    {
+      "feature": "al",
+      "mean_abs_shap": 0.04579
+    },
+    {
+      "feature": "pcv",
+      "mean_abs_shap": 0.04131
+    },
+    {
+      "feature": "sc",
+      "mean_abs_shap": 0.04013
+    },
+    {
+      "feature": "rc",
+      "mean_abs_shap": 0.02059
+    },
+    {
+      "feature": "htn_no",
+      "mean_abs_shap": 0.01751
+    },
+    {
+      "feature": "bgr",
+      "mean_abs_shap": 0.01407
+    },
+    {
+      "feature": "su",
+      "mean_abs_shap": 0.01134
+    },
+    {
+      "feature": "dm_no",
+      "mean_abs_shap": 0.01098
+    },
+    {
+      "feature": "htn_yes",
+      "mean_abs_shap": 0.01022
+    },
+    {
+      "feature": "bu",
+      "mean_abs_shap": 0.00977
+    },
+    {
+      "feature": "dm_yes",
+      "mean_abs_shap": 0.0094
+    },
+    {
+      "feature": "sod",
+      "mean_abs_shap": 0.00846
+    },
+    {
+      "feature": "appet_poor",
+      "mean_abs_shap": 0.00586
+    }
+  ],
+  "local_shap_top12": [
+    {
+      "feature": "sg",
+      "shap_value": 0.09684,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "hemo",
+      "shap_value": 0.08843,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "al",
+      "shap_value": 0.08451,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "pcv",
+      "shap_value": 0.05166,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "sc",
+      "shap_value": 0.0411,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "htn_yes",
+      "shap_value": 0.03871,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "dm_no",
+      "shap_value": 0.03321,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "htn_no",
+      "shap_value": 0.03311,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "rc",
+      "shap_value": 0.03099,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "wc",
+      "shap_value": 0.02057,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "age",
+      "shap_value": 0.0,
+      "direction": "increases_ckd_risk"
+    },
+    {
+      "feature": "bp",
+      "shap_value": 0.0,
+      "direction": "increases_ckd_risk"
+    }
+  ],
+  "local_lime_top12": [
+    {
+      "rule": "sg <= 1.01",
+      "weight": 0.15155
+    },
+    {
+      "rule": "hemo <= 10.90",
+      "weight": 0.1079
+    },
+    {
+      "rule": "al > 2.00",
+      "weight": 0.08546
+    },
+    {
+      "rule": "htn=yes",
+      "weight": 0.07009
+    },
+    {
+      "rule": "pcv <= 34.00",
+      "weight": 0.05005
+    },
+    {
+      "rule": "dm=yes",
+      "weight": 0.04893
+    },
+    {
+      "rule": "1.20 < sc <= 2.80",
+      "weight": 0.03917
+    },
+    {
+      "rule": "rc <= 4.50",
+      "weight": 0.03869
+    },
+    {
+      "rule": "bgr > 143.25",
+      "weight": 0.03707
+    },
+    {
+      "rule": "su > 0.00",
+      "weight": 0.03106
+    },
+    {
+      "rule": "appet=poor",
+      "weight": 0.0275
+    },
+    {
+      "rule": "bu > 64.25",
+      "weight": 0.02115
+    }
+  ]
+}

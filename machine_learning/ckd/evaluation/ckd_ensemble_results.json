@@ -1,0 +1,54 @@
+[
+  {
+    "Model": "Soft Voting Ensemble",
+    "CV_Acc": 0.9906,
+    "CV_Prec": 0.9856,
+    "CV_Rec": 1.0,
+    "CV_F1": 0.9927,
+    "CV_ROC_AUC": 0.9998,
+    "Test_Acc": 1.0,
+    "Test_Prec": 1.0,
+    "Test_Rec": 1.0,
+    "Test_F1": 1.0,
+    "Test_ROC_AUC": 1.0,
+    "Test_PR_AUC": 1.0,
+    "Test_Brier": 0.0057,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        0,
+        50
+      ]
+    ],
+    "saved_file": "ckd_soft_voting_ensemble.joblib"
+  },
+  {
+    "Model": "Stacking Ensemble",
+    "CV_Acc": 0.9906,
+    "CV_Prec": 0.9856,
+    "CV_Rec": 1.0,
+    "CV_F1": 0.9927,
+    "CV_ROC_AUC": 1.0,
+    "Test_Acc": 1.0,
+    "Test_Prec": 1.0,
+    "Test_Rec": 1.0,
+    "Test_F1": 1.0,
+    "Test_ROC_AUC": 1.0,
+    "Test_PR_AUC": 1.0,
+    "Test_Brier": 0.0023,
+    "confusion_matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        0,
+        50
+      ]
+    ],
+    "saved_file": "ckd_stacking_ensemble.joblib"
+  }
+]

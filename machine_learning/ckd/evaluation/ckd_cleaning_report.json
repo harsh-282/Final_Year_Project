@@ -1,0 +1,207 @@
+{
+  "cleaning_summary": {
+    "rows_before_target_filter": 400,
+    "rows_dropped_invalid_target": 0,
+    "rows_after_cleaning": 400,
+    "target_counts_before": {
+      "ckd": 248,
+      "notckd": 150,
+      "ckd\t": 2
+    },
+    "target_counts_after": {
+      "ckd": 250,
+      "notckd": 150
+    },
+    "numeric_converted_columns": [
+      "pcv",
+      "wc",
+      "rc"
+    ],
+    "string_cleaned_columns": [
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "pcv",
+      "wc",
+      "rc",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane",
+      "classification"
+    ]
+  },
+  "missing_values_after_cleaning": [
+    {
+      "column": "age",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 9,
+      "missing_pct": 2.25,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "bp",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 12,
+      "missing_pct": 3.0,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "sg",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 47,
+      "missing_pct": 11.75,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "al",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 46,
+      "missing_pct": 11.5,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "su",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 49,
+      "missing_pct": 12.25,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "rbc",
+      "dtype_after_cleaning": "object",
+      "missing_count": 152,
+      "missing_pct": 38.0,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "pc",
+      "dtype_after_cleaning": "object",
+      "missing_count": 65,
+      "missing_pct": 16.25,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "pcc",
+      "dtype_after_cleaning": "object",
+      "missing_count": 4,
+      "missing_pct": 1.0,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "ba",
+      "dtype_after_cleaning": "object",
+      "missing_count": 4,
+      "missing_pct": 1.0,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "bgr",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 44,
+      "missing_pct": 11.0,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "bu",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 19,
+      "missing_pct": 4.75,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "sc",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 17,
+      "missing_pct": 4.25,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "sod",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 87,
+      "missing_pct": 21.75,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "pot",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 88,
+      "missing_pct": 22.0,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "hemo",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 52,
+      "missing_pct": 13.0,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "pcv",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 71,
+      "missing_pct": 17.75,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "wc",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 106,
+      "missing_pct": 26.5,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "rc",
+      "dtype_after_cleaning": "float64",
+      "missing_count": 131,
+      "missing_pct": 32.75,
+      "imputation_strategy": "SimpleImputer(strategy='median')"
+    },
+    {
+      "column": "htn",
+      "dtype_after_cleaning": "object",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "dm",
+      "dtype_after_cleaning": "object",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "cad",
+      "dtype_after_cleaning": "object",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "appet",
+      "dtype_after_cleaning": "object",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "pe",
+      "dtype_after_cleaning": "object",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    },
+    {
+      "column": "ane",
+      "dtype_after_cleaning": "object",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "imputation_strategy": "SimpleImputer(strategy='most_frequent')"
+    }
+  ]
+}

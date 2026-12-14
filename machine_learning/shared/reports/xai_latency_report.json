@@ -1,0 +1,35 @@
+{
+  "diabetes": {
+    "model_load_cold_ms": 63.34,
+    "explainer_init_cold_ms": 80.6,
+    "prediction_warm_ms": 19.87,
+    "shap_explanation_warm_ms": 3.82,
+    "shap_total_warm_ms": 23.69,
+    "shap_under_2s_target": true,
+    "lime_explanation_warm_ms": 26.13,
+    "lime_total_warm_ms": 46.0,
+    "lime_under_2s_target": true
+  },
+  "heart_disease": {
+    "model_load_cold_ms": 3.51,
+    "explainer_init_cold_ms": 57.43,
+    "prediction_warm_ms": 30.81,
+    "shap_explanation_warm_ms": 0.98,
+    "shap_total_warm_ms": 31.79,
+    "shap_under_2s_target": true,
+    "lime_explanation_warm_ms": 20.9,
+    "lime_total_warm_ms": 51.7,
+    "lime_under_2s_target": true
+  },
+  "ckd": {
+    "model_load_cold_ms": 146.43,
+    "explainer_init_cold_ms": 2162.54,
+    "prediction_warm_ms": 66.29,
+    "shap_explanation_warm_ms": 144.46,
+    "shap_total_warm_ms": 210.75,
+    "shap_under_2s_target": true,
+    "lime_explanation_warm_ms": 153.3,
+    "lime_total_warm_ms": 219.59,
+    "lime_under_2s_target": true
+  }
+}

@@ -1,0 +1,25 @@
+CKD MODEL - COMPLETE DATA LEAKAGE & PERFORMANCE AUDIT SUMMARY
+==================================================================
+Project: An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction
+Module : machine_learning/ckd/
+Model  : Soft Voting (Tuned) -> saved_models/ckd_model.joblib
+
+OVERALL CONCLUSION: AUDIT PASSED WITH WARNINGS
+
+1. Train-test leakage    : PASS
+2. CV leakage            : PASS
+3. Dataset leakage       : WARNING (id excluded properly, r=-0.8385; strong univariate lab predictors: hemo=0.9688, pcv=0.9524, sc=0.9227, sg=0.9213)
+4. Duplicate records     : PASS (0 exact duplicates, 0 cross-split exact duplicates, 0 index overlap)
+5. Target encoding       : PASS (ckd=1: 250, notckd=0: 150; 62.5% positive in train & test)
+6. Model evaluation      : PASS (100% match with reported metrics on 80 held-out test rows)
+7. SHAP/LIME verification: PASS (Sample #48 actual=1, P(CKD)=0.9987 verified)
+8. Independent evaluation: PASS WITH WARNINGS
+   - 50-fold RepeatedStratifiedKFold (5x10) on 320 train rows (80 test untouched):
+     Accuracy = 0.9944 +/- 0.0107 (min 0.9531, max 1.0000)
+     F1-score = 0.9956 +/- 0.0084 (min 0.9639, max 1.0000)
+     ROC-AUC  = 1.0000 +/- 0.0002 (min 0.9990, max 1.0000)
+
+Integrity Check:
+- Original CSV unchanged: True
+- Saved final model unchanged: True
+- Note: 100% accuracy on an 80-row single-cohort test split does not guarantee clinical validity on external patient data.

@@ -1,0 +1,281 @@
+{
+  "dataset": "kidney_disease.csv",
+  "total_rows": 400,
+  "excluded_columns": [
+    "id",
+    "classification"
+  ],
+  "columns": [
+    {
+      "column": "age",
+      "description": "Age in years",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 2.0,
+      "observed_max": 90.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "bp",
+      "description": "Blood pressure (mmHg)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 50.0,
+      "observed_max": 180.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "sg",
+      "description": "Specific gravity (discrete ordinal)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 1.005,
+      "observed_max": 1.025,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "al",
+      "description": "Albumin ordinal code (0 = normal/absent)",
+      "zero_count": 199,
+      "zero_percentage": 49.75,
+      "observed_min": 0.0,
+      "observed_max": 5.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (ordinal absence; do NOT replace with NaN)"
+    },
+    {
+      "column": "su",
+      "description": "Sugar ordinal code (0 = normal/absent)",
+      "zero_count": 290,
+      "zero_percentage": 72.5,
+      "observed_min": 0.0,
+      "observed_max": 5.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "Valid zero (ordinal absence; do NOT replace with NaN)"
+    },
+    {
+      "column": "rbc",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "pc",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "pcc",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "ba",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "bgr",
+      "description": "Blood glucose random (mg/dL)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 22.0,
+      "observed_max": 490.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "bu",
+      "description": "Blood urea (mg/dL)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 1.5,
+      "observed_max": 391.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "sc",
+      "description": "Serum creatinine (mg/dL)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 0.4,
+      "observed_max": 76.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "sod",
+      "description": "Sodium (mEq/L; note min=4.5 is an extreme outlier to inspect)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 4.5,
+      "observed_max": 163.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "pot",
+      "description": "Potassium (mEq/L; note max=47.0 is an extreme outlier to inspect)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 2.5,
+      "observed_max": 47.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "hemo",
+      "description": "Hemoglobin (gms)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 3.1,
+      "observed_max": 17.8,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "pcv",
+      "description": "Packed cell volume (stored as object)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 9.0,
+      "observed_max": 54.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "wc",
+      "description": "White blood cell count (stored as object)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 2200.0,
+      "observed_max": 26400.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "rc",
+      "description": "Red blood cell count (stored as object)",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": 2.1,
+      "observed_max": 8.0,
+      "out_of_range_count": 0,
+      "zero_is_valid": false,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "htn",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "dm",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "cad",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "appet",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "pe",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    },
+    {
+      "column": "ane",
+      "description": "Categorical clinical feature",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "observed_min": null,
+      "observed_max": null,
+      "out_of_range_count": 0,
+      "zero_is_valid": true,
+      "interpretation": "No zero values observed"
+    }
+  ],
+  "suspicious_zero_columns": [],
+  "decision": "Only 'al' (199 zeros, 49.75%) and 'su' (290 zeros, 72.50%) contain zero values. Both represent valid ordinal absence (normal urine albumin/sugar=0) and MUST be preserved as 0 rather than replaced with NaN.",
+  "extreme_value_notes": [
+    "sod observed_min = 4.5 (extreme low outlier, likely unit/decimal entry anomaly in UCI CKD).",
+    "pot observed_max = 47.0 (extreme high outlier, likely unit/decimal entry anomaly in UCI CKD).",
+    "sc observed_max = 76.0 (severe renal impairment or potential recording outlier)."
+  ]
+}

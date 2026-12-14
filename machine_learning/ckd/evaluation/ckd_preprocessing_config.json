@@ -1,0 +1,120 @@
+{
+  "dataset": "kidney_disease.csv",
+  "excluded_columns": [
+    "id",
+    "classification"
+  ],
+  "target_column": "classification",
+  "target_mapping": {
+    "notckd": 0,
+    "ckd": 1
+  },
+  "expected_input_feature_order": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "continuous_numeric_features": [
+    "age",
+    "bp",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc"
+  ],
+  "ordinal_numeric_features": [
+    "sg",
+    "al",
+    "su"
+  ],
+  "categorical_features": [
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "transformed_feature_count": 34,
+  "transformed_feature_names": [
+    "age",
+    "bp",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "sg",
+    "al",
+    "su",
+    "rbc_abnormal",
+    "rbc_normal",
+    "pc_abnormal",
+    "pc_normal",
+    "pcc_notpresent",
+    "pcc_present",
+    "ba_notpresent",
+    "ba_present",
+    "htn_no",
+    "htn_yes",
+    "dm_no",
+    "dm_yes",
+    "cad_no",
+    "cad_yes",
+    "appet_good",
+    "appet_poor",
+    "pe_no",
+    "pe_yes",
+    "ane_no",
+    "ane_yes"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "train_samples": 320,
+    "test_samples": 80,
+    "train_class_counts": {
+      "0_notckd": 120,
+      "1_ckd": 200
+    },
+    "test_class_counts": {
+      "0_notckd": 30,
+      "1_ckd": 50
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "validation_phase": "Week 7 - Testing & Validation",
+  "api": {
+    "base_url": "http://localhost:5000",
+    "health_endpoint": "/api/health",
+    "timeout_seconds": 10
+  },
+  "probability_tolerance": 1e-5,
+  "api_probability_decimal_places": 4,
+  "api_rounding_tolerance": 5e-5,
+  "diseases": {
+    "diabetes": {
+      "display_name": "Diabetes",
+      "dataset_name": "Original PIMA Indians Diabetes Dataset (768 records)",
+      "expected_model": "Random Forest",
+      "endpoint": "/api/diabetes/predict",
+      "saved_model_path": "machine_learning/diabetes/saved_models/diabetes_final_model.joblib",
+      "backup_model_path": "machine_learning/diabetes/saved_models/random_forest_pipeline.joblib",
+      "metadata_path": "machine_learning/diabetes/saved_models/diabetes_model_metadata.json",
+      "feature_order": [
+        "Pregnancies",
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI",
+        "DiabetesPedigreeFunction",
+        "Age"
+      ],
+      "zero_as_missing_columns": [
+        "Glucose",
+        "BloodPressure",
+        "SkinThickness",
+        "Insulin",
+        "BMI"
+      ],
+      "probability_keys": {
+        "negative": "no_diabetes",
+        "positive": "diabetes"
+      },
+      "class_labels": {
+        "0": "No Diabetes",
+        "1": "Diabetes"
+      }
+    },
+    "heart_disease": {
+      "display_name": "Heart Disease",
+      "dataset_name": "Original Cleveland Heart Disease Dataset (303 records)",
+      "expected_model": "Logistic Regression",
+      "endpoint": "/api/heart/predict",
+      "saved_model_path": "machine_learning/heart_disease/saved_models/heart_model.joblib",
+      "backup_model_path": "machine_learning/heart_disease/saved_models/heart_selected_tuned_pipeline.joblib",
+      "metadata_path": "machine_learning/heart_disease/saved_models/heart_model_metadata.json",
+      "feature_order": [
+        "age",
+        "sex",
+        "cp",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak",
+        "slope",
+        "ca",
+        "thal"
+      ],
+      "probability_keys": {
+        "negative": "no_heart_disease",
+        "positive": "heart_disease"
+      },
+      "class_labels": {
+        "0": "No Heart Disease",
+        "1": "Heart Disease"
+      }
+    },
+    "ckd": {
+      "display_name": "Chronic Kidney Disease (CKD)",
+      "dataset_name": "Original UCI CKD Dataset (400 records)",
+      "expected_model": "Soft Voting Ensemble",
+      "endpoint": "/api/ckd/predict",
+      "saved_model_path": "machine_learning/ckd/saved_models/ckd_model.joblib",
+      "backup_model_path": "machine_learning/ckd/saved_models/ckd_selected_tuned_pipeline.joblib",
+      "metadata_path": "machine_learning/ckd/saved_models/ckd_model_metadata.json",
+      "feature_order": [
+        "age",
+        "bp",
+        "sg",
+        "al",
+        "su",
+        "rbc",
+        "pc",
+        "pcc",
+        "ba",
+        "bgr",
+        "bu",
+        "sc",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wc",
+        "rc",
+        "htn",
+        "dm",
+        "cad",
+        "appet",
+        "pe",
+        "ane"
+      ],
+      "probability_keys": {
+        "negative": "not_ckd",
+        "positive": "ckd"
+      },
+      "class_labels": {
+        "0": "Not CKD",
+        "1": "CKD"
+      }
+    }
+  }
+}

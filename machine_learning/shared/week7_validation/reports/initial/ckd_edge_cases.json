@@ -1,0 +1,321 @@
+{
+  "disease": "ckd",
+  "display_name": "Chronic Kidney Disease (CKD)",
+  "endpoint": "/api/ckd/predict",
+  "total_tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "blocked": 0,
+  "overall_status": "PASS",
+  "cases": [
+    {
+      "test_case_name": "1_valid_input",
+      "input_description": "Valid 24-feature synthetic CKD payload",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "ckd",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -0.10841,
+              "direction": "negative",
+              "feature": "sg",
+              "value": 1.02
+            },
+            {
+              "contribution": -0.10436,
+              "direction": "negative",
+              "feature": "hemo",
+              "value": 14.2
+            },
+            {
+              "contribution": -0.06723,
+              "direction": "negative",
+              "feature": "bgr",
+              "value": 110.0
+            },
+            {
+              "contribution": -0.06699,
+              "direction": "negative",
+              "feature": "pot",
+              "value": 4.4
+            },
+            {
+              "contribution": -0.05481,
+              "direction": "negative",
+              "feature": "al",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.04997,
+              "direction": "negative",
+              "feature": "sc",
+              "value": 1.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Soft Voting (Tuned)",
+        "prediction": 0,
+        "prediction_label": "Not CKD",
+        "probability": {
+          "ckd": 0.0695,
+          "not_ckd": 0.9305
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 with valid prediction and probabilities",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "2_missing_required_feature",
+      "input_description": "Missing 'hemo' feature",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): hemo.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting missing required feature",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "3_empty_json_body",
+      "input_description": "Empty JSON object {}",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): age, bp, sg, al, su, rbc, pc, pcc, ba, bgr, bu, sc, sod, pot, hemo, pcv, wc, rc, htn, dm, cad, appet, pe, ane.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "4_null_feature_value",
+      "input_description": "Null value for 'sc'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): sc.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting null value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "5_empty_string",
+      "input_description": "Empty string for 'bp'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): bp.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty string",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "6_nonnumeric_value",
+      "input_description": "Non-numeric string 'elevated' for 'bgr'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'bgr' must be a valid numeric value.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting non-numeric value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "7_incorrect_feature_count",
+      "input_description": "Only 3 of 24 features provided",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): al, su, rbc, pc, pcc, ba, bgr, bu, sc, sod, pot, hemo, pcv, wc, rc, htn, dm, cad, appet, pe, ane.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting incomplete feature set",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "8_negative_value",
+      "input_description": "Negative value hemo=-5.0",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'hemo' cannot be negative.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting negative numerical value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "9_extremely_high_values",
+      "input_description": "Extreme positive continuous values bgr=9999, wc=999999",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "ckd",
+        "explanation": {
+          "features": [
+            {
+              "contribution": 0.24978,
+              "direction": "positive",
+              "feature": "bgr",
+              "value": 9999.0
+            },
+            {
+              "contribution": -0.07809,
+              "direction": "negative",
+              "feature": "al",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.07002,
+              "direction": "negative",
+              "feature": "hemo",
+              "value": 14.2
+            },
+            {
+              "contribution": -0.06259,
+              "direction": "negative",
+              "feature": "sg",
+              "value": 1.02
+            },
+            {
+              "contribution": -0.04168,
+              "direction": "negative",
+              "feature": "sc",
+              "value": 1.0
+            },
+            {
+              "contribution": -0.02739,
+              "direction": "negative",
+              "feature": "pc_normal",
+              "value": "normal"
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Soft Voting (Tuned)",
+        "prediction": 1,
+        "prediction_label": "CKD",
+        "probability": {
+          "ckd": 0.5528,
+          "not_ckd": 0.4472
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (continuous features accept non-negative finite numbers without upper cap)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "10_extremely_low_values",
+      "input_description": "Extreme low continuous values age=0, bgr=0.01",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "ckd",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -0.13267,
+              "direction": "negative",
+              "feature": "sg",
+              "value": 1.02
+            },
+            {
+              "contribution": -0.08799,
+              "direction": "negative",
+              "feature": "hemo",
+              "value": 14.2
+            },
+            {
+              "contribution": -0.05126,
+              "direction": "negative",
+              "feature": "al",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.03566,
+              "direction": "negative",
+              "feature": "pe_yes",
+              "value": "no"
+            },
+            {
+              "contribution": -0.03544,
+              "direction": "negative",
+              "feature": "bgr",
+              "value": 0.01
+            },
+            {
+              "contribution": -0.03047,
+              "direction": "negative",
+              "feature": "rbc_normal",
+              "value": "normal"
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Soft Voting (Tuned)",
+        "prediction": 0,
+        "prediction_label": "Not CKD",
+        "probability": {
+          "ckd": 0.1388,
+          "not_ckd": 0.8612
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (continuous features accept non-negative finite floats)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "11_incorrect_data_type",
+      "input_description": "Boolean True passed for 'age'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'age' must be a numeric value, not a boolean.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting boolean type",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "12_malformed_json",
+      "input_description": "Syntactically invalid JSON bytes",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting malformed JSON",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "13_unsupported_input_format",
+      "input_description": "JSON array [1, 2, 3] instead of JSON object",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400/415 rejecting non-object JSON payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    }
+  ]
+}

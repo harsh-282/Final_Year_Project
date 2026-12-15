@@ -1,0 +1,78 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "validation_phase": "Week 7 - Testing & Validation",
+  "generated_at_utc": "2026-12-15T15:21:03.583342+00:00",
+  "api_health": {
+    "base_url": "http://localhost:5000",
+    "health_endpoint": "/api/health",
+    "reachable": true,
+    "status_code": 200,
+    "error": null
+  },
+  "totals": {
+    "total_tests": 46,
+    "passed": 46,
+    "failed": 0,
+    "blocked": 0
+  },
+  "overall_validation_status": "PASS",
+  "identified_issues": [],
+  "consistency_summary": [
+    {
+      "disease": "diabetes",
+      "expected_model": "Random Forest",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "heart_disease",
+      "expected_model": "Logistic Regression",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "ckd",
+      "expected_model": "Soft Voting Ensemble",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    }
+  ],
+  "edge_case_summary": [
+    {
+      "disease": "diabetes",
+      "endpoint": "/api/diabetes/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "heart_disease",
+      "endpoint": "/api/heart/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "ckd",
+      "endpoint": "/api/ckd/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    }
+  ]
+}

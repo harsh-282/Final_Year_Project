@@ -1,0 +1,136 @@
+{
+  "disease": "heart_disease",
+  "display_name": "Heart Disease",
+  "dataset_name": "Original Cleveland Heart Disease Dataset (303 records)",
+  "expected_model": "Logistic Regression",
+  "endpoint": "/api/heart/predict",
+  "direct_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\heart_disease\\saved_models\\heart_selected_tuned_pipeline.joblib",
+  "saved_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\heart_disease\\saved_models\\heart_model.joblib",
+  "feature_order": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "probability_tolerance": 1e-05,
+  "total_tests": 2,
+  "passed": 0,
+  "failed": 2,
+  "blocked": 0,
+  "overall_status": "FAIL",
+  "samples": [
+    {
+      "direct_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.9632487503738326,
+        "prob_positive": 0.03675124962616738
+      },
+      "saved_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.9632487503738326,
+        "prob_positive": 0.03675124962616738
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 0,
+        "prediction_label": "No Heart Disease",
+        "prob_negative": 0.9632,
+        "prob_positive": 0.0368,
+        "model_name": "Logistic Regression"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 4.875037383267333e-05,
+        "prob_positive_diff": 4.875037383261782e-05,
+        "max_prob_diff": 4.875037383267333e-05,
+        "within_tolerance": false,
+        "note": "Difference <= 5e-5 is consistent with 4-decimal API rounding.",
+        "status": "FAIL"
+      },
+      "overall_status": "FAIL",
+      "sample_name": "heart_synthetic_low_risk",
+      "input_features": {
+        "age": 41,
+        "sex": 0,
+        "cp": 2,
+        "trestbps": 118,
+        "chol": 204,
+        "fbs": 0,
+        "restecg": 0,
+        "thalach": 172,
+        "exang": 0,
+        "oldpeak": 0.2,
+        "slope": 1,
+        "ca": 0,
+        "thal": 3
+      }
+    },
+    {
+      "direct_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.01607076997906931,
+        "prob_positive": 0.9839292300209307
+      },
+      "saved_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.01607076997906931,
+        "prob_positive": 0.9839292300209307
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 1,
+        "prediction_label": "Heart Disease",
+        "prob_negative": 0.0161,
+        "prob_positive": 0.9839,
+        "model_name": "Logistic Regression"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 2.9230020930689354e-05,
+        "prob_positive_diff": 2.9230020930692824e-05,
+        "max_prob_diff": 2.9230020930692824e-05,
+        "within_tolerance": false,
+        "note": "Difference <= 5e-5 is consistent with 4-decimal API rounding.",
+        "status": "FAIL"
+      },
+      "overall_status": "FAIL",
+      "sample_name": "heart_synthetic_high_risk",
+      "input_features": {
+        "age": 64,
+        "sex": 1,
+        "cp": 4,
+        "trestbps": 152,
+        "chol": 286,
+        "fbs": 1,
+        "restecg": 2,
+        "thalach": 114,
+        "exang": 1,
+        "oldpeak": 2.8,
+        "slope": 2,
+        "ca": 2,
+        "thal": 7
+      }
+    }
+  ]
+}

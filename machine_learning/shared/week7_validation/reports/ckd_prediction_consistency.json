@@ -1,0 +1,175 @@
+{
+  "disease": "ckd",
+  "display_name": "Chronic Kidney Disease (CKD)",
+  "dataset_name": "Original UCI CKD Dataset (400 records)",
+  "expected_model": "Soft Voting Ensemble",
+  "endpoint": "/api/ckd/predict",
+  "direct_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\ckd\\saved_models\\ckd_selected_tuned_pipeline.joblib",
+  "saved_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\ckd\\saved_models\\ckd_model.joblib",
+  "feature_order": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "probability_tolerance": 1e-05,
+  "total_tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "blocked": 0,
+  "overall_status": "PASS",
+  "samples": [
+    {
+      "direct_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.9655813433313669,
+        "prob_positive": 0.034418661790907135
+      },
+      "saved_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.9655813433313669,
+        "prob_positive": 0.034418661790907135
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 0,
+        "prediction_label": "Not CKD",
+        "prob_negative": 0.9656,
+        "prob_positive": 0.0344,
+        "model_name": "Soft Voting (Tuned)"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 1.8656668633099116e-05,
+        "prob_positive_diff": 1.86617909071346e-05,
+        "max_prob_diff": 1.86617909071346e-05,
+        "rounded_max_prob_diff": 0.0,
+        "api_probability_decimal_places": 4,
+        "within_tolerance": false,
+        "within_rounding_contract": true,
+        "note": "Exact match after 4-decimal API rounding (raw diff 1.87e-05 <= 5.0e-05).",
+        "status": "PASS"
+      },
+      "overall_status": "PASS",
+      "sample_name": "ckd_synthetic_low_risk",
+      "input_features": {
+        "age": 38,
+        "bp": 76,
+        "sg": 1.02,
+        "al": 0,
+        "su": 0,
+        "rbc": "normal",
+        "pc": "normal",
+        "pcc": "notpresent",
+        "ba": "notpresent",
+        "bgr": 98,
+        "bu": 28,
+        "sc": 0.9,
+        "sod": 141,
+        "pot": 4.2,
+        "hemo": 14.8,
+        "pcv": 44,
+        "wc": 7200,
+        "rc": 5.1,
+        "htn": "no",
+        "dm": "no",
+        "cad": "no",
+        "appet": "good",
+        "pe": "no",
+        "ane": "no"
+      }
+    },
+    {
+      "direct_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.0013810562587822733,
+        "prob_positive": 0.9986189437412177
+      },
+      "saved_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.0013810562587822733,
+        "prob_positive": 0.9986189437412177
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 1,
+        "prediction_label": "CKD",
+        "prob_negative": 0.0014,
+        "prob_positive": 0.9986,
+        "model_name": "Soft Voting (Tuned)"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 1.8943741217726734e-05,
+        "prob_positive_diff": 1.8943741217691823e-05,
+        "max_prob_diff": 1.8943741217726734e-05,
+        "rounded_max_prob_diff": 0.0,
+        "api_probability_decimal_places": 4,
+        "within_tolerance": false,
+        "within_rounding_contract": true,
+        "note": "Exact match after 4-decimal API rounding (raw diff 1.89e-05 <= 5.0e-05).",
+        "status": "PASS"
+      },
+      "overall_status": "PASS",
+      "sample_name": "ckd_synthetic_high_risk",
+      "input_features": {
+        "age": 62,
+        "bp": 90,
+        "sg": 1.01,
+        "al": 3,
+        "su": 1,
+        "rbc": "abnormal",
+        "pc": "abnormal",
+        "pcc": "present",
+        "ba": "notpresent",
+        "bgr": 210,
+        "bu": 78,
+        "sc": 3.4,
+        "sod": 132,
+        "pot": 5.3,
+        "hemo": 9.4,
+        "pcv": 29,
+        "wc": 9800,
+        "rc": 3.5,
+        "htn": "yes",
+        "dm": "yes",
+        "cad": "no",
+        "appet": "poor",
+        "pe": "yes",
+        "ane": "yes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "disease": "heart_disease",
+  "display_name": "Heart Disease",
+  "endpoint": "/api/heart/predict",
+  "total_tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "blocked": 0,
+  "overall_status": "PASS",
+  "cases": [
+    {
+      "test_case_name": "1_valid_input",
+      "input_description": "Valid 13-feature synthetic Heart Disease payload",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "heart_disease",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -0.4449,
+              "direction": "negative",
+              "feature": "ca",
+              "value": 0.0
+            },
+            {
+              "contribution": 0.34511,
+              "direction": "positive",
+              "feature": "sex",
+              "value": 1.0
+            },
+            {
+              "contribution": -0.24472,
+              "direction": "negative",
+              "feature": "cp_4.0",
+              "value": 3.0
+            },
+            {
+              "contribution": -0.22249,
+              "direction": "negative",
+              "feature": "exang",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.20418,
+              "direction": "negative",
+              "feature": "thal_3.0",
+              "value": 3.0
+            },
+            {
+              "contribution": -0.20397,
+              "direction": "negative",
+              "feature": "thal_7.0",
+              "value": 3.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Logistic Regression",
+        "prediction": 0,
+        "prediction_label": "No Heart Disease",
+        "probability": {
+          "heart_disease": 0.1438,
+          "no_heart_disease": 0.8562
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 with valid prediction and probabilities",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "2_missing_required_feature",
+      "input_description": "Missing 'thal' feature",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): thal.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting missing required feature",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "3_empty_json_body",
+      "input_description": "Empty JSON object {}",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "4_null_feature_value",
+      "input_description": "Null value for 'chol'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): chol.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting null value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "5_empty_string",
+      "input_description": "Empty string for 'trestbps'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): trestbps.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty string",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "6_nonnumeric_value",
+      "input_description": "Non-numeric string 'fifty_four' for 'age'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'age' must be a valid numeric value.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting non-numeric value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "7_incorrect_feature_count",
+      "input_description": "Only 3 of 13 features provided",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting incomplete feature set",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "8_negative_value",
+      "input_description": "Negative value chol=-100",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'chol' cannot be negative.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting negative numerical value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "9_extremely_high_values",
+      "input_description": "Extreme positive continuous values age=999, chol=9999",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "heart_disease",
+        "explanation": {
+          "features": [
+            {
+              "contribution": 24.3747,
+              "direction": "positive",
+              "feature": "chol",
+              "value": 9999.0
+            },
+            {
+              "contribution": 1.19396,
+              "direction": "positive",
+              "feature": "age",
+              "value": 999.0
+            },
+            {
+              "contribution": -0.4449,
+              "direction": "negative",
+              "feature": "ca",
+              "value": 0.0
+            },
+            {
+              "contribution": 0.34511,
+              "direction": "positive",
+              "feature": "sex",
+              "value": 1.0
+            },
+            {
+              "contribution": -0.24472,
+              "direction": "negative",
+              "feature": "cp_4.0",
+              "value": 3.0
+            },
+            {
+              "contribution": -0.22249,
+              "direction": "negative",
+              "feature": "exang",
+              "value": 0.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Logistic Regression",
+        "prediction": 1,
+        "prediction_label": "Heart Disease",
+        "probability": {
+          "heart_disease": 1.0,
+          "no_heart_disease": 0.0
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (continuous features accept non-negative finite numbers without upper cap)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "10_extremely_low_values",
+      "input_description": "Extreme low continuous values age=0, trestbps=0, oldpeak=0",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "heart_disease",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -1.34129,
+              "direction": "negative",
+              "feature": "trestbps",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.4449,
+              "direction": "negative",
+              "feature": "ca",
+              "value": 0.0
+            },
+            {
+              "contribution": 0.34511,
+              "direction": "positive",
+              "feature": "sex",
+              "value": 1.0
+            },
+            {
+              "contribution": -0.24472,
+              "direction": "negative",
+              "feature": "cp_4.0",
+              "value": 3.0
+            },
+            {
+              "contribution": -0.22249,
+              "direction": "negative",
+              "feature": "exang",
+              "value": 0.0
+            },
+            {
+              "contribution": -0.20418,
+              "direction": "negative",
+              "feature": "thal_3.0",
+              "value": 3.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Logistic Regression",
+        "prediction": 0,
+        "prediction_label": "No Heart Disease",
+        "probability": {
+          "heart_disease": 0.0331,
+          "no_heart_disease": 0.9669
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (continuous features accept 0.0)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "11_incorrect_data_type",
+      "input_description": "Boolean True passed for 'sex'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'sex' must be a numeric value, not a boolean.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting boolean type",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "12_malformed_json",
+      "input_description": "Syntactically invalid JSON bytes",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting malformed JSON",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "13_unsupported_input_format",
+      "input_description": "JSON array [1, 2, 3] instead of JSON object",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400/415 rejecting non-object JSON payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "validation_phase": "Week 7 - Testing & Validation",
+  "generated_at_utc": "2026-12-15T15:03:47.649892+00:00",
+  "api_health": {
+    "base_url": "http://localhost:5000",
+    "health_endpoint": "/api/health",
+    "reachable": true,
+    "status_code": 200,
+    "error": null
+  },
+  "totals": {
+    "total_tests": 46,
+    "passed": 42,
+    "failed": 4,
+    "blocked": 0
+  },
+  "overall_validation_status": "FAIL",
+  "identified_issues": [
+    "Saved vs API mismatch in heart_disease (heart_synthetic_low_risk): Difference <= 5e-5 is consistent with 4-decimal API rounding.",
+    "Saved vs API mismatch in heart_disease (heart_synthetic_high_risk): Difference <= 5e-5 is consistent with 4-decimal API rounding.",
+    "Saved vs API mismatch in ckd (ckd_synthetic_low_risk): Difference <= 5e-5 is consistent with 4-decimal API rounding.",
+    "Saved vs API mismatch in ckd (ckd_synthetic_high_risk): Difference <= 5e-5 is consistent with 4-decimal API rounding."
+  ],
+  "consistency_summary": [
+    {
+      "disease": "diabetes",
+      "expected_model": "Random Forest",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "heart_disease",
+      "expected_model": "Logistic Regression",
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "blocked": 0,
+      "overall_status": "FAIL"
+    },
+    {
+      "disease": "ckd",
+      "expected_model": "Soft Voting Ensemble",
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "blocked": 0,
+      "overall_status": "FAIL"
+    }
+  ],
+  "edge_case_summary": [
+    {
+      "disease": "diabetes",
+      "endpoint": "/api/diabetes/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "heart_disease",
+      "endpoint": "/api/heart/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    },
+    {
+      "disease": "ckd",
+      "endpoint": "/api/ckd/predict",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "blocked": 0,
+      "overall_status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "disease": "diabetes",
+  "display_name": "Diabetes",
+  "endpoint": "/api/diabetes/predict",
+  "total_tests": 13,
+  "passed": 13,
+  "failed": 0,
+  "blocked": 0,
+  "overall_status": "PASS",
+  "cases": [
+    {
+      "test_case_name": "1_valid_input",
+      "input_description": "Valid 8-feature synthetic Diabetes payload",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "Diabetes",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -0.06691,
+              "direction": "negative",
+              "feature": "BMI",
+              "value": 27.5
+            },
+            {
+              "contribution": 0.06239,
+              "direction": "positive",
+              "feature": "Age",
+              "value": 34.0
+            },
+            {
+              "contribution": -0.0509,
+              "direction": "negative",
+              "feature": "Glucose",
+              "value": 120.0
+            },
+            {
+              "contribution": -0.02904,
+              "direction": "negative",
+              "feature": "Insulin",
+              "value": 100.0
+            },
+            {
+              "contribution": 0.02903,
+              "direction": "positive",
+              "feature": "BloodPressure",
+              "value": 72.0
+            },
+            {
+              "contribution": -0.02358,
+              "direction": "negative",
+              "feature": "DiabetesPedigreeFunction",
+              "value": 0.45
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Random Forest (Provisional Final Model)",
+        "prediction": 0,
+        "prediction_label": "No Diabetes",
+        "probability": {
+          "diabetes": 0.26,
+          "no_diabetes": 0.74
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 with valid prediction and probabilities",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "2_missing_required_feature",
+      "input_description": "Missing 'Glucose' feature",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): Glucose.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting missing required feature",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "3_empty_json_body",
+      "input_description": "Empty JSON object {}",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "4_null_feature_value",
+      "input_description": "Null value for 'BMI'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): BMI.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting null value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "5_empty_string",
+      "input_description": "Empty string for 'Age'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): Age.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting empty string",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "6_nonnumeric_value",
+      "input_description": "Non-numeric string 'high_glucose' for 'Glucose'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'Glucose' must be a valid numeric value.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting non-numeric value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "7_incorrect_feature_count",
+      "input_description": "Only 2 of 8 features provided",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Missing required input feature(s): BloodPressure, SkinThickness, Insulin, BMI, DiabetesPedigreeFunction, Age.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting incomplete feature set",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "8_negative_value",
+      "input_description": "Negative value Glucose=-15",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'Glucose' cannot be negative.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting negative numerical value",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "9_extremely_high_values",
+      "input_description": "Extreme positive values Glucose=99999, Insulin=50000",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "Diabetes",
+        "explanation": {
+          "features": [
+            {
+              "contribution": 0.37335,
+              "direction": "positive",
+              "feature": "Glucose",
+              "value": 99999.0
+            },
+            {
+              "contribution": 0.06312,
+              "direction": "positive",
+              "feature": "Age",
+              "value": 34.0
+            },
+            {
+              "contribution": -0.0404,
+              "direction": "negative",
+              "feature": "BMI",
+              "value": 27.5
+            },
+            {
+              "contribution": 0.03388,
+              "direction": "positive",
+              "feature": "BloodPressure",
+              "value": 72.0
+            },
+            {
+              "contribution": -0.017,
+              "direction": "negative",
+              "feature": "SkinThickness",
+              "value": 25.0
+            },
+            {
+              "contribution": 0.01081,
+              "direction": "positive",
+              "feature": "Insulin",
+              "value": 50000.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Random Forest (Provisional Final Model)",
+        "prediction": 1,
+        "prediction_label": "Diabetes",
+        "probability": {
+          "diabetes": 0.78,
+          "no_diabetes": 0.22
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (controller validates non-negative finite numbers without upper cap)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "10_extremely_low_values",
+      "input_description": "Extreme low positive values Glucose=0.0001, BMI=0.0001",
+      "http_status_code": 200,
+      "api_response": {
+        "disease": "Diabetes",
+        "explanation": {
+          "features": [
+            {
+              "contribution": -0.16348,
+              "direction": "negative",
+              "feature": "Glucose",
+              "value": 0.0001
+            },
+            {
+              "contribution": -0.12352,
+              "direction": "negative",
+              "feature": "BMI",
+              "value": 0.0001
+            },
+            {
+              "contribution": 0.03164,
+              "direction": "positive",
+              "feature": "Age",
+              "value": 34.0
+            },
+            {
+              "contribution": -0.02778,
+              "direction": "negative",
+              "feature": "Insulin",
+              "value": 100.0
+            },
+            {
+              "contribution": -0.01386,
+              "direction": "negative",
+              "feature": "DiabetesPedigreeFunction",
+              "value": 0.45
+            },
+            {
+              "contribution": 0.01223,
+              "direction": "positive",
+              "feature": "BloodPressure",
+              "value": 72.0
+            }
+          ],
+          "method": "SHAP",
+          "type": "local"
+        },
+        "message": "Prediction generated successfully",
+        "model_name": "Random Forest (Provisional Final Model)",
+        "prediction": 0,
+        "prediction_label": "No Diabetes",
+        "probability": {
+          "diabetes": 0.05,
+          "no_diabetes": 0.95
+        },
+        "saved_to_history": true,
+        "success": true
+      },
+      "expected_behaviour": "HTTP 200 (controller accepts non-negative finite floats)",
+      "actual_behaviour": "HTTP 200, success=True",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "11_incorrect_data_type",
+      "input_description": "Boolean True passed for 'Pregnancies'",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Field 'Pregnancies' must be a numeric value, not a boolean.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting boolean type",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "12_malformed_json",
+      "input_description": "Syntactically invalid JSON bytes",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400 rejecting malformed JSON",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    },
+    {
+      "test_case_name": "13_unsupported_input_format",
+      "input_description": "JSON array [1, 2, 3] instead of JSON object",
+      "http_status_code": 400,
+      "api_response": {
+        "error": "Request body must be a valid JSON object.",
+        "success": false
+      },
+      "expected_behaviour": "HTTP 400/415 rejecting non-object JSON payload",
+      "actual_behaviour": "HTTP 400, success=False",
+      "status": "PASS"
+    }
+  ]
+}

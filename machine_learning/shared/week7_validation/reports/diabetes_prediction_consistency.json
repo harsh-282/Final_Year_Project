@@ -1,0 +1,177 @@
+{
+  "disease": "diabetes",
+  "display_name": "Diabetes",
+  "dataset_name": "Original PIMA Indians Diabetes Dataset (768 records)",
+  "expected_model": "Random Forest",
+  "endpoint": "/api/diabetes/predict",
+  "direct_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\diabetes\\saved_models\\random_forest_pipeline.joblib",
+  "saved_model_path": "C:\\Users\\ADMIN\\OneDrive\\Desktop\\An AI-Assisted Clinical Decision Support Framework Using Ensemble ML For Chronic Disease Prediction\\Clinical-Decision-Support\\machine_learning\\diabetes\\saved_models\\diabetes_final_model.joblib",
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "probability_tolerance": 1e-05,
+  "total_tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "blocked": 0,
+  "overall_status": "PASS",
+  "samples": [
+    {
+      "direct_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.99,
+        "prob_positive": 0.01
+      },
+      "saved_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.99,
+        "prob_positive": 0.01
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 0,
+        "prediction_label": "No Diabetes",
+        "prob_negative": 0.99,
+        "prob_positive": 0.01,
+        "model_name": "Random Forest (Provisional Final Model)"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 0.0,
+        "prob_positive_diff": 0.0,
+        "max_prob_diff": 0.0,
+        "rounded_max_prob_diff": 0.0,
+        "api_probability_decimal_places": 4,
+        "within_tolerance": true,
+        "within_rounding_contract": true,
+        "note": null,
+        "status": "PASS"
+      },
+      "overall_status": "PASS",
+      "sample_name": "diabetes_synthetic_low_risk",
+      "input_features": {
+        "Pregnancies": 1,
+        "Glucose": 95,
+        "BloodPressure": 70,
+        "SkinThickness": 22,
+        "Insulin": 85,
+        "BMI": 24.5,
+        "DiabetesPedigreeFunction": 0.25,
+        "Age": 26
+      }
+    },
+    {
+      "direct_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.12,
+        "prob_positive": 0.88
+      },
+      "saved_prediction": {
+        "prediction": 1,
+        "prob_negative": 0.12,
+        "prob_positive": 0.88
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 1,
+        "prediction_label": "Diabetes",
+        "prob_negative": 0.12,
+        "prob_positive": 0.88,
+        "model_name": "Random Forest (Provisional Final Model)"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 0.0,
+        "prob_positive_diff": 0.0,
+        "max_prob_diff": 0.0,
+        "rounded_max_prob_diff": 0.0,
+        "api_probability_decimal_places": 4,
+        "within_tolerance": true,
+        "within_rounding_contract": true,
+        "note": null,
+        "status": "PASS"
+      },
+      "overall_status": "PASS",
+      "sample_name": "diabetes_synthetic_high_risk",
+      "input_features": {
+        "Pregnancies": 5,
+        "Glucose": 168,
+        "BloodPressure": 84,
+        "SkinThickness": 34,
+        "Insulin": 195,
+        "BMI": 35.2,
+        "DiabetesPedigreeFunction": 0.72,
+        "Age": 49
+      }
+    },
+    {
+      "direct_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.62,
+        "prob_positive": 0.38
+      },
+      "saved_prediction": {
+        "prediction": 0,
+        "prob_negative": 0.62,
+        "prob_positive": 0.38
+      },
+      "direct_vs_saved": {
+        "class_match": true,
+        "max_prob_diff": 0.0,
+        "within_tolerance": true,
+        "status": "PASS"
+      },
+      "flask_api": {
+        "status_code": 200,
+        "prediction": 0,
+        "prediction_label": "No Diabetes",
+        "prob_negative": 0.62,
+        "prob_positive": 0.38,
+        "model_name": "Random Forest (Provisional Final Model)"
+      },
+      "saved_vs_api": {
+        "class_match": true,
+        "prob_negative_diff": 0.0,
+        "prob_positive_diff": 0.0,
+        "max_prob_diff": 0.0,
+        "rounded_max_prob_diff": 0.0,
+        "api_probability_decimal_places": 4,
+        "within_tolerance": true,
+        "within_rounding_contract": true,
+        "note": null,
+        "status": "PASS"
+      },
+      "overall_status": "PASS",
+      "sample_name": "diabetes_synthetic_zero_unrecorded",
+      "input_features": {
+        "Pregnancies": 0,
+        "Glucose": 115,
+        "BloodPressure": 74,
+        "SkinThickness": 0,
+        "Insulin": 0,
+        "BMI": 28.1,
+        "DiabetesPedigreeFunction": 0.41,
+        "Age": 33
+      }
+    }
+  ]
+}

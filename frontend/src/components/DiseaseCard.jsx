@@ -10,6 +10,8 @@ function DiseaseCard({
   endpoint,
   routePath,
   status,
+  featureCount,
+  modelLabel,
   accent = "teal",
 }) {
   return (
@@ -21,6 +23,16 @@ function DiseaseCard({
         </div>
         <h3>{title}</h3>
         <p>{description}</p>
+        {(featureCount || modelLabel) && (
+          <div className="disease-meta-row">
+            {featureCount && (
+              <span className="disease-meta-chip">{featureCount}</span>
+            )}
+            {modelLabel && (
+              <span className="disease-meta-chip">{modelLabel}</span>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="disease-card-footer">

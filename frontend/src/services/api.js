@@ -59,4 +59,52 @@ export async function submitDiseasePrediction(moduleKey, payload) {
   return response.data;
 }
 
+export async function signupSendOtp(payload) {
+  const response = await apiClient.post("/api/auth/signup/send-otp", payload);
+  return response.data;
+}
+
+export async function signupVerifyOtp(payload) {
+  const response = await apiClient.post("/api/auth/signup/verify-otp", payload);
+  return response.data;
+}
+
+export async function signinWithEmail(payload) {
+  const response = await apiClient.post("/api/auth/signin", payload);
+  return response.data;
+}
+
+export async function continueWithGoogle(payload) {
+  const response = await apiClient.post("/api/auth/google", payload);
+  return response.data;
+}
+
+export async function forgotPasswordSendOtp(payload) {
+  const response = await apiClient.post(
+    "/api/auth/forgot-password/send-otp",
+    payload
+  );
+  return response.data;
+}
+
+export async function forgotPasswordReset(payload) {
+  const response = await apiClient.post(
+    "/api/auth/forgot-password/reset",
+    payload
+  );
+  return response.data;
+}
+
+export async function fetchCurrentUser(token) {
+  const response = await apiClient.get("/api/auth/me", {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  return response.data;
+}
+
+export async function subscribeUpdates(email) {
+  const response = await apiClient.post("/api/subscribe", { email });
+  return response.data;
+}
+
 export default apiClient;

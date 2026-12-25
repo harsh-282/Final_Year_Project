@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -12,6 +13,7 @@ const NAV_ITEMS = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { user, logout, openAuthModal } = useAuth();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -95,6 +97,35 @@ function Navbar() {
               {label}
             </NavLink>
           ))}
+
+          {user ? (
+            <div className="nav-auth-group">
+              <span className="user-pill" title={user.email}>
+                {user.name}
+              </span>
+              <button
+                type="button"
+                className="btn-refresh"
+                onClick={() => {
+                  logout();
+                  closeMenu();
+                }}
+              >
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-primary nav-signin-btn"
+              onClick={() => {
+                closeMenu();
+                openAuthModal("options");
+              }}
+            >
+              Sign In
+            </button>
+          )}
         </nav>
       </div>
     </header>

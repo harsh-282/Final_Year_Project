@@ -17,6 +17,13 @@ _client: MongoClient | None = None
 # Collection names reserved for future clinical decision support integration
 PREDICTIONS_COLLECTION = "predictions"
 USERS_COLLECTION = "users"
+OTP_COLLECTION = "otp_codes"
+SUBSCRIBERS_COLLECTION = "subscribers"
+
+# In-memory fallback stores used only when MongoDB is offline
+_MEM_USERS: dict[str, dict] = {}
+_MEM_OTPS: dict[str, dict] = {}
+_MEM_SUBSCRIBERS: dict[str, dict] = {}
 
 
 def _get_client() -> MongoClient | None:
@@ -140,3 +147,128 @@ def get_prediction_history(disease: str | None = None, limit: int = 20) -> list[
         return records
     except (PyMongoError, ConfigurationError):
         return []
+
+
+def get_user_by_email(email: str) -> dict | None:
+    """Fetch a user record by normalized email (MongoDB or in-memory fallback)."""
+    norm_email = email.strip().lower()
+    db = get_db()
+    if db is not None:
+        try:
+            doc = db[USERS_COLLECTION].find_one({"email": norm_email})
+            if doc:
+                doc["_id"] = str(doc["_id"])
+            return doc
+        except (PyMongoError, ConfigurationError):
+            pass
+    return _MEM_USERS.get(norm_email)
+
+
+def upsert_user(user_data: dict) -> dict:
+    """Create or update a user record by email."""
+    norm_email = user_data["email"].strip().lower()
+    now_iso = datetime.now(timezone.utc).isoformat()
+    doc = {
+        **user_data,
+        "email": norm_email,
+        "updated_at": now_iso,
+    }
+    if "created_at" not in doc:
+        doc["created_at"] = now_iso
+
+    db = get_db()
+    if db is not None:
+        try:
+            db[USERS_COLLECTION].update_one(
+                {"email": norm_email},
+                {"$set": doc},
+                upsert=True,
+            )
+            saved = db[USERS_COLLECTION].find_one({"email": norm_email})
+            if saved:
+                saved["_id"] = str(saved["_id"])
+                return saved
+        except (PyMongoError, ConfigurationError):
+            pass
+
+    existing = _MEM_USERS.get(norm_email, {})
+    merged = {**existing, **doc}
+    _MEM_USERS[norm_email] = merged
+    return merged
+
+
+def save_otp_record(email: str, purpose: str, otp_payload: dict) -> None:
+    """Store a hashed 6-digit OTP record keyed by (email, purpose)."""
+    norm_email = email.strip().lower()
+    key = f"{norm_email}::{purpose}"
+    doc = {
+        **otp_payload,
+        "email": norm_email,
+        "purpose": purpose,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+    db = get_db()
+    if db is not None:
+        try:
+            db[OTP_COLLECTION].update_one(
+                {"email": norm_email, "purpose": purpose},
+                {"$set": doc},
+                upsert=True,
+            )
+            return
+        except (PyMongoError, ConfigurationError):
+            pass
+
+    _MEM_OTPS[key] = doc
+
+
+def get_otp_record(email: str, purpose: str) -> dict | None:
+    """Retrieve an OTP record by (email, purpose)."""
+    norm_email = email.strip().lower()
+    db = get_db()
+    if db is not None:
+        try:
+            doc = db[OTP_COLLECTION].find_one({"email": norm_email, "purpose": purpose})
+            if doc:
+                doc["_id"] = str(doc["_id"])
+            return doc
+        except (PyMongoError, ConfigurationError):
+            pass
+    return _MEM_OTPS.get(f"{norm_email}::{purpose}")
+
+
+def delete_otp_record(email: str, purpose: str) -> None:
+    """Delete an OTP record after verification or expiration."""
+    norm_email = email.strip().lower()
+    db = get_db()
+    if db is not None:
+        try:
+            db[OTP_COLLECTION].delete_one({"email": norm_email, "purpose": purpose})
+            return
+        except (PyMongoError, ConfigurationError):
+            pass
+    _MEM_OTPS.pop(f"{norm_email}::{purpose}", None)
+
+
+def save_subscriber(email: str) -> dict:
+    """Persist a newsletter/updates subscriber email."""
+    norm_email = email.strip().lower()
+    doc = {
+        "email": norm_email,
+        "status": "subscribed",
+        "subscribed_at": datetime.now(timezone.utc).isoformat(),
+    }
+    db = get_db()
+    if db is not None:
+        try:
+            db[SUBSCRIBERS_COLLECTION].update_one(
+                {"email": norm_email},
+                {"$set": doc},
+                upsert=True,
+            )
+            return doc
+        except (PyMongoError, ConfigurationError):
+            pass
+    _MEM_SUBSCRIBERS[norm_email] = doc
+    return doc

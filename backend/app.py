@@ -7,6 +7,7 @@ from flask_cors import CORS
 
 from config import Config
 from routes.common_routes import common_bp
+from routes.auth_routes import auth_bp
 from routes.heart_routes import heart_bp
 from routes.diabetes_routes import diabetes_bp
 from routes.ckd_routes import ckd_bp
@@ -21,8 +22,9 @@ def create_app() -> Flask:
     # Enable CORS for the React frontend
     CORS(app, resources={r"/api/*": {"origins": Config.CORS_ORIGINS}})
 
-    # Register common and independent disease blueprints
+    # Register common, auth, and independent disease blueprints
     app.register_blueprint(common_bp)
+    app.register_blueprint(auth_bp)
     app.register_blueprint(heart_bp)
     app.register_blueprint(diabetes_bp)
     app.register_blueprint(ckd_bp)

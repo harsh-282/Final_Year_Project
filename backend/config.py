@@ -35,3 +35,16 @@ class Config:
     # MongoDB Atlas connection URI (must be supplied via environment variable)
     MONGO_URI = os.getenv("MONGO_URI", "").strip()
     MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "clinical_decision_support").strip()
+
+    # Auth & Token Signing
+    AUTH_SECRET = os.getenv("AUTH_SECRET", "cds-dev-secret-change-in-prod").strip()
+    GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+
+    # SMTP Email Configuration
+    SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+    SMTP_USER = os.getenv("SMTP_USER", "").strip()
+    SMTP_PASS = os.getenv("SMTP_PASS", "").strip()
+    SMTP_FROM_NAME = os.getenv(
+        "SMTP_FROM_NAME", "Clinical Decision Support"
+    ).strip()

@@ -107,4 +107,12 @@ export async function subscribeUpdates(email) {
   return response.data;
 }
 
+export async function sendAssistantMessage(message, page = "/") {
+  const response = await apiClient.post("/api/assistant/chat", {
+    message,
+    page,
+  });
+  return response.data;
+}
+
 export default apiClient;

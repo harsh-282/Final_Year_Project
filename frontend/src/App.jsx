@@ -3,6 +3,7 @@ import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AuthModal from "./components/AuthModal";
+import AiAssistant from "./components/AiAssistant";
 import Home from "./pages/Home";
 import HeartDisease from "./pages/HeartDisease";
 import Diabetes from "./pages/Diabetes";
@@ -32,6 +33,7 @@ function App() {
           </main>
           <Footer />
           <AuthModal />
+          <AiAssistant />
         </div>
       </BrowserRouter>
     </AuthProvider>

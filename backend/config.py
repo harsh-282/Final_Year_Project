@@ -40,6 +40,9 @@ class Config:
     AUTH_SECRET = os.getenv("AUTH_SECRET", "cds-dev-secret-change-in-prod").strip()
     GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
 
+    # Optional LLM Key for AI Assistant (works offline with built-in clinical engine if blank)
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+
     # SMTP Email Configuration
     SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com").strip()
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))

@@ -1,0 +1,47 @@
+{
+  "train_shape": [
+    36242,
+    13
+  ],
+  "test_shape": [
+    9061,
+    13
+  ],
+  "transformed_feature_count": 22,
+  "transformed_feature_names": [
+    "num__age",
+    "num__trestbps",
+    "num__chol",
+    "num__thalach",
+    "num__oldpeak",
+    "ord_bin__sex",
+    "ord_bin__fbs",
+    "ord_bin__exang",
+    "ord_bin__ca",
+    "nom__cp_1.0",
+    "nom__cp_2.0",
+    "nom__cp_3.0",
+    "nom__cp_4.0",
+    "nom__restecg_0.0",
+    "nom__restecg_1.0",
+    "nom__restecg_2.0",
+    "nom__slope_1.0",
+    "nom__slope_2.0",
+    "nom__slope_3.0",
+    "nom__thal_3.0",
+    "nom__thal_6.0",
+    "nom__thal_7.0"
+  ],
+  "train_class_distribution": {
+    "0": 19617,
+    "1": 16625
+  },
+  "test_class_distribution": {
+    "0": 4904,
+    "1": 4157
+  },
+  "train_test_index_overlap": 0,
+  "nan_after_transform": 0,
+  "inf_after_transform": 0,
+  "preprocessor_saved_path": "machine_learning/heart_disease/experiments/combined_v2_45000/saved_models/heart_v2_preprocessor.joblib"
+}

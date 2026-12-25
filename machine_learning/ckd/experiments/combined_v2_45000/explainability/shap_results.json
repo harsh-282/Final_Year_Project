@@ -1,0 +1,260 @@
+{
+  "disease": "ckd",
+  "model_name": "Random Forest (Tuned)",
+  "prediction": {
+    "class": 1,
+    "label": "CKD",
+    "probability": 1.0
+  },
+  "explanation": {
+    "method": "SHAP",
+    "type": "local",
+    "features": [
+      {
+        "feature": "htn",
+        "value": "yes",
+        "contribution": 0.07668,
+        "direction": "positive"
+      },
+      {
+        "feature": "dm",
+        "value": "yes",
+        "contribution": 0.07144,
+        "direction": "positive"
+      },
+      {
+        "feature": "sg",
+        "value": 1.011,
+        "contribution": 0.06253,
+        "direction": "positive"
+      },
+      {
+        "feature": "al",
+        "value": 1.0,
+        "contribution": 0.06048,
+        "direction": "positive"
+      },
+      {
+        "feature": "rbc",
+        "value": "abnormal",
+        "contribution": 0.04897,
+        "direction": "positive"
+      },
+      {
+        "feature": "pcc",
+        "value": "present",
+        "contribution": 0.02378,
+        "direction": "positive"
+      },
+      {
+        "feature": "ane",
+        "value": "yes",
+        "contribution": 0.02276,
+        "direction": "positive"
+      },
+      {
+        "feature": "sc",
+        "value": 0.74,
+        "contribution": -0.0207,
+        "direction": "negative"
+      },
+      {
+        "feature": "hemo",
+        "value": null,
+        "contribution": 0.01662,
+        "direction": "positive"
+      },
+      {
+        "feature": "pcv",
+        "value": 40.0,
+        "contribution": 0.01177,
+        "direction": "positive"
+      },
+      {
+        "feature": "rc",
+        "value": null,
+        "contribution": 0.01089,
+        "direction": "positive"
+      },
+      {
+        "feature": "bgr",
+        "value": 82.0,
+        "contribution": -0.00253,
+        "direction": "negative"
+      },
+      {
+        "feature": "age",
+        "value": 22.0,
+        "contribution": -0.00201,
+        "direction": "negative"
+      },
+      {
+        "feature": "appet",
+        "value": "good",
+        "contribution": -0.00182,
+        "direction": "negative"
+      },
+      {
+        "feature": "pe",
+        "value": "no",
+        "contribution": -0.00179,
+        "direction": "negative"
+      },
+      {
+        "feature": "bu",
+        "value": 39.0,
+        "contribution": -0.00167,
+        "direction": "negative"
+      },
+      {
+        "feature": "sod",
+        "value": 135.8,
+        "contribution": 0.0016,
+        "direction": "positive"
+      },
+      {
+        "feature": "pc",
+        "value": "normal",
+        "contribution": -0.00121,
+        "direction": "negative"
+      },
+      {
+        "feature": "bp",
+        "value": 56.0,
+        "contribution": -0.00068,
+        "direction": "negative"
+      },
+      {
+        "feature": "wc",
+        "value": null,
+        "contribution": 0.00058,
+        "direction": "positive"
+      },
+      {
+        "feature": "su",
+        "value": 0.0,
+        "contribution": -0.00046,
+        "direction": "negative"
+      },
+      {
+        "feature": "pot",
+        "value": 3.9,
+        "contribution": -0.00032,
+        "direction": "negative"
+      },
+      {
+        "feature": "cad",
+        "value": "no",
+        "contribution": -4e-05,
+        "direction": "negative"
+      },
+      {
+        "feature": "ba",
+        "value": "notpresent",
+        "contribution": -1e-05,
+        "direction": "negative"
+      }
+    ]
+  },
+  "global_feature_importance": [
+    {
+      "feature": "hemo",
+      "importance": 0.0707
+    },
+    {
+      "feature": "htn",
+      "importance": 0.06775
+    },
+    {
+      "feature": "sg",
+      "importance": 0.064
+    },
+    {
+      "feature": "dm",
+      "importance": 0.05514
+    },
+    {
+      "feature": "sc",
+      "importance": 0.05319
+    },
+    {
+      "feature": "pcv",
+      "importance": 0.04783
+    },
+    {
+      "feature": "al",
+      "importance": 0.04538
+    },
+    {
+      "feature": "rc",
+      "importance": 0.03294
+    },
+    {
+      "feature": "appet",
+      "importance": 0.01826
+    },
+    {
+      "feature": "bgr",
+      "importance": 0.01401
+    },
+    {
+      "feature": "pe",
+      "importance": 0.0131
+    },
+    {
+      "feature": "pc",
+      "importance": 0.01145
+    },
+    {
+      "feature": "bu",
+      "importance": 0.00786
+    },
+    {
+      "feature": "sod",
+      "importance": 0.00684
+    },
+    {
+      "feature": "rbc",
+      "importance": 0.00668
+    },
+    {
+      "feature": "ane",
+      "importance": 0.0063
+    },
+    {
+      "feature": "su",
+      "importance": 0.00587
+    },
+    {
+      "feature": "bp",
+      "importance": 0.00488
+    },
+    {
+      "feature": "cad",
+      "importance": 0.00224
+    },
+    {
+      "feature": "pcc",
+      "importance": 0.00216
+    },
+    {
+      "feature": "age",
+      "importance": 0.00198
+    },
+    {
+      "feature": "pot",
+      "importance": 0.00176
+    },
+    {
+      "feature": "wc",
+      "importance": 0.0013
+    },
+    {
+      "feature": "ba",
+      "importance": 0.00018
+    }
+  ],
+  "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis.",
+  "explainer_type": "TreeExplainer",
+  "sample_actual_label": 1
+}

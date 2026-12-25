@@ -1,0 +1,26 @@
+{
+  "Model": "Stacking Ensemble",
+  "CV_Acc": 0.9783,
+  "CV_Acc_Std": 0.002,
+  "CV_F1": 0.9764,
+  "CV_F1_Std": 0.0021,
+  "CV_ROC_AUC": 0.9978,
+  "CV_ROC_AUC_Std": 0.0004,
+  "Test_Acc": 0.9783,
+  "Test_Prec": 0.9762,
+  "Test_Rec": 0.9764,
+  "Test_F1": 0.9763,
+  "Test_ROC_AUC": 0.9972,
+  "Test_PR_AUC": 0.9969,
+  "Test_Brier": 0.0175,
+  "Confusion_Matrix": [
+    [
+      4805,
+      99
+    ],
+    [
+      98,
+      4059
+    ]
+  ]
+}

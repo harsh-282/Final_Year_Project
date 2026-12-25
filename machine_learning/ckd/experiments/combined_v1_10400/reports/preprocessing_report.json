@@ -1,0 +1,59 @@
+{
+  "train_shape": [
+    8320,
+    24
+  ],
+  "test_shape": [
+    2080,
+    24
+  ],
+  "transformed_feature_count": 34,
+  "transformed_feature_names": [
+    "num__age",
+    "num__bp",
+    "num__sg",
+    "num__al",
+    "num__su",
+    "num__bgr",
+    "num__bu",
+    "num__sc",
+    "num__sod",
+    "num__pot",
+    "num__hemo",
+    "num__pcv",
+    "num__wc",
+    "num__rc",
+    "cat__rbc_abnormal",
+    "cat__rbc_normal",
+    "cat__pc_abnormal",
+    "cat__pc_normal",
+    "cat__pcc_notpresent",
+    "cat__pcc_present",
+    "cat__ba_notpresent",
+    "cat__ba_present",
+    "cat__htn_no",
+    "cat__htn_yes",
+    "cat__dm_no",
+    "cat__dm_yes",
+    "cat__cad_no",
+    "cat__cad_yes",
+    "cat__appet_good",
+    "cat__appet_poor",
+    "cat__pe_no",
+    "cat__pe_yes",
+    "cat__ane_no",
+    "cat__ane_yes"
+  ],
+  "train_class_distribution": {
+    "0": 3120,
+    "1": 5200
+  },
+  "test_class_distribution": {
+    "0": 780,
+    "1": 1300
+  },
+  "train_test_index_overlap": 0,
+  "nan_after_transform": 0,
+  "inf_after_transform": 0,
+  "preprocessor_saved_path": "machine_learning/ckd/experiments/combined_v1_10400/saved_models/ckd_preprocessor.joblib"
+}

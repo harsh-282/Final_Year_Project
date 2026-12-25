@@ -1,0 +1,70 @@
+{
+  "dataset": "diabetes_dataset_10768.csv",
+  "total_rows": 10768,
+  "zero_as_missing_columns": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "imputation_note": "Imputers are fitted strictly on X_train (never on full dataset).",
+  "columns": [
+    {
+      "feature": "Pregnancies",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 0,
+      "total_missing_after_conversion": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "Glucose",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 87,
+      "total_missing_after_conversion": 87,
+      "missing_pct": 0.81
+    },
+    {
+      "feature": "BloodPressure",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 471,
+      "total_missing_after_conversion": 471,
+      "missing_pct": 4.37
+    },
+    {
+      "feature": "SkinThickness",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 3190,
+      "total_missing_after_conversion": 3190,
+      "missing_pct": 29.62
+    },
+    {
+      "feature": "Insulin",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 5195,
+      "total_missing_after_conversion": 5195,
+      "missing_pct": 48.24
+    },
+    {
+      "feature": "BMI",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 159,
+      "total_missing_after_conversion": 159,
+      "missing_pct": 1.48
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 0,
+      "total_missing_after_conversion": 0,
+      "missing_pct": 0.0
+    },
+    {
+      "feature": "Age",
+      "explicit_nan_before": 0,
+      "zero_converted_to_nan": 0,
+      "total_missing_after_conversion": 0,
+      "missing_pct": 0.0
+    }
+  ]
+}

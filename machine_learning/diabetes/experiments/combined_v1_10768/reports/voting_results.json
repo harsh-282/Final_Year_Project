@@ -1,0 +1,27 @@
+{
+  "Model": "Soft Voting Ensemble",
+  "CV_Acc": 0.8009,
+  "CV_Prec": 0.7588,
+  "CV_Rec": 0.6301,
+  "CV_F1": 0.6881,
+  "CV_F1_Std": 0.0128,
+  "CV_ROC_AUC": 0.8645,
+  "Test_Acc": 0.805,
+  "Test_Prec": 0.7669,
+  "Test_Rec": 0.6343,
+  "Test_F1": 0.6943,
+  "Test_ROC_AUC": 0.8653,
+  "Test_PR_AUC": 0.7957,
+  "Test_Brier": 0.1376,
+  "confusion_matrix": [
+    [
+      1257,
+      145
+    ],
+    [
+      275,
+      477
+    ]
+  ],
+  "saved_file": "soft_voting.joblib"
+}

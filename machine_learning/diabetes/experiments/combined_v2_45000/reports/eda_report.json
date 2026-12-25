@@ -1,0 +1,256 @@
+{
+  "experiment": "Diabetes Combined Dataset Experiment — Version 2",
+  "dataset_path": "machine_learning/diabetes/dataset/diabetes_dataset_45768.csv",
+  "shape": {
+    "rows": 45768,
+    "columns": 9
+  },
+  "columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Outcome"
+  ],
+  "first_5_records": [
+    {
+      "Pregnancies": 6,
+      "Glucose": 148,
+      "BloodPressure": 72,
+      "SkinThickness": 35,
+      "Insulin": 0,
+      "BMI": 33.6,
+      "DiabetesPedigreeFunction": 0.627,
+      "Age": 50,
+      "Outcome": 1
+    },
+    {
+      "Pregnancies": 1,
+      "Glucose": 85,
+      "BloodPressure": 66,
+      "SkinThickness": 29,
+      "Insulin": 0,
+      "BMI": 26.6,
+      "DiabetesPedigreeFunction": 0.351,
+      "Age": 31,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 8,
+      "Glucose": 183,
+      "BloodPressure": 64,
+      "SkinThickness": 0,
+      "Insulin": 0,
+      "BMI": 23.3,
+      "DiabetesPedigreeFunction": 0.672,
+      "Age": 32,
+      "Outcome": 1
+    },
+    {
+      "Pregnancies": 1,
+      "Glucose": 89,
+      "BloodPressure": 66,
+      "SkinThickness": 23,
+      "Insulin": 94,
+      "BMI": 28.1,
+      "DiabetesPedigreeFunction": 0.167,
+      "Age": 21,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 0,
+      "Glucose": 137,
+      "BloodPressure": 40,
+      "SkinThickness": 35,
+      "Insulin": 168,
+      "BMI": 43.1,
+      "DiabetesPedigreeFunction": 2.288,
+      "Age": 33,
+      "Outcome": 1
+    }
+  ],
+  "last_5_records": [
+    {
+      "Pregnancies": 0,
+      "Glucose": 134,
+      "BloodPressure": 94,
+      "SkinThickness": 47,
+      "Insulin": 163,
+      "BMI": 40.9,
+      "DiabetesPedigreeFunction": 0.235,
+      "Age": 24,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 2,
+      "Glucose": 76,
+      "BloodPressure": 55,
+      "SkinThickness": 31,
+      "Insulin": 60,
+      "BMI": 33.5,
+      "DiabetesPedigreeFunction": 1.268,
+      "Age": 26,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 1,
+      "Glucose": 101,
+      "BloodPressure": 50,
+      "SkinThickness": 16,
+      "Insulin": 68,
+      "BMI": 24.0,
+      "DiabetesPedigreeFunction": 0.553,
+      "Age": 26,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 2,
+      "Glucose": 98,
+      "BloodPressure": 61,
+      "SkinThickness": 18,
+      "Insulin": 162,
+      "BMI": 36.6,
+      "DiabetesPedigreeFunction": 0.482,
+      "Age": 23,
+      "Outcome": 0
+    },
+    {
+      "Pregnancies": 2,
+      "Glucose": 107,
+      "BloodPressure": 58,
+      "SkinThickness": 27,
+      "Insulin": 177,
+      "BMI": 28.4,
+      "DiabetesPedigreeFunction": 0.447,
+      "Age": 21,
+      "Outcome": 0
+    }
+  ],
+  "dtypes": {
+    "Pregnancies": "int64",
+    "Glucose": "int64",
+    "BloodPressure": "int64",
+    "SkinThickness": "int64",
+    "Insulin": "int64",
+    "BMI": "float64",
+    "DiabetesPedigreeFunction": "float64",
+    "Age": "int64",
+    "Outcome": "int64"
+  },
+  "target_distribution": {
+    "0": 29796,
+    "1": 15972
+  },
+  "target_percentages": {
+    "0": 65.1,
+    "1": 34.9
+  },
+  "missing_counts": {
+    "Pregnancies": 0,
+    "Glucose": 0,
+    "BloodPressure": 0,
+    "SkinThickness": 0,
+    "Insulin": 0,
+    "BMI": 0,
+    "DiabetesPedigreeFunction": 0,
+    "Age": 0,
+    "Outcome": 0
+  },
+  "missing_percentages": {
+    "Pregnancies": 0.0,
+    "Glucose": 0.0,
+    "BloodPressure": 0.0,
+    "SkinThickness": 0.0,
+    "Insulin": 0.0,
+    "BMI": 0.0,
+    "DiabetesPedigreeFunction": 0.0,
+    "Age": 0.0,
+    "Outcome": 0.0
+  },
+  "exact_duplicate_rows": 0,
+  "feature_only_duplicates": 0,
+  "overlap_with_pima_768": 768,
+  "overlap_with_v1_10768": 10768,
+  "descriptive_statistics": {
+    "Pregnancies": {
+      "mean": 3.7454,
+      "median": 3.0,
+      "std": 3.3887,
+      "min": 0.0,
+      "max": 17.0
+    },
+    "Glucose": {
+      "mean": 121.1841,
+      "median": 118.0,
+      "std": 32.0808,
+      "min": 0.0,
+      "max": 199.0
+    },
+    "BloodPressure": {
+      "mean": 68.7357,
+      "median": 71.0,
+      "std": 19.4949,
+      "min": 0.0,
+      "max": 122.0
+    },
+    "SkinThickness": {
+      "mean": 20.5443,
+      "median": 23.0,
+      "std": 15.9877,
+      "min": 0.0,
+      "max": 99.0
+    },
+    "Insulin": {
+      "mean": 80.363,
+      "median": 27.0,
+      "std": 115.8415,
+      "min": 0.0,
+      "max": 846.0
+    },
+    "BMI": {
+      "mean": 32.1975,
+      "median": 32.3,
+      "std": 7.934,
+      "min": 0.0,
+      "max": 67.1
+    },
+    "DiabetesPedigreeFunction": {
+      "mean": 0.4836,
+      "median": 0.403,
+      "std": 0.3274,
+      "min": 0.078,
+      "max": 2.42
+    },
+    "Age": {
+      "mean": 33.0125,
+      "median": 30.0,
+      "std": 11.2666,
+      "min": 21.0,
+      "max": 81.0
+    }
+  },
+  "iqr_outlier_counts": {
+    "Pregnancies": 435,
+    "Glucose": 323,
+    "BloodPressure": 2618,
+    "SkinThickness": 43,
+    "Insulin": 1967,
+    "BMI": 1053,
+    "DiabetesPedigreeFunction": 1481,
+    "Age": 720
+  },
+  "pearson_correlation_with_target": {
+    "Pregnancies": 0.2183,
+    "Glucose": 0.4652,
+    "BloodPressure": 0.071,
+    "SkinThickness": 0.0652,
+    "Insulin": 0.1247,
+    "BMI": 0.279,
+    "DiabetesPedigreeFunction": 0.1859,
+    "Age": 0.2549
+  }
+}

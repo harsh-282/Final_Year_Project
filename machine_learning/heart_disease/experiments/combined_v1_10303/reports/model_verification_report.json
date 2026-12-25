@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "model_loaded": true,
+  "preprocessor_loaded": true,
+  "feature_count": 13,
+  "synthetic_prediction": 1,
+  "synthetic_probabilities": [
+    0.001179,
+    0.998821
+  ],
+  "probability_sum": 1.0,
+  "reload_consistent": true,
+  "invalid_input_checks": {
+    "missing_feature_rejected": true,
+    "wrong_feature_count_rejected": true,
+    "nonnumeric_rejected": true,
+    "unsupported_categorical_rejected": true
+  },
+  "xai_artifacts_verified": {
+    "shap_json": true,
+    "lime_json": true
+  },
+  "disclaimer": "Academic research prototype only. Not medically validated."
+}

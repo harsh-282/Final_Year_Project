@@ -1,0 +1,119 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "disease_name": "Chronic Kidney Disease (CKD)",
+  "experiment_name": "CKD Combined Dataset Experiment — Version 1",
+  "dataset_name": "kidney_disease_dataset_10400.csv",
+  "dataset_record_count": 10400,
+  "input_feature_names": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "target_column": "classification",
+  "target_encoding": {
+    "notckd": 0,
+    "ckd": 1
+  },
+  "selected_model_name": "Random Forest (Tuned)",
+  "model_parameters": "RandomForestClassifier(n_estimators=250, n_jobs=-1, random_state=42)",
+  "preprocessing": {
+    "transformed_feature_count": 34,
+    "imputation_strategy": {
+      "numerical": "SimpleImputer(strategy='median')",
+      "categorical": "SimpleImputer(strategy='most_frequent')"
+    },
+    "encoding_strategy": "OneHotEncoder(handle_unknown='ignore', sparse_output=False)",
+    "scaling_strategy": "StandardScaler()"
+  },
+  "train_test_split": {
+    "train_rows": 8320,
+    "test_rows": 2080,
+    "stratify": true,
+    "random_state": 42
+  },
+  "selected_metrics": {
+    "Model": "Random Forest (Tuned)",
+    "CV_Acc": 0.9996,
+    "CV_Acc_Std": 0.0005,
+    "CV_F1": 0.9997,
+    "CV_F1_Std": 0.0004,
+    "CV_ROC_AUC": 1.0,
+    "CV_ROC_AUC_Std": 0.0,
+    "Test_Acc": 0.9981,
+    "Test_Prec": 0.9992,
+    "Test_Rec": 0.9977,
+    "Test_F1": 0.9985,
+    "Test_ROC_AUC": 1.0,
+    "Test_PR_AUC": 1.0,
+    "Test_Brier": 0.0018,
+    "Confusion_Matrix": [
+      [
+        779,
+        1
+      ],
+      [
+        3,
+        1297
+      ]
+    ]
+  },
+  "top_shap_features": [
+    {
+      "feature": "htn",
+      "importance": 0.0726
+    },
+    {
+      "feature": "hemo",
+      "importance": 0.06164
+    },
+    {
+      "feature": "sg",
+      "importance": 0.06092
+    },
+    {
+      "feature": "al",
+      "importance": 0.05717
+    },
+    {
+      "feature": "dm",
+      "importance": 0.05567
+    }
+  ],
+  "xai_methods": [
+    "TreeExplainer",
+    "LIME (LimeTabularExplainer)"
+  ],
+  "model_creation_date_utc": "2026-12-18T15:38:16.976886+00:00",
+  "library_versions": {
+    "python": "3.13.1",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "scikit_learn": "1.7.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "joblib": "1.5.1"
+  },
+  "flask_connected": false,
+  "disclaimer": "Academic research prototype only. Not medically validated."
+}

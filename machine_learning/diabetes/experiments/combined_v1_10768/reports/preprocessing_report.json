@@ -1,0 +1,58 @@
+{
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "zero_as_missing_columns": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "imputation_strategy": "SimpleImputer(strategy='median')",
+  "scaling_strategy": "StandardScaler()",
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "x_train_shape": [
+      8614,
+      8
+    ],
+    "x_test_shape": [
+      2154,
+      8
+    ],
+    "y_train_shape": [
+      8614
+    ],
+    "y_test_shape": [
+      2154
+    ],
+    "train_test_index_overlap": 0,
+    "train_class_distribution": {
+      "0": 5608,
+      "1": 3006,
+      "positive_pct": 34.9
+    },
+    "test_class_distribution": {
+      "0": 1402,
+      "1": 752,
+      "positive_pct": 34.91
+    }
+  },
+  "post_transform_checks": {
+    "train_nans": 0,
+    "test_nans": 0,
+    "train_infs": 0,
+    "test_infs": 0
+  },
+  "saved_preprocessor": "saved_models\\diabetes_preprocessor.joblib"
+}

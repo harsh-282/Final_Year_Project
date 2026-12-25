@@ -1,0 +1,45 @@
+{
+  "total_records": 45303,
+  "features_with_missing_values": {
+    "ca": {
+      "missing_count": 598,
+      "missing_percentage": 1.32
+    },
+    "thal": {
+      "missing_count": 299,
+      "missing_percentage": 0.66
+    }
+  },
+  "infinite_values": {
+    "age": 0,
+    "sex": 0,
+    "cp": 0,
+    "trestbps": 0,
+    "chol": 0,
+    "fbs": 0,
+    "restecg": 0,
+    "thalach": 0,
+    "exang": 0,
+    "oldpeak": 0,
+    "slope": 0,
+    "ca": 0,
+    "thal": 0,
+    "target": 0
+  },
+  "invalid_categorical_codes": {
+    "sex": [],
+    "cp": [],
+    "fbs": [],
+    "restecg": [],
+    "exang": [],
+    "slope": [],
+    "ca": [],
+    "thal": []
+  },
+  "imputation_strategy": {
+    "numerical_features": "SimpleImputer(strategy='median')",
+    "ordinal_binary_features": "SimpleImputer(strategy='most_frequent')",
+    "nominal_features": "SimpleImputer(strategy='most_frequent')",
+    "leakage_control": "Fitted strictly on training data / CV training folds only."
+  }
+}

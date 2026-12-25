@@ -1,0 +1,97 @@
+{
+  "experiment_name": "Diabetes Combined Dataset Experiment \u2014 Version 1",
+  "dataset_name": "diabetes_dataset_10768.csv",
+  "dataset_version": "combined_v1_10768",
+  "dataset_dimensions": {
+    "rows": 10768,
+    "columns": 9,
+    "input_features": 8
+  },
+  "target_column": "Outcome",
+  "target_mapping": {
+    "0": "No Diabetes",
+    "1": "Diabetes"
+  },
+  "feature_names": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "exact_feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "preprocessing_details": {
+    "zero_as_missing_columns": [
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI"
+    ],
+    "imputation": "SimpleImputer(strategy='median') (fit on train only)",
+    "scaling": "StandardScaler() (fit on train only)",
+    "preprocessor_file": "saved_models/diabetes_preprocessor.joblib"
+  },
+  "selected_algorithm": "Stacking (Tuned)",
+  "model_parameters": {
+    "base_estimators": [
+      "LogisticRegression(C=0.05)",
+      "RandomForest(n=250, max_depth=10, min_samples_split=5)",
+      "SVC(C=0.5, kernel='rbf')",
+      "XGBoost(n=100, max_depth=4, lr=0.05, subsample=0.8)"
+    ],
+    "meta_learner": "LogisticRegression(max_iter=1000, random_state=42)",
+    "stack_method": "predict_proba"
+  },
+  "training_configuration": {
+    "split": "80/20 stratified",
+    "random_state": 42,
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)"
+  },
+  "evaluation_metrics": {
+    "Model": "Stacking (Tuned)",
+    "CV_Accuracy": 0.8029,
+    "CV_Accuracy_Std": 0.0038,
+    "CV_F1": 0.6931,
+    "CV_F1_Std": 0.0108,
+    "CV_ROC_AUC": 0.8669,
+    "CV_ROC_AUC_Std": 0.0072,
+    "Test_Accuracy": 0.8018,
+    "Test_Precision": 0.7543,
+    "Test_Recall": 0.641,
+    "Test_F1": 0.693,
+    "Test_ROC_AUC": 0.8653,
+    "Test_PR_AUC": 0.7957,
+    "Brier_Score": 0.1386
+  },
+  "confusion_matrix": [
+    [
+      1245,
+      157
+    ],
+    [
+      270,
+      482
+    ]
+  ],
+  "explainability": {
+    "shap": "explainability/shap_results.json",
+    "lime": "explainability/lime_results.json",
+    "plots": "explainability/plots/"
+  },
+  "created_at_utc": "2026-12-14T09:54:05.322662+00:00",
+  "python_version": "3.13.1",
+  "disclaimer": "Academic research prototype only. Not medically validated."
+}

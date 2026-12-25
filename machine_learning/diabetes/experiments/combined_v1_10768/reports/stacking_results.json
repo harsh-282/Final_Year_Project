@@ -1,0 +1,27 @@
+{
+  "Model": "Stacking Ensemble",
+  "CV_Acc": 0.8028,
+  "CV_Prec": 0.7608,
+  "CV_Rec": 0.6347,
+  "CV_F1": 0.6917,
+  "CV_F1_Std": 0.0116,
+  "CV_ROC_AUC": 0.865,
+  "Test_Acc": 0.8069,
+  "Test_Prec": 0.7642,
+  "Test_Rec": 0.6463,
+  "Test_F1": 0.7003,
+  "Test_ROC_AUC": 0.8653,
+  "Test_PR_AUC": 0.7966,
+  "Test_Brier": 0.1386,
+  "confusion_matrix": [
+    [
+      1252,
+      150
+    ],
+    [
+      266,
+      486
+    ]
+  ],
+  "saved_file": "stacking.joblib"
+}

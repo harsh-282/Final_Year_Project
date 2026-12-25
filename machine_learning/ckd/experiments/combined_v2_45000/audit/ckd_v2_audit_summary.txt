@@ -1,0 +1,15 @@
+CKD COMBINED V2 (45,400 RECORDS) — AUDIT SUMMARY
+============================================================
+Conclusion: AUDIT PASSED WITH WARNINGS
+Zero train-test, preprocessing, CV, or stacking leakage was found. Warnings reflect cumulative/nested provenance (10,400 V1 rows included verbatim, 35,000 synthetic/augmented rows, and strong feature-target separation yielding ROC-AUC=1.0000), which does not establish independent clinical generalisation.
+------------------------------------------------------------
+[PASS] Exact & feature-only duplicates: Exact duplicates=0, feature-only duplicates=0.
+[WARNING] V1-to-V2 & Original-to-V2 overlap: 10400/10,400 V1 rows and 400/400 original UCI CKD rows appear verbatim in V2 (nested/cumulative dataset).
+[WARNING] Additional 35,000-row provenance: Extra 35,000 rows preserve exact V1 CKD rate (0.6250 vs 0.6250) and missingness (0.1029 vs 0.1057) with 0 duplicates, consistent with synthetic/augmented expansion.
+[WARNING] Train-test contamination & near-duplicates: Index overlap=0, exact train-test feature overlap=0, min NN dist=0.0016 (median=0.2385), NN dist <=0.1 count=460, <=0.5 count=7120.
+[PASS] ID & target exclusion: ID in features=False, target 'classification' in features=False. Exact 24 CKD predictors verified.
+[WARNING] Feature-target separation & ROC-AUC = 1.0000: Strong clinical separation (hemo=-0.7728, pcv=-0.7481, sg=-0.7376, rc=-0.7048, al=0.6249) plus synthetic/augmented alignment explains ROC-AUC=1.0000.
+[PASS] Preprocessing, CV & tuning isolation: Pipeline=['prep', 'clf']; median/most_frequent imputation, StandardScaler, OneHotEncoder, tuning, and model selection ran strictly on X_train (36,320 rows) without touching X_test (9,080 rows).
+[PASS] Stacking OOF verification: StratifiedKFold OOF predict_proba verified (True).
+[PASS] Saved model & metadata consistency: 'Random Forest (Tuned)' verified on X_test: Acc=0.9998, F1=0.9998, ROC-AUC=1.0.
+[PASS] Repeated Stratified CV stability (3x2): Acc=0.99975±0.00021, F1=0.9998±0.00017, ROC-AUC=1.0±0.0 (min 0.99999).

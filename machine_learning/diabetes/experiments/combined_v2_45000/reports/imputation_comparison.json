@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "imputation_strategy": "Median Imputation",
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.7758,
+      "cv_f1": 0.643,
+      "cv_roc_auc": 0.8399
+    },
+    {
+      "imputation_strategy": "Median Imputation",
+      "model": "Random Forest",
+      "cv_accuracy": 0.8923,
+      "cv_f1": 0.8355,
+      "cv_roc_auc": 0.957
+    },
+    {
+      "imputation_strategy": "KNN Imputation (k=5)",
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.7764,
+      "cv_f1": 0.645,
+      "cv_roc_auc": 0.8413
+    },
+    {
+      "imputation_strategy": "KNN Imputation (k=5)",
+      "model": "Random Forest",
+      "cv_accuracy": 0.8817,
+      "cv_f1": 0.8199,
+      "cv_roc_auc": 0.9489
+    }
+  ]
+}

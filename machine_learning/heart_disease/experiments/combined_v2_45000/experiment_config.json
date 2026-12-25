@@ -1,0 +1,47 @@
+{
+  "experiment_name": "Heart Disease Combined Dataset Experiment — Version 2",
+  "experiment_id": "combined_v2_45000",
+  "disease": "heart_disease",
+  "dataset_relative_path": "machine_learning/heart_disease/dataset/heart_disease_dataset_45303.csv",
+  "v1_dataset_relative_path": "machine_learning/heart_disease/dataset/heart_disease_dataset_10303.csv",
+  "original_dataset_relative_path": "machine_learning/heart_disease/dataset/heart_disease_cleveland.csv",
+  "target_column": "target",
+  "target_mapping": {
+    "0": "No Heart Disease",
+    "1": "Heart Disease"
+  },
+  "feature_order": [
+    "age", "sex", "cp", "trestbps", "chol", "fbs", "restecg",
+    "thalach", "exang", "oldpeak", "slope", "ca", "thal"
+  ],
+  "numerical_features": [
+    "age", "trestbps", "chol", "thalach", "oldpeak"
+  ],
+  "ordinal_binary_features": [
+    "sex", "fbs", "exang", "ca"
+  ],
+  "nominal_features": [
+    "cp", "restecg", "slope", "thal"
+  ],
+  "allowed_discrete_values": {
+    "sex": [0, 1],
+    "cp": [1, 2, 3, 4],
+    "fbs": [0, 1],
+    "restecg": [0, 1, 2],
+    "exang": [0, 1],
+    "slope": [1, 2, 3],
+    "ca": [0, 1, 2, 3],
+    "thal": [3, 6, 7]
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "flask_connected": false
+}

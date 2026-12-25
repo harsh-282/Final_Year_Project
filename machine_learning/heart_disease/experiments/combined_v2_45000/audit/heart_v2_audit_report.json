@@ -1,0 +1,98 @@
+{
+  "audit_timestamp_utc": "2026-12-24T16:32:44.166638+00:00",
+  "experiment_audited": "machine_learning/heart_disease/experiments/combined_v2_45000/",
+  "overall_conclusion": "AUDIT PASSED WITH WARNINGS",
+  "conclusion_explanation": "Zero train-test, preprocessing, CV, or stacking leakage was found. Warnings reflect cumulative/nested provenance (10,303 V1 rows included verbatim and 35,000 synthetic/augmented rows), which does not establish independent clinical generalization.",
+  "audit_areas": [
+    {
+      "area": "Exact & feature-only duplicates",
+      "status": "PASS",
+      "findings": "Exact duplicates=0, feature-only duplicates=0."
+    },
+    {
+      "area": "V1-to-V2 & Cleveland-to-V2 overlap",
+      "status": "WARNING",
+      "findings": "10303/10,303 V1 rows and 297/297 non-null Cleveland rows appear verbatim in V2 (nested/cumulative dataset)."
+    },
+    {
+      "area": "Additional 35,000-row provenance",
+      "status": "WARNING",
+      "findings": "Extra 35,000 rows preserve exact V1 target rate (0.4587 vs 0.4587) with 0 duplicates, consistent with synthetic/augmented expansion rather than an independent hospital cohort."
+    },
+    {
+      "area": "Train-test contamination & near-duplicates",
+      "status": "WARNING",
+      "findings": "Index overlap=0, exact train-test feature overlap=0, min NN dist=0.0192 (median=0.1564), NN dist <=0.1 count=1531, <=0.3 count=6940."
+    },
+    {
+      "area": "ID & target exclusion",
+      "status": "PASS",
+      "findings": "ID in features=False, target 'target' in features=False. Exact 13 Cleveland features verified."
+    },
+    {
+      "area": "Feature-target correlation check",
+      "status": "PASS",
+      "findings": "Top correlations: thal=0.5228, ca=0.4566, exang=0.4312, oldpeak=0.4241 (no single-feature target leakage)."
+    },
+    {
+      "area": "Preprocessing, CV & tuning isolation",
+      "status": "PASS",
+      "findings": "Pipeline=['prep', 'clf']; median/most_frequent imputation, StandardScaler, OneHotEncoder, tuning, and model selection ran strictly on X_train (36,242 rows) without touching X_test (9,061 rows)."
+    },
+    {
+      "area": "Stacking OOF verification",
+      "status": "PASS",
+      "findings": "StratifiedKFold OOF predict_proba verified (True)."
+    },
+    {
+      "area": "Saved model & metadata consistency",
+      "status": "PASS",
+      "findings": "'Random Forest (Tuned)' verified on X_test: Acc=0.977, F1=0.975, ROC-AUC=0.9976."
+    },
+    {
+      "area": "Repeated Stratified CV stability (3x2)",
+      "status": "PASS",
+      "findings": "Acc=0.9775±0.0017, F1=0.9754±0.0018, ROC-AUC=0.998±0.0002 (min 0.9977)."
+    }
+  ],
+  "feature_correlations": {
+    "age": 0.2167,
+    "sex": 0.2766,
+    "cp": 0.416,
+    "trestbps": 0.1382,
+    "chol": 0.0794,
+    "fbs": 0.0177,
+    "restecg": 0.1656,
+    "thalach": -0.4225,
+    "exang": 0.4312,
+    "oldpeak": 0.4241,
+    "slope": 0.3445,
+    "ca": 0.4566,
+    "thal": 0.5228
+  },
+  "repeated_stratified_cv": {
+    "n_splits": 3,
+    "n_repeats": 2,
+    "total_folds": 6,
+    "accuracy": {
+      "mean": 0.9775,
+      "std": 0.0017,
+      "min": 0.9758
+    },
+    "f1": {
+      "mean": 0.9754,
+      "std": 0.0018,
+      "min": 0.9736
+    },
+    "roc_auc": {
+      "mean": 0.998,
+      "std": 0.0002,
+      "min": 0.9977
+    }
+  },
+  "verified_test_metrics": {
+    "accuracy": 0.977,
+    "f1": 0.975,
+    "roc_auc": 0.9976
+  }
+}

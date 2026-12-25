@@ -1,0 +1,99 @@
+{
+  "audit_timestamp_utc": "2026-12-24T17:56:40.465123+00:00",
+  "experiment_audited": "machine_learning/ckd/experiments/combined_v2_45000/",
+  "overall_conclusion": "AUDIT PASSED WITH WARNINGS",
+  "conclusion_explanation": "Zero train-test, preprocessing, CV, or stacking leakage was found. Warnings reflect cumulative/nested provenance (10,400 V1 rows included verbatim, 35,000 synthetic/augmented rows, and strong feature-target separation yielding ROC-AUC=1.0000), which does not establish independent clinical generalisation.",
+  "audit_areas": [
+    {
+      "area": "Exact & feature-only duplicates",
+      "status": "PASS",
+      "findings": "Exact duplicates=0, feature-only duplicates=0."
+    },
+    {
+      "area": "V1-to-V2 & Original-to-V2 overlap",
+      "status": "WARNING",
+      "findings": "10400/10,400 V1 rows and 400/400 original UCI CKD rows appear verbatim in V2 (nested/cumulative dataset)."
+    },
+    {
+      "area": "Additional 35,000-row provenance",
+      "status": "WARNING",
+      "findings": "Extra 35,000 rows preserve exact V1 CKD rate (0.6250 vs 0.6250) and missingness (0.1029 vs 0.1057) with 0 duplicates, consistent with synthetic/augmented expansion."
+    },
+    {
+      "area": "Train-test contamination & near-duplicates",
+      "status": "WARNING",
+      "findings": "Index overlap=0, exact train-test feature overlap=0, min NN dist=0.0016 (median=0.2385), NN dist <=0.1 count=460, <=0.5 count=7120."
+    },
+    {
+      "area": "ID & target exclusion",
+      "status": "PASS",
+      "findings": "ID in features=False, target 'classification' in features=False. Exact 24 CKD predictors verified."
+    },
+    {
+      "area": "Feature-target separation & ROC-AUC = 1.0000",
+      "status": "WARNING",
+      "findings": "Strong clinical separation (hemo=-0.7728, pcv=-0.7481, sg=-0.7376, rc=-0.7048, al=0.6249) plus synthetic/augmented alignment explains ROC-AUC=1.0000."
+    },
+    {
+      "area": "Preprocessing, CV & tuning isolation",
+      "status": "PASS",
+      "findings": "Pipeline=['prep', 'clf']; median/most_frequent imputation, StandardScaler, OneHotEncoder, tuning, and model selection ran strictly on X_train (36,320 rows) without touching X_test (9,080 rows)."
+    },
+    {
+      "area": "Stacking OOF verification",
+      "status": "PASS",
+      "findings": "StratifiedKFold OOF predict_proba verified (True)."
+    },
+    {
+      "area": "Saved model & metadata consistency",
+      "status": "PASS",
+      "findings": "'Random Forest (Tuned)' verified on X_test: Acc=0.9998, F1=0.9998, ROC-AUC=1.0."
+    },
+    {
+      "area": "Repeated Stratified CV stability (3x2)",
+      "status": "PASS",
+      "findings": "Acc=0.99975±0.00021, F1=0.9998±0.00017, ROC-AUC=1.0±0.0 (min 0.99999)."
+    }
+  ],
+  "feature_correlations": {
+    "age": 0.2359,
+    "bp": 0.2989,
+    "sg": -0.7376,
+    "al": 0.6249,
+    "su": 0.3542,
+    "bgr": 0.4204,
+    "bu": 0.3791,
+    "sc": 0.317,
+    "sod": -0.3765,
+    "pot": 0.0845,
+    "hemo": -0.7728,
+    "pcv": -0.7481,
+    "wc": 0.2409,
+    "rc": -0.7048
+  },
+  "repeated_stratified_cv": {
+    "n_splits": 3,
+    "n_repeats": 2,
+    "total_folds": 6,
+    "accuracy": {
+      "mean": 0.99975,
+      "std": 0.00021,
+      "min": 0.99934
+    },
+    "f1": {
+      "mean": 0.9998,
+      "std": 0.00017,
+      "min": 0.99947
+    },
+    "roc_auc": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 0.99999
+    }
+  },
+  "verified_test_metrics": {
+    "accuracy": 0.9998,
+    "f1": 0.9998,
+    "roc_auc": 1.0
+  }
+}

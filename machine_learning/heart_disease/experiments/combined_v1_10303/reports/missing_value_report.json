@@ -1,0 +1,30 @@
+{
+  "total_records": 10303,
+  "features_with_missing_values": {
+    "ca": {
+      "missing_count": 128,
+      "missing_percentage": 1.2424
+    },
+    "thal": {
+      "missing_count": 58,
+      "missing_percentage": 0.5629
+    }
+  },
+  "total_missing_cells": 186,
+  "invalid_categorical_codes": {
+    "sex": [],
+    "cp": [],
+    "fbs": [],
+    "restecg": [],
+    "exang": [],
+    "slope": [],
+    "ca": [],
+    "thal": []
+  },
+  "imputation_strategy": {
+    "numerical_features": "SimpleImputer(strategy='median')",
+    "ordinal_binary_features": "SimpleImputer(strategy='most_frequent')",
+    "nominal_features": "SimpleImputer(strategy='most_frequent')",
+    "leakage_control": "Imputers are fitted strictly on training data / CV training folds only."
+  }
+}

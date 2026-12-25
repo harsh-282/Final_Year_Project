@@ -1,0 +1,122 @@
+{
+  "total_records": 10400,
+  "target_classes_after_cleaning": {
+    "ckd": 6500,
+    "notckd": 3900
+  },
+  "missing_by_feature": {
+    "age": {
+      "missing_count": 236,
+      "missing_percentage": 2.27
+    },
+    "bp": {
+      "missing_count": 295,
+      "missing_percentage": 2.84
+    },
+    "sg": {
+      "missing_count": 1200,
+      "missing_percentage": 11.54
+    },
+    "al": {
+      "missing_count": 1202,
+      "missing_percentage": 11.56
+    },
+    "su": {
+      "missing_count": 1288,
+      "missing_percentage": 12.38
+    },
+    "rbc": {
+      "missing_count": 3899,
+      "missing_percentage": 37.49
+    },
+    "pc": {
+      "missing_count": 1700,
+      "missing_percentage": 16.35
+    },
+    "pcc": {
+      "missing_count": 107,
+      "missing_percentage": 1.03
+    },
+    "ba": {
+      "missing_count": 106,
+      "missing_percentage": 1.02
+    },
+    "bgr": {
+      "missing_count": 1167,
+      "missing_percentage": 11.22
+    },
+    "bu": {
+      "missing_count": 494,
+      "missing_percentage": 4.75
+    },
+    "sc": {
+      "missing_count": 435,
+      "missing_percentage": 4.18
+    },
+    "sod": {
+      "missing_count": 2284,
+      "missing_percentage": 21.96
+    },
+    "pot": {
+      "missing_count": 2328,
+      "missing_percentage": 22.38
+    },
+    "hemo": {
+      "missing_count": 1350,
+      "missing_percentage": 12.98
+    },
+    "pcv": {
+      "missing_count": 1857,
+      "missing_percentage": 17.86
+    },
+    "wc": {
+      "missing_count": 2723,
+      "missing_percentage": 26.18
+    },
+    "rc": {
+      "missing_count": 3479,
+      "missing_percentage": 33.45
+    },
+    "htn": {
+      "missing_count": 46,
+      "missing_percentage": 0.44
+    },
+    "dm": {
+      "missing_count": 53,
+      "missing_percentage": 0.51
+    },
+    "cad": {
+      "missing_count": 52,
+      "missing_percentage": 0.5
+    },
+    "appet": {
+      "missing_count": 24,
+      "missing_percentage": 0.23
+    },
+    "pe": {
+      "missing_count": 23,
+      "missing_percentage": 0.22
+    },
+    "ane": {
+      "missing_count": 24,
+      "missing_percentage": 0.23
+    }
+  },
+  "invalid_categorical_tokens": {
+    "rbc": [],
+    "pc": [],
+    "pcc": [],
+    "ba": [],
+    "htn": [],
+    "dm": [],
+    "cad": [],
+    "appet": [],
+    "pe": [],
+    "ane": []
+  },
+  "imputation_strategy": {
+    "numerical_features": "SimpleImputer(strategy='median')",
+    "categorical_features": "SimpleImputer(strategy='most_frequent')",
+    "leakage_control": "Imputers fitted strictly on training data / CV training folds only."
+  }
+}

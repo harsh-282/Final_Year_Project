@@ -1,0 +1,26 @@
+{
+  "Model": "Soft Voting Ensemble",
+  "CV_Acc": 0.8935,
+  "CV_Acc_Std": 0.0009,
+  "CV_F1": 0.838,
+  "CV_F1_Std": 0.0012,
+  "CV_ROC_AUC": 0.9576,
+  "CV_ROC_AUC_Std": 0.0013,
+  "Test_Acc": 0.8981,
+  "Test_Prec": 0.8955,
+  "Test_Rec": 0.8016,
+  "Test_F1": 0.8459,
+  "Test_ROC_AUC": 0.9631,
+  "Test_PR_AUC": 0.9376,
+  "Test_Brier": 0.0807,
+  "Confusion_Matrix": [
+    [
+      5660,
+      299
+    ],
+    [
+      634,
+      2561
+    ]
+  ]
+}

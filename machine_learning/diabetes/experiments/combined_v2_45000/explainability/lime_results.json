@@ -1,0 +1,100 @@
+{
+  "disease": "diabetes",
+  "model_name": "Stacking (Tuned)",
+  "prediction": {
+    "class": 0,
+    "label": "No Diabetes",
+    "probability": 0.014
+  },
+  "explanation": {
+    "method": "LIME",
+    "type": "local",
+    "features": [
+      {
+        "feature": "BMI",
+        "value": 26.1,
+        "contribution": -0.13707,
+        "direction": "negative"
+      },
+      {
+        "feature": "Age",
+        "value": 24.0,
+        "contribution": -0.12683,
+        "direction": "negative"
+      },
+      {
+        "feature": "Insulin",
+        "value": 79.0,
+        "contribution": -0.09729,
+        "direction": "negative"
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "value": 0.425,
+        "contribution": -0.06754,
+        "direction": "negative"
+      },
+      {
+        "feature": "Pregnancies",
+        "value": 1.0,
+        "contribution": -0.05452,
+        "direction": "negative"
+      },
+      {
+        "feature": "SkinThickness",
+        "value": 13.0,
+        "contribution": -0.04418,
+        "direction": "negative"
+      },
+      {
+        "feature": "Glucose",
+        "value": 127.0,
+        "contribution": -0.01598,
+        "direction": "negative"
+      },
+      {
+        "feature": "BloodPressure",
+        "value": 68.0,
+        "contribution": -0.00643,
+        "direction": "negative"
+      }
+    ]
+  },
+  "global_feature_importance": [
+    {
+      "feature": "Glucose",
+      "importance": 0.17049
+    },
+    {
+      "feature": "Age",
+      "importance": 0.07656
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "importance": 0.05786
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.05619
+    },
+    {
+      "feature": "Pregnancies",
+      "importance": 0.04394
+    },
+    {
+      "feature": "Insulin",
+      "importance": 0.04036
+    },
+    {
+      "feature": "SkinThickness",
+      "importance": 0.0319
+    },
+    {
+      "feature": "BloodPressure",
+      "importance": 0.02353
+    }
+  ],
+  "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis.",
+  "explainer_type": "LimeTabularExplainer (num_samples=500)",
+  "sample_actual_label": 0
+}

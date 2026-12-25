@@ -1,0 +1,53 @@
+{
+  "experiment_name": "CKD Combined Dataset Experiment — Version 2",
+  "experiment_id": "combined_v2_45000",
+  "disease": "ckd",
+  "dataset_relative_path": "machine_learning/ckd/dataset/kidney_disease_dataset_45400.csv",
+  "v1_dataset_relative_path": "machine_learning/ckd/dataset/kidney_disease_dataset_10400.csv",
+  "original_dataset_relative_path": "machine_learning/ckd/dataset/kidney_disease.csv",
+  "target_column": "classification",
+  "target_mapping": {
+    "notckd": 0,
+    "ckd": 1
+  },
+  "feature_order": [
+    "age", "bp", "sg", "al", "su", "rbc", "pc", "pcc", "ba", "bgr",
+    "bu", "sc", "sod", "pot", "hemo", "pcv", "wc", "rc", "htn", "dm",
+    "cad", "appet", "pe", "ane"
+  ],
+  "continuous_numerical_features": [
+    "age", "bp", "bgr", "bu", "sc", "sod", "pot", "hemo", "pcv", "wc", "rc"
+  ],
+  "ordinal_numerical_features": [
+    "sg", "al", "su"
+  ],
+  "numerical_features": [
+    "age", "bp", "sg", "al", "su", "bgr", "bu", "sc", "sod", "pot", "hemo", "pcv", "wc", "rc"
+  ],
+  "categorical_features": [
+    "rbc", "pc", "pcc", "ba", "htn", "dm", "cad", "appet", "pe", "ane"
+  ],
+  "allowed_categorical_values": {
+    "rbc": ["normal", "abnormal"],
+    "pc": ["normal", "abnormal"],
+    "pcc": ["present", "notpresent"],
+    "ba": ["present", "notpresent"],
+    "htn": ["yes", "no"],
+    "dm": ["yes", "no"],
+    "cad": ["yes", "no"],
+    "appet": ["good", "poor"],
+    "pe": ["yes", "no"],
+    "ane": ["yes", "no"]
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "flask_connected": false
+}

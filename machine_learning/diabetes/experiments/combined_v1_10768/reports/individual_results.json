@@ -1,0 +1,164 @@
+[
+  {
+    "Model": "Logistic Regression",
+    "CV_Acc": 0.7913,
+    "CV_Prec": 0.7387,
+    "CV_Rec": 0.6228,
+    "CV_F1": 0.6755,
+    "CV_F1_Std": 0.0116,
+    "CV_ROC_AUC": 0.8535,
+    "Test_Acc": 0.7878,
+    "Test_Prec": 0.7294,
+    "Test_Rec": 0.6237,
+    "Test_F1": 0.6724,
+    "Test_ROC_AUC": 0.8535,
+    "Test_PR_AUC": 0.7841,
+    "Test_Brier": 0.1434,
+    "confusion_matrix": [
+      [
+        1228,
+        174
+      ],
+      [
+        283,
+        469
+      ]
+    ],
+    "saved_file": "lr.joblib"
+  },
+  {
+    "Model": "Decision Tree",
+    "CV_Acc": 0.7155,
+    "CV_Prec": 0.5906,
+    "CV_Rec": 0.6035,
+    "CV_F1": 0.5969,
+    "CV_F1_Std": 0.0136,
+    "CV_ROC_AUC": 0.6895,
+    "Test_Acc": 0.7006,
+    "Test_Prec": 0.568,
+    "Test_Rec": 0.5944,
+    "Test_F1": 0.5809,
+    "Test_ROC_AUC": 0.676,
+    "Test_PR_AUC": 0.4792,
+    "Test_Brier": 0.2994,
+    "confusion_matrix": [
+      [
+        1062,
+        340
+      ],
+      [
+        305,
+        447
+      ]
+    ],
+    "saved_file": "dt.joblib"
+  },
+  {
+    "Model": "Random Forest",
+    "CV_Acc": 0.7959,
+    "CV_Prec": 0.7415,
+    "CV_Rec": 0.6381,
+    "CV_F1": 0.6857,
+    "CV_F1_Std": 0.0105,
+    "CV_ROC_AUC": 0.8565,
+    "Test_Acc": 0.7999,
+    "Test_Prec": 0.7414,
+    "Test_Rec": 0.6556,
+    "Test_F1": 0.6958,
+    "Test_ROC_AUC": 0.8581,
+    "Test_PR_AUC": 0.78,
+    "Test_Brier": 0.1416,
+    "confusion_matrix": [
+      [
+        1230,
+        172
+      ],
+      [
+        259,
+        493
+      ]
+    ],
+    "saved_file": "rf.joblib"
+  },
+  {
+    "Model": "SVM",
+    "CV_Acc": 0.8026,
+    "CV_Prec": 0.7809,
+    "CV_Rec": 0.6048,
+    "CV_F1": 0.6814,
+    "CV_F1_Std": 0.0084,
+    "CV_ROC_AUC": 0.8454,
+    "Test_Acc": 0.8027,
+    "Test_Prec": 0.7824,
+    "Test_Rec": 0.6024,
+    "Test_F1": 0.6807,
+    "Test_ROC_AUC": 0.8478,
+    "Test_PR_AUC": 0.7883,
+    "Test_Brier": 0.1402,
+    "confusion_matrix": [
+      [
+        1276,
+        126
+      ],
+      [
+        299,
+        453
+      ]
+    ],
+    "saved_file": "svm.joblib"
+  },
+  {
+    "Model": "KNN",
+    "CV_Acc": 0.7701,
+    "CV_Prec": 0.7059,
+    "CV_Rec": 0.5852,
+    "CV_F1": 0.6398,
+    "CV_F1_Std": 0.0113,
+    "CV_ROC_AUC": 0.8066,
+    "Test_Acc": 0.7679,
+    "Test_Prec": 0.695,
+    "Test_Rec": 0.5971,
+    "Test_F1": 0.6423,
+    "Test_ROC_AUC": 0.8084,
+    "Test_PR_AUC": 0.6761,
+    "Test_Brier": 0.1658,
+    "confusion_matrix": [
+      [
+        1205,
+        197
+      ],
+      [
+        303,
+        449
+      ]
+    ],
+    "saved_file": "knn.joblib"
+  },
+  {
+    "Model": "XGBoost",
+    "CV_Acc": 0.7845,
+    "CV_Prec": 0.7167,
+    "CV_Rec": 0.6327,
+    "CV_F1": 0.672,
+    "CV_F1_Std": 0.0132,
+    "CV_ROC_AUC": 0.8462,
+    "Test_Acc": 0.7823,
+    "Test_Prec": 0.7115,
+    "Test_Rec": 0.633,
+    "Test_F1": 0.67,
+    "Test_ROC_AUC": 0.8497,
+    "Test_PR_AUC": 0.7706,
+    "Test_Brier": 0.1505,
+    "confusion_matrix": [
+      [
+        1209,
+        193
+      ],
+      [
+        276,
+        476
+      ]
+    ],
+    "saved_file": "xgb.joblib"
+  }
+]

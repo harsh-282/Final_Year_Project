@@ -1,0 +1,351 @@
+{
+  "experiment": "Heart Disease Combined Dataset Experiment — Version 2",
+  "dataset_path": "machine_learning/heart_disease/dataset/heart_disease_dataset_45303.csv",
+  "shape": {
+    "rows": 45303,
+    "columns": 14
+  },
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+    "target"
+  ],
+  "first_5_records": [
+    {
+      "age": 63,
+      "sex": 1,
+      "cp": 1,
+      "trestbps": 145,
+      "chol": 233,
+      "fbs": 1,
+      "restecg": 2,
+      "thalach": 150,
+      "exang": 0,
+      "oldpeak": 2.3,
+      "slope": 3,
+      "ca": 0.0,
+      "thal": 6.0,
+      "target": 0
+    },
+    {
+      "age": 67,
+      "sex": 1,
+      "cp": 4,
+      "trestbps": 160,
+      "chol": 286,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 108,
+      "exang": 1,
+      "oldpeak": 1.5,
+      "slope": 2,
+      "ca": 3.0,
+      "thal": 3.0,
+      "target": 1
+    },
+    {
+      "age": 67,
+      "sex": 1,
+      "cp": 4,
+      "trestbps": 120,
+      "chol": 229,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 129,
+      "exang": 1,
+      "oldpeak": 2.6,
+      "slope": 2,
+      "ca": 2.0,
+      "thal": 7.0,
+      "target": 1
+    },
+    {
+      "age": 37,
+      "sex": 1,
+      "cp": 3,
+      "trestbps": 130,
+      "chol": 250,
+      "fbs": 0,
+      "restecg": 0,
+      "thalach": 187,
+      "exang": 0,
+      "oldpeak": 3.5,
+      "slope": 3,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    },
+    {
+      "age": 41,
+      "sex": 0,
+      "cp": 2,
+      "trestbps": 130,
+      "chol": 204,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 172,
+      "exang": 0,
+      "oldpeak": 1.4,
+      "slope": 1,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    }
+  ],
+  "last_5_records": [
+    {
+      "age": 66,
+      "sex": 1,
+      "cp": 4,
+      "trestbps": 123,
+      "chol": 305,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 150,
+      "exang": 0,
+      "oldpeak": 0.3,
+      "slope": 2,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    },
+    {
+      "age": 58,
+      "sex": 1,
+      "cp": 3,
+      "trestbps": 149,
+      "chol": 167,
+      "fbs": 0,
+      "restecg": 0,
+      "thalach": 173,
+      "exang": 0,
+      "oldpeak": 1.6,
+      "slope": 1,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    },
+    {
+      "age": 49,
+      "sex": 0,
+      "cp": 2,
+      "trestbps": 138,
+      "chol": 267,
+      "fbs": 0,
+      "restecg": 0,
+      "thalach": 168,
+      "exang": 0,
+      "oldpeak": 0.0,
+      "slope": 2,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    },
+    {
+      "age": 63,
+      "sex": 1,
+      "cp": 1,
+      "trestbps": 170,
+      "chol": 218,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 153,
+      "exang": 0,
+      "oldpeak": 0.6,
+      "slope": 2,
+      "ca": 0.0,
+      "thal": 7.0,
+      "target": 0
+    },
+    {
+      "age": 30,
+      "sex": 1,
+      "cp": 2,
+      "trestbps": 131,
+      "chol": 199,
+      "fbs": 0,
+      "restecg": 2,
+      "thalach": 201,
+      "exang": 0,
+      "oldpeak": 0.0,
+      "slope": 1,
+      "ca": 0.0,
+      "thal": 3.0,
+      "target": 0
+    }
+  ],
+  "dtypes": {
+    "age": "int64",
+    "sex": "int64",
+    "cp": "int64",
+    "trestbps": "int64",
+    "chol": "int64",
+    "fbs": "int64",
+    "restecg": "int64",
+    "thalach": "int64",
+    "exang": "int64",
+    "oldpeak": "float64",
+    "slope": "int64",
+    "ca": "float64",
+    "thal": "float64",
+    "target": "int64"
+  },
+  "target_distribution": {
+    "0": 24521,
+    "1": 20782
+  },
+  "target_percentages": {
+    "0": 54.13,
+    "1": 45.87
+  },
+  "missing_counts": {
+    "age": 0,
+    "sex": 0,
+    "cp": 0,
+    "trestbps": 0,
+    "chol": 0,
+    "fbs": 0,
+    "restecg": 0,
+    "thalach": 0,
+    "exang": 0,
+    "oldpeak": 0,
+    "slope": 0,
+    "ca": 598,
+    "thal": 299,
+    "target": 0
+  },
+  "missing_percentages": {
+    "age": 0.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 0.0,
+    "ca": 1.32,
+    "thal": 0.66,
+    "target": 0.0
+  },
+  "exact_duplicate_rows": 0,
+  "feature_only_duplicates": 0,
+  "non_null_overlap_with_cleveland_303": 297,
+  "exact_overlap_with_v1_10303": 10303,
+  "non_null_overlap_with_v1_10303": 10118,
+  "descriptive_statistics": {
+    "age": {
+      "mean": 54.491,
+      "median": 55.0,
+      "std": 9.0864,
+      "min": 29.0,
+      "max": 77.0
+    },
+    "trestbps": {
+      "mean": 131.6451,
+      "median": 130.0,
+      "std": 17.5736,
+      "min": 94.0,
+      "max": 200.0
+    },
+    "chol": {
+      "mean": 246.6015,
+      "median": 241.0,
+      "std": 51.9667,
+      "min": 126.0,
+      "max": 564.0
+    },
+    "thalach": {
+      "mean": 149.4609,
+      "median": 152.0,
+      "std": 23.0804,
+      "min": 71.0,
+      "max": 202.0
+    },
+    "oldpeak": {
+      "mean": 1.0507,
+      "median": 0.7,
+      "std": 1.1687,
+      "min": 0.0,
+      "max": 6.2
+    }
+  },
+  "iqr_outlier_counts": {
+    "age": 0,
+    "trestbps": 1132,
+    "chol": 756,
+    "thalach": 308,
+    "oldpeak": 1057
+  },
+  "categorical_distributions": {
+    "sex": {
+      "0": 14569,
+      "1": 30734
+    },
+    "fbs": {
+      "0": 38598,
+      "1": 6705
+    },
+    "exang": {
+      "0": 30400,
+      "1": 14903
+    },
+    "ca": {
+      "0": 26136,
+      "1": 10012,
+      "2": 5538,
+      "3": 3019,
+      "NaN": 598
+    },
+    "cp": {
+      "1": 3457,
+      "2": 7440,
+      "3": 12796,
+      "4": 21610
+    },
+    "restecg": {
+      "0": 22502,
+      "1": 632,
+      "2": 22169
+    },
+    "slope": {
+      "1": 21142,
+      "2": 21010,
+      "3": 3151
+    },
+    "thal": {
+      "3": 24849,
+      "6": 2673,
+      "7": 17482,
+      "NaN": 299
+    }
+  },
+  "pearson_correlation_with_target": {
+    "age": 0.2167,
+    "sex": 0.2766,
+    "cp": 0.416,
+    "trestbps": 0.1382,
+    "chol": 0.0794,
+    "fbs": 0.0177,
+    "restecg": 0.1656,
+    "thalach": -0.4225,
+    "exang": 0.4312,
+    "oldpeak": 0.4241,
+    "slope": 0.3445,
+    "ca": 0.4566,
+    "thal": 0.5228
+  }
+}

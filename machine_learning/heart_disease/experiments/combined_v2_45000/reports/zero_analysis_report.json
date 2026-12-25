@@ -1,0 +1,132 @@
+{
+  "total_records": 45303,
+  "features": [
+    {
+      "feature": "age",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Continuous age in years; 0 is invalid."
+    },
+    {
+      "feature": "sex",
+      "zero_count": 14569,
+      "zero_percentage": 32.16,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid category",
+      "reason": "Valid binary code (0 = Female, 1 = Male)."
+    },
+    {
+      "feature": "cp",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Chest pain code uses 1..4."
+    },
+    {
+      "feature": "trestbps",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Resting BP (mmHg); 0 is invalid."
+    },
+    {
+      "feature": "chol",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Serum cholesterol (mg/dL); 0 is invalid."
+    },
+    {
+      "feature": "fbs",
+      "zero_count": 38598,
+      "zero_percentage": 85.2,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid category",
+      "reason": "Valid binary code (0 = <= 120 mg/dL)."
+    },
+    {
+      "feature": "restecg",
+      "zero_count": 22502,
+      "zero_percentage": 49.67,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid category",
+      "reason": "Valid categorical code (0 = Normal ECG)."
+    },
+    {
+      "feature": "thalach",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Maximum heart rate; 0 is invalid."
+    },
+    {
+      "feature": "exang",
+      "zero_count": 30400,
+      "zero_percentage": 67.1,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid category",
+      "reason": "Valid binary code (0 = No angina)."
+    },
+    {
+      "feature": "oldpeak",
+      "zero_count": 13507,
+      "zero_percentage": 29.81,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid measurement",
+      "reason": "Valid measurement (0.0 = no ST depression)."
+    },
+    {
+      "feature": "slope",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "ST slope code uses 1..3."
+    },
+    {
+      "feature": "ca",
+      "zero_count": 26136,
+      "zero_percentage": 57.69,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid value",
+      "reason": "Valid count (0 = 0 major vessels colored)."
+    },
+    {
+      "feature": "thal",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Thalassemia code uses 3, 6, 7."
+    },
+    {
+      "feature": "target",
+      "zero_count": 24521,
+      "zero_percentage": 54.13,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as target class",
+      "reason": "Valid target class (0 = No Heart Disease)."
+    }
+  ],
+  "summary": "All observed zeros occur exclusively in valid categorical/clinical columns (sex, fbs, restecg, exang, oldpeak, ca, target), matching Cleveland and V1."
+}

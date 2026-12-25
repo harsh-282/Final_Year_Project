@@ -1,0 +1,103 @@
+{
+  "test_sample_index": 1779,
+  "actual_outcome": 1,
+  "shap_subset_size": 201,
+  "standardized_response": {
+    "disease": "diabetes",
+    "model_name": "Stacking (Tuned)",
+    "prediction": {
+      "class": 1,
+      "label": "Diabetes",
+      "probability": 0.9407
+    },
+    "explanation": {
+      "method": "SHAP",
+      "type": "local",
+      "features": [
+        {
+          "feature": "Glucose",
+          "value": 197.0,
+          "contribution": 0.44067,
+          "direction": "positive"
+        },
+        {
+          "feature": "Age",
+          "value": 47.0,
+          "contribution": 0.10483,
+          "direction": "positive"
+        },
+        {
+          "feature": "DiabetesPedigreeFunction",
+          "value": 1.093,
+          "contribution": 0.08958,
+          "direction": "positive"
+        },
+        {
+          "feature": "BMI",
+          "value": 29.8,
+          "contribution": -0.0173,
+          "direction": "negative"
+        },
+        {
+          "feature": "Pregnancies",
+          "value": 3.0,
+          "contribution": -0.01051,
+          "direction": "negative"
+        },
+        {
+          "feature": "SkinThickness",
+          "value": 30.0,
+          "contribution": 0.01024,
+          "direction": "positive"
+        },
+        {
+          "feature": "Insulin",
+          "value": null,
+          "contribution": 0.00766,
+          "direction": "positive"
+        },
+        {
+          "feature": "BloodPressure",
+          "value": 62.0,
+          "contribution": 0.00033,
+          "direction": "positive"
+        }
+      ]
+    },
+    "global_feature_importance": [
+      {
+        "feature": "Glucose",
+        "importance": 0.17428
+      },
+      {
+        "feature": "BMI",
+        "importance": 0.05236
+      },
+      {
+        "feature": "Age",
+        "importance": 0.04791
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "importance": 0.04424
+      },
+      {
+        "feature": "Pregnancies",
+        "importance": 0.01914
+      },
+      {
+        "feature": "Insulin",
+        "importance": 0.0135
+      },
+      {
+        "feature": "SkinThickness",
+        "importance": 0.01274
+      },
+      {
+        "feature": "BloodPressure",
+        "importance": 0.00509
+      }
+    ],
+    "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "total_records": 45768,
+  "explicit_nan_before_zero_conversion": {
+    "Pregnancies": 0,
+    "Glucose": 0,
+    "BloodPressure": 0,
+    "SkinThickness": 0,
+    "Insulin": 0,
+    "BMI": 0,
+    "DiabetesPedigreeFunction": 0,
+    "Age": 0,
+    "Outcome": 0
+  },
+  "infinite_values": {
+    "Pregnancies": 0,
+    "Glucose": 0,
+    "BloodPressure": 0,
+    "SkinThickness": 0,
+    "Insulin": 0,
+    "BMI": 0,
+    "DiabetesPedigreeFunction": 0,
+    "Age": 0,
+    "Outcome": 0
+  },
+  "zero_as_missing_columns": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "missing_after_biological_zero_conversion": {
+    "Pregnancies": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "Glucose": {
+      "missing_count": 323,
+      "missing_percentage": 0.71
+    },
+    "BloodPressure": {
+      "missing_count": 2112,
+      "missing_percentage": 4.61
+    },
+    "SkinThickness": {
+      "missing_count": 13524,
+      "missing_percentage": 29.55
+    },
+    "Insulin": {
+      "missing_count": 22263,
+      "missing_percentage": 48.64
+    },
+    "BMI": {
+      "missing_count": 647,
+      "missing_percentage": 1.41
+    },
+    "DiabetesPedigreeFunction": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    },
+    "Age": {
+      "missing_count": 0,
+      "missing_percentage": 0.0
+    }
+  },
+  "imputation_strategy": {
+    "method": "SimpleImputer(strategy='median')",
+    "leakage_control": "Fitted strictly on training data / CV training folds only."
+  }
+}

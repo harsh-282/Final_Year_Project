@@ -1,0 +1,41 @@
+{
+  "best_tuned_individual_model": "XGBoost",
+  "tuning_results": [
+    {
+      "Model": "Logistic Regression",
+      "Search_Type": "GridSearchCV",
+      "Best_CV_ROC_AUC": 0.8535,
+      "Best_Params": "{\"C\": 0.05}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Search_Type": "GridSearchCV",
+      "Best_CV_ROC_AUC": 0.8298,
+      "Best_Params": "{\"max_depth\": 6, \"min_samples_split\": 30}"
+    },
+    {
+      "Model": "Random Forest",
+      "Search_Type": "RandomizedSearchCV",
+      "Best_CV_ROC_AUC": 0.8639,
+      "Best_Params": "{\"n_estimators\": 250, \"min_samples_split\": 5, \"max_depth\": 10}"
+    },
+    {
+      "Model": "SVM",
+      "Search_Type": "GridSearchCV",
+      "Best_CV_ROC_AUC": 0.8481,
+      "Best_Params": "{\"C\": 0.5, \"kernel\": \"rbf\"}"
+    },
+    {
+      "Model": "KNN",
+      "Search_Type": "GridSearchCV",
+      "Best_CV_ROC_AUC": 0.8549,
+      "Best_Params": "{\"n_neighbors\": 31, \"weights\": \"distance\"}"
+    },
+    {
+      "Model": "XGBoost",
+      "Search_Type": "RandomizedSearchCV",
+      "Best_CV_ROC_AUC": 0.8654,
+      "Best_Params": "{\"subsample\": 0.8, \"n_estimators\": 100, \"max_depth\": 4, \"learning_rate\": 0.05}"
+    }
+  ]
+}

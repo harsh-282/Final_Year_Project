@@ -1,0 +1,160 @@
+{
+  "models": [
+    {
+      "Model": "Logistic Regression",
+      "CV_Acc": 0.7777,
+      "CV_Acc_Std": 0.0015,
+      "CV_F1": 0.6465,
+      "CV_F1_Std": 0.0013,
+      "CV_ROC_AUC": 0.8432,
+      "CV_ROC_AUC_Std": 0.0034,
+      "Test_Acc": 0.7769,
+      "Test_Prec": 0.726,
+      "Test_Rec": 0.5797,
+      "Test_F1": 0.6446,
+      "Test_ROC_AUC": 0.8476,
+      "Test_PR_AUC": 0.7347,
+      "Test_Brier": 0.1507,
+      "Confusion_Matrix": [
+        [
+          5260,
+          699
+        ],
+        [
+          1343,
+          1852
+        ]
+      ]
+    },
+    {
+      "Model": "Decision Tree",
+      "CV_Acc": 0.8561,
+      "CV_Acc_Std": 0.0006,
+      "CV_F1": 0.7858,
+      "CV_F1_Std": 0.0047,
+      "CV_ROC_AUC": 0.9188,
+      "CV_ROC_AUC_Std": 0.0023,
+      "Test_Acc": 0.8598,
+      "Test_Prec": 0.8319,
+      "Test_Rec": 0.7499,
+      "Test_F1": 0.7888,
+      "Test_ROC_AUC": 0.926,
+      "Test_PR_AUC": 0.8669,
+      "Test_Brier": 0.0988,
+      "Confusion_Matrix": [
+        [
+          5475,
+          484
+        ],
+        [
+          799,
+          2396
+        ]
+      ]
+    },
+    {
+      "Model": "Random Forest",
+      "CV_Acc": 0.9355,
+      "CV_Acc_Std": 0.0013,
+      "CV_F1": 0.9055,
+      "CV_F1_Std": 0.0015,
+      "CV_ROC_AUC": 0.981,
+      "CV_ROC_AUC_Std": 0.0009,
+      "Test_Acc": 0.9438,
+      "Test_Prec": 0.9345,
+      "Test_Rec": 0.9023,
+      "Test_F1": 0.9182,
+      "Test_ROC_AUC": 0.9845,
+      "Test_PR_AUC": 0.9747,
+      "Test_Brier": 0.0507,
+      "Confusion_Matrix": [
+        [
+          5757,
+          202
+        ],
+        [
+          312,
+          2883
+        ]
+      ]
+    },
+    {
+      "Model": "SVM",
+      "CV_Acc": 0.8361,
+      "CV_Acc_Std": 0.0018,
+      "CV_F1": 0.7555,
+      "CV_F1_Std": 0.0038,
+      "CV_ROC_AUC": 0.9112,
+      "CV_ROC_AUC_Std": 0.002,
+      "Test_Acc": 0.8334,
+      "Test_Prec": 0.7798,
+      "Test_Rec": 0.7283,
+      "Test_F1": 0.7532,
+      "Test_ROC_AUC": 0.9156,
+      "Test_PR_AUC": 0.8581,
+      "Test_Brier": 0.112,
+      "Confusion_Matrix": [
+        [
+          5302,
+          657
+        ],
+        [
+          868,
+          2327
+        ]
+      ]
+    },
+    {
+      "Model": "KNN",
+      "CV_Acc": 0.9396,
+      "CV_Acc_Std": 0.0019,
+      "CV_F1": 0.9131,
+      "CV_F1_Std": 0.003,
+      "CV_ROC_AUC": 0.9766,
+      "CV_ROC_AUC_Std": 0.0006,
+      "Test_Acc": 0.9435,
+      "Test_Prec": 0.9197,
+      "Test_Rec": 0.9183,
+      "Test_F1": 0.919,
+      "Test_ROC_AUC": 0.979,
+      "Test_PR_AUC": 0.9609,
+      "Test_Brier": 0.0412,
+      "Confusion_Matrix": [
+        [
+          5703,
+          256
+        ],
+        [
+          261,
+          2934
+        ]
+      ]
+    },
+    {
+      "Model": "XGBoost",
+      "CV_Acc": 0.9102,
+      "CV_Acc_Std": 0.0014,
+      "CV_F1": 0.8666,
+      "CV_F1_Std": 0.0024,
+      "CV_ROC_AUC": 0.9639,
+      "CV_ROC_AUC_Std": 0.0006,
+      "Test_Acc": 0.9146,
+      "Test_Prec": 0.9018,
+      "Test_Rec": 0.8476,
+      "Test_F1": 0.8738,
+      "Test_ROC_AUC": 0.9697,
+      "Test_PR_AUC": 0.9498,
+      "Test_Brier": 0.0663,
+      "Confusion_Matrix": [
+        [
+          5664,
+          295
+        ],
+        [
+          487,
+          2708
+        ]
+      ]
+    }
+  ]
+}

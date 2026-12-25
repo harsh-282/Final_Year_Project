@@ -1,0 +1,71 @@
+"""
+Step 6: Individual ML Algorithm Training (6 Baselines) for Heart Disease Combined V1.
+Trains Logistic Regression, Decision Tree, Random Forest, SVM, KNN, and XGBoost
+inside full leakage-free pipelines and saves models + comparison CSV/JSON.
+"""
+
+import sys
+from pathlib import Path
+import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+from xgboost import XGBClassifier
+
+EXP_DIR = Path(__file__).resolve().parent.parent
+if str(EXP_DIR) not in sys.path:
+    sys.path.insert(0, str(EXP_DIR))
+
+from common_utils import (
+    INDIVIDUAL_MODELS_DIR,
+    REPORTS_DIR,
+    ensure_dirs,
+    evaluate_classifier_pipeline,
+    get_train_test_split,
+    load_config,
+    safe_path,
+    save_json,
+)
+from preprocessing.preprocess import build_preprocessor
+
+
+def get_baseline_models() -> dict[str, tuple[str, object]]:
+    return {
+        "Logistic Regression": ("logistic_regression.joblib", LogisticRegression(C=1.0, max_iter=1000, random_state=42)),
+        "Decision Tree": ("decision_tree.joblib", DecisionTreeClassifier(max_depth=8, min_samples_leaf=5, random_state=42)),
+        "Random Forest": ("random_forest.joblib", RandomForestClassifier(n_estimators=200, max_depth=12, random_state=42, n_jobs=-1)),
+        "SVM": ("svm.joblib", SVC(C=1.0, kernel="rbf", probability=True, random_state=42)),
+        "KNN": ("knn.joblib", KNeighborsClassifier(n_neighbors=7, weights="distance")),
+        "XGBoost": ("xgboost.joblib", XGBClassifier(n_estimators=200, max_depth=5, learning_rate=0.05, eval_metric="logloss", random_state=42, n_jobs=2)),
+    }
+
+
+def run_individual_training() -> list[dict]:
+    ensure_dirs()
+    cfg = load_config()
+    X_train, X_test, y_train, y_test = get_train_test_split()
+
+    results = []
+    for name, (fname, clf) in get_baseline_models().items():
+        pipe = Pipeline([
+            ("prep", build_preprocessor(cfg)),
+            ("clf", clf),
+        ])
+        metrics = evaluate_classifier_pipeline(name, pipe, X_train, y_train, X_test, y_test)
+        joblib.dump(pipe, safe_path(INDIVIDUAL_MODELS_DIR / fname))
+        results.append(metrics)
+        print(f"Trained {name:20s} | CV AUC={metrics['CV_ROC_AUC']:.4f} | Test F1={metrics['Test_F1']:.4f} | Test AUC={metrics['Test_ROC_AUC']:.4f}")
+
+    df = pd.DataFrame(results).sort_values(by="CV_ROC_AUC", ascending=False)
+    df.to_csv(safe_path(REPORTS_DIR / "model_comparison.csv"), index=False)
+    save_json(REPORTS_DIR / "individual_model_results.json", {"models": results})
+    return results
+
+
+if __name__ == "__main__":
+    run_individual_training()
+

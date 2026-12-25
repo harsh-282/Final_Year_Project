@@ -1,0 +1,87 @@
+{
+  "total_records": 45768,
+  "features": [
+    {
+      "feature": "Pregnancies",
+      "zero_count": 6601,
+      "zero_percentage": 14.42,
+      "zero_is_valid": true,
+      "treat_as_missing": false,
+      "recommended_treatment": "Preserve as valid count",
+      "reason": "Valid count (0 pregnancies)."
+    },
+    {
+      "feature": "Glucose",
+      "zero_count": 323,
+      "zero_percentage": 0.71,
+      "zero_is_valid": false,
+      "treat_as_missing": true,
+      "recommended_treatment": "Treat 0 as NaN -> impute median",
+      "reason": "0 mg/dL plasma glucose is physiologically invalid."
+    },
+    {
+      "feature": "BloodPressure",
+      "zero_count": 2112,
+      "zero_percentage": 4.61,
+      "zero_is_valid": false,
+      "treat_as_missing": true,
+      "recommended_treatment": "Treat 0 as NaN -> impute median",
+      "reason": "0 mmHg diastolic BP is physiologically invalid."
+    },
+    {
+      "feature": "SkinThickness",
+      "zero_count": 13524,
+      "zero_percentage": 29.55,
+      "zero_is_valid": false,
+      "treat_as_missing": true,
+      "recommended_treatment": "Treat 0 as NaN -> impute median",
+      "reason": "0 mm skinfold thickness is unrecorded."
+    },
+    {
+      "feature": "Insulin",
+      "zero_count": 22263,
+      "zero_percentage": 48.64,
+      "zero_is_valid": false,
+      "treat_as_missing": true,
+      "recommended_treatment": "Treat 0 as NaN -> impute median",
+      "reason": "0 uU/mL serum insulin is unrecorded."
+    },
+    {
+      "feature": "BMI",
+      "zero_count": 647,
+      "zero_percentage": 1.41,
+      "zero_is_valid": false,
+      "treat_as_missing": true,
+      "recommended_treatment": "Treat 0 as NaN -> impute median",
+      "reason": "0 kg/m^2 BMI is physiologically invalid."
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "treat_as_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Score > 0 in PIMA schema."
+    },
+    {
+      "feature": "Age",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": false,
+      "treat_as_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "Adult cohort age >= 21."
+    },
+    {
+      "feature": "Outcome",
+      "zero_count": 29796,
+      "zero_percentage": 65.1,
+      "zero_is_valid": true,
+      "treat_as_missing": false,
+      "recommended_treatment": "Preserve as target class",
+      "reason": "Valid target class (0 = No Diabetes)."
+    }
+  ],
+  "summary": "Zero-value percentages in V2 closely match PIMA (768) and V1 (10,768), confirming biological zeros in Glucose, BloodPressure, SkinThickness, Insulin, and BMI."
+}

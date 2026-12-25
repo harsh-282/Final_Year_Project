@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "model_loaded": true,
+  "metadata_loaded": true,
+  "selected_model_name": "Random Forest (Tuned)",
+  "feature_count": 13,
+  "synthetic_prediction": 1,
+  "synthetic_probabilities": [
+    0.0,
+    1.0
+  ],
+  "probability_sum": 1.0,
+  "reload_consistent": true,
+  "unseen_category_handled_safely": true,
+  "invalid_input_checks": {
+    "missing_feature_rejected": true,
+    "wrong_feature_count_rejected": true,
+    "nonnumeric_rejected": true
+  },
+  "xai_artifacts_verified": {
+    "shap_json": true,
+    "lime_json": true
+  }
+}

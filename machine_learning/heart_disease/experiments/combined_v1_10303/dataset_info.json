@@ -1,0 +1,22 @@
+{
+  "dataset_filename": "heart_disease_dataset_10303.csv",
+  "dataset_path": "machine_learning/heart_disease/dataset/heart_disease_dataset_10303.csv",
+  "rows": 10303,
+  "columns": 14,
+  "input_features": 13,
+  "target_column": "target",
+  "target_distribution": {
+    "0": 5577,
+    "1": 4726
+  },
+  "missing_values": {
+    "ca": 128,
+    "thal": 58
+  },
+  "duplicate_rows": 0,
+  "provenance_notes": [
+    "All 297 complete (non-null) records from heart_disease_cleveland.csv appear verbatim in heart_disease_dataset_10303.csv, indicating a nested/overlapping combined dataset.",
+    "The remaining ~10,000 records follow the same 14-column Cleveland schema and value ranges and should be treated as expanded/augmented records rather than an independent external hospital cohort."
+  ]
+}
+

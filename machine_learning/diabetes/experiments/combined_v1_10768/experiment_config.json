@@ -1,0 +1,18 @@
+{
+  "experiment_name": "combined_v1_10768",
+  "dataset": "diabetes_dataset_10768.csv",
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target_column": "Outcome",
+  "random_state": 42,
+  "test_size": 0.2,
+  "cv_folds": 5
+}

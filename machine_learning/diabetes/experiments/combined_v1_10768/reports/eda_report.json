@@ -1,0 +1,242 @@
+{
+  "dataset": "diabetes_dataset_10768.csv",
+  "shape": {
+    "rows": 10768,
+    "columns": 9
+  },
+  "columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Outcome"
+  ],
+  "dtypes": {
+    "Pregnancies": "int64",
+    "Glucose": "int64",
+    "BloodPressure": "int64",
+    "SkinThickness": "int64",
+    "Insulin": "int64",
+    "BMI": "float64",
+    "DiabetesPedigreeFunction": "float64",
+    "Age": "int64",
+    "Outcome": "int64"
+  },
+  "target_column": "Outcome",
+  "target_distribution": {
+    "0": {
+      "count": 7010,
+      "percentage": 65.1
+    },
+    "1": {
+      "count": 3758,
+      "percentage": 34.9
+    }
+  },
+  "missing_values": {
+    "Pregnancies": 0,
+    "Glucose": 0,
+    "BloodPressure": 0,
+    "SkinThickness": 0,
+    "Insulin": 0,
+    "BMI": 0,
+    "DiabetesPedigreeFunction": 0,
+    "Age": 0,
+    "Outcome": 0
+  },
+  "duplicate_rows_full": 0,
+  "duplicate_rows_features_only": 0,
+  "iqr_outliers": {
+    "Pregnancies": {
+      "count": 860,
+      "pct": 7.99,
+      "bounds": [
+        -3.5,
+        8.5
+      ]
+    },
+    "Glucose": {
+      "count": 87,
+      "pct": 0.81,
+      "bounds": [
+        38.0,
+        206.0
+      ]
+    },
+    "BloodPressure": {
+      "count": 522,
+      "pct": 4.85,
+      "bounds": [
+        34.0,
+        106.0
+      ]
+    },
+    "SkinThickness": {
+      "count": 1,
+      "pct": 0.01,
+      "bounds": [
+        -49.5,
+        82.5
+      ]
+    },
+    "Insulin": {
+      "count": 470,
+      "pct": 4.36,
+      "bounds": [
+        -195.0,
+        325.0
+      ]
+    },
+    "BMI": {
+      "count": 203,
+      "pct": 1.89,
+      "bounds": [
+        13.3,
+        52.5
+      ]
+    },
+    "DiabetesPedigreeFunction": {
+      "count": 236,
+      "pct": 2.19,
+      "bounds": [
+        -0.306,
+        1.286
+      ]
+    },
+    "Age": {
+      "count": 83,
+      "pct": 0.77,
+      "bounds": [
+        3.0,
+        59.0
+      ]
+    }
+  },
+  "descriptive_statistics": {
+    "Pregnancies": {
+      "count": 10768.0,
+      "mean": 3.3184,
+      "median": 2.0,
+      "std": 3.3608,
+      "min": 0.0,
+      "25%": 1.0,
+      "50%": 2.0,
+      "75%": 4.0,
+      "max": 17.0
+    },
+    "Glucose": {
+      "count": 10768.0,
+      "mean": 122.2685,
+      "median": 121.0,
+      "std": 32.3448,
+      "min": 0.0,
+      "25%": 101.0,
+      "50%": 121.0,
+      "75%": 143.0,
+      "max": 199.0
+    },
+    "BloodPressure": {
+      "count": 10768.0,
+      "mean": 67.6997,
+      "median": 70.0,
+      "std": 18.9518,
+      "min": 0.0,
+      "25%": 61.0,
+      "50%": 70.0,
+      "75%": 79.0,
+      "max": 122.0
+    },
+    "SkinThickness": {
+      "count": 10768.0,
+      "mean": 20.4642,
+      "median": 23.0,
+      "std": 15.9184,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 23.0,
+      "75%": 33.0,
+      "max": 99.0
+    },
+    "Insulin": {
+      "count": 10768.0,
+      "mean": 81.106,
+      "median": 34.0,
+      "std": 115.08,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 34.0,
+      "75%": 130.0,
+      "max": 846.0
+    },
+    "BMI": {
+      "count": 10768.0,
+      "mean": 32.6431,
+      "median": 32.9,
+      "std": 8.0056,
+      "min": 0.0,
+      "25%": 28.0,
+      "50%": 32.9,
+      "75%": 37.8,
+      "max": 67.1
+    },
+    "DiabetesPedigreeFunction": {
+      "count": 10768.0,
+      "mean": 0.5191,
+      "median": 0.472,
+      "std": 0.3128,
+      "min": 0.078,
+      "25%": 0.291,
+      "50%": 0.472,
+      "75%": 0.689,
+      "max": 2.42
+    },
+    "Age": {
+      "count": 10768.0,
+      "mean": 31.8908,
+      "median": 31.0,
+      "std": 9.2269,
+      "min": 21.0,
+      "25%": 24.0,
+      "50%": 31.0,
+      "75%": 38.0,
+      "max": 81.0
+    },
+    "Outcome": {
+      "count": 10768.0,
+      "mean": 0.349,
+      "median": 0.0,
+      "std": 0.4767,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    }
+  },
+  "correlation_with_outcome": {
+    "Pregnancies": 0.2232,
+    "Glucose": 0.4708,
+    "BloodPressure": 0.0796,
+    "SkinThickness": 0.0723,
+    "Insulin": 0.1235,
+    "BMI": 0.2481,
+    "DiabetesPedigreeFunction": 0.2243,
+    "Age": 0.3419,
+    "Outcome": 1.0
+  },
+  "provenance_overlap_with_pima_768": {
+    "checked": true,
+    "original_pima_rows": 768,
+    "first_768_rows_identical_to_pima": true,
+    "combined_rows_matching_pima_set": 768,
+    "additional_rows_count": 10000,
+    "additional_rows_target_counts": {
+      "0": 6510,
+      "1": 3490
+    }
+  }
+}

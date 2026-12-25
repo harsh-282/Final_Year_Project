@@ -1,0 +1,273 @@
+{
+  "best_tuned_individual": "Random Forest",
+  "selected_final_model": "Random Forest (Tuned)",
+  "selection_criterion": "Primary selection by 5-fold Stratified CV ROC-AUC, secondary CV F1-score, tertiary CV Accuracy and fold stability on training data only.",
+  "selected_metrics": {
+    "Model": "Random Forest (Tuned)",
+    "CV_Acc": 0.9996,
+    "CV_Acc_Std": 0.0005,
+    "CV_F1": 0.9997,
+    "CV_F1_Std": 0.0004,
+    "CV_ROC_AUC": 1.0,
+    "CV_ROC_AUC_Std": 0.0,
+    "Test_Acc": 0.9981,
+    "Test_Prec": 0.9992,
+    "Test_Rec": 0.9977,
+    "Test_F1": 0.9985,
+    "Test_ROC_AUC": 1.0,
+    "Test_PR_AUC": 1.0,
+    "Test_Brier": 0.0018,
+    "Confusion_Matrix": [
+      [
+        779,
+        1
+      ],
+      [
+        3,
+        1297
+      ]
+    ]
+  },
+  "candidate_comparison": [
+    {
+      "Model": "Logistic Regression (Tuned)",
+      "CV_Acc": 0.9987,
+      "CV_Acc_Std": 0.0009,
+      "CV_F1": 0.9989,
+      "CV_F1_Std": 0.0007,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9981,
+      "Test_Prec": 0.9992,
+      "Test_Rec": 0.9977,
+      "Test_F1": 0.9985,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.0018,
+      "Confusion_Matrix": [
+        [
+          779,
+          1
+        ],
+        [
+          3,
+          1297
+        ]
+      ]
+    },
+    {
+      "Model": "Decision Tree (Tuned)",
+      "CV_Acc": 0.991,
+      "CV_Acc_Std": 0.0039,
+      "CV_F1": 0.9928,
+      "CV_F1_Std": 0.0031,
+      "CV_ROC_AUC": 0.9934,
+      "CV_ROC_AUC_Std": 0.0041,
+      "Test_Acc": 0.988,
+      "Test_Prec": 0.9946,
+      "Test_Rec": 0.9862,
+      "Test_F1": 0.9903,
+      "Test_ROC_AUC": 0.9901,
+      "Test_PR_AUC": 0.9906,
+      "Test_Brier": 0.011,
+      "Confusion_Matrix": [
+        [
+          773,
+          7
+        ],
+        [
+          18,
+          1282
+        ]
+      ]
+    },
+    {
+      "Model": "Random Forest (Tuned)",
+      "CV_Acc": 0.9996,
+      "CV_Acc_Std": 0.0005,
+      "CV_F1": 0.9997,
+      "CV_F1_Std": 0.0004,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9981,
+      "Test_Prec": 0.9992,
+      "Test_Rec": 0.9977,
+      "Test_F1": 0.9985,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.0018,
+      "Confusion_Matrix": [
+        [
+          779,
+          1
+        ],
+        [
+          3,
+          1297
+        ]
+      ]
+    },
+    {
+      "Model": "SVM (Tuned)",
+      "CV_Acc": 0.9983,
+      "CV_Acc_Std": 0.0014,
+      "CV_F1": 0.9987,
+      "CV_F1_Std": 0.0011,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9976,
+      "Test_Prec": 1.0,
+      "Test_Rec": 0.9962,
+      "Test_F1": 0.9981,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.001,
+      "Confusion_Matrix": [
+        [
+          780,
+          0
+        ],
+        [
+          5,
+          1295
+        ]
+      ]
+    },
+    {
+      "Model": "KNN (Tuned)",
+      "CV_Acc": 0.9844,
+      "CV_Acc_Std": 0.0025,
+      "CV_F1": 0.9873,
+      "CV_F1_Std": 0.002,
+      "CV_ROC_AUC": 0.9986,
+      "CV_ROC_AUC_Std": 0.0009,
+      "Test_Acc": 0.9817,
+      "Test_Prec": 1.0,
+      "Test_Rec": 0.9708,
+      "Test_F1": 0.9852,
+      "Test_ROC_AUC": 0.9969,
+      "Test_PR_AUC": 0.9977,
+      "Test_Brier": 0.0133,
+      "Confusion_Matrix": [
+        [
+          780,
+          0
+        ],
+        [
+          38,
+          1262
+        ]
+      ]
+    },
+    {
+      "Model": "XGBoost (Tuned)",
+      "CV_Acc": 0.9981,
+      "CV_Acc_Std": 0.0013,
+      "CV_F1": 0.9985,
+      "CV_F1_Std": 0.0011,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9957,
+      "Test_Prec": 0.9977,
+      "Test_Rec": 0.9954,
+      "Test_F1": 0.9965,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.0028,
+      "Confusion_Matrix": [
+        [
+          777,
+          3
+        ],
+        [
+          6,
+          1294
+        ]
+      ]
+    },
+    {
+      "Model": "Soft Voting (Tuned)",
+      "CV_Acc": 0.9994,
+      "CV_Acc_Std": 0.0004,
+      "CV_F1": 0.9995,
+      "CV_F1_Std": 0.0003,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9981,
+      "Test_Prec": 0.9992,
+      "Test_Rec": 0.9977,
+      "Test_F1": 0.9985,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.0015,
+      "Confusion_Matrix": [
+        [
+          779,
+          1
+        ],
+        [
+          3,
+          1297
+        ]
+      ]
+    },
+    {
+      "Model": "Stacking (Tuned)",
+      "CV_Acc": 0.9994,
+      "CV_Acc_Std": 0.0004,
+      "CV_F1": 0.9995,
+      "CV_F1_Std": 0.0003,
+      "CV_ROC_AUC": 1.0,
+      "CV_ROC_AUC_Std": 0.0,
+      "Test_Acc": 0.9986,
+      "Test_Prec": 0.9992,
+      "Test_Rec": 0.9985,
+      "Test_F1": 0.9988,
+      "Test_ROC_AUC": 1.0,
+      "Test_PR_AUC": 1.0,
+      "Test_Brier": 0.0012,
+      "Confusion_Matrix": [
+        [
+          779,
+          1
+        ],
+        [
+          2,
+          1298
+        ]
+      ]
+    }
+  ],
+  "tuning_summary": [
+    {
+      "Model": "Logistic Regression",
+      "Best_CV_ROC_AUC": 1.0,
+      "Best_Params": "{'clf__C': 1.0, 'clf__solver': 'lbfgs'}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Best_CV_ROC_AUC": 0.9934,
+      "Best_Params": "{'clf__max_depth': 10, 'clf__min_samples_leaf': 3, 'clf__min_samples_split': 2}"
+    },
+    {
+      "Model": "Random Forest",
+      "Best_CV_ROC_AUC": 1.0,
+      "Best_Params": "{'clf__n_estimators': 250, 'clf__min_samples_split': 2, 'clf__max_depth': None}"
+    },
+    {
+      "Model": "SVM",
+      "Best_CV_ROC_AUC": 1.0,
+      "Best_Params": "{'clf__C': 0.5, 'clf__gamma': 'scale', 'clf__kernel': 'rbf'}"
+    },
+    {
+      "Model": "KNN",
+      "Best_CV_ROC_AUC": 0.9986,
+      "Best_Params": "{'clf__n_neighbors': 11, 'clf__weights': 'distance'}"
+    },
+    {
+      "Model": "XGBoost",
+      "Best_CV_ROC_AUC": 1.0,
+      "Best_Params": "{'clf__subsample': 1.0, 'clf__n_estimators': 250, 'clf__max_depth': 3, 'clf__learning_rate': 0.1}"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "disease_name": "Diabetes",
+  "experiment_name": "Diabetes Combined Dataset Experiment — Version 2",
+  "dataset_name": "diabetes_dataset_45768.csv",
+  "dataset_record_count": 45768,
+  "input_feature_names": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target_column": "Outcome",
+  "target_encoding": {
+    "0": "No Diabetes",
+    "1": "Diabetes"
+  },
+  "selected_model_name": "Stacking (Tuned)",
+  "model_parameters": "StackingClassifier(cv=StratifiedKFold(n_splits=5, random_state=42, shuffle=True),\n                   estimators=[('lr',\n                                LogisticRegression(C=0.1, max_iter=1000,\n                                                   random_state=42)),\n                               ('rf',\n                                RandomForestClassifier(n_estimators=250,\n                                                       n_jobs=-1,\n                                                       random_state=42)),\n                               ('svm',\n                                Pipeline(steps=[('nystroem',\n                                                 Nystroem(gamma=0.25,\n                                                          n_components=300,\n                                                          random_state=42)),\n                                                ('svc',\n                                                 CalibratedClassifierCV(cv...\n                                              learning_rate=0.12, max_bin=None,\n                                              max_cat_threshold=None,\n                                              max_cat_to_onehot=None,\n                                              max_delta_step=None, max_depth=7,\n                                              max_leaves=None,\n                                              min_child_weight=None,\n                                              missing=nan,\n                                              monotone_constraints=None,\n                                              multi_strategy=None,\n                                              n_estimators=300, n_jobs=2,\n                                              num_parallel_tree=None, ...))],\n                   final_estimator=LogisticRegression(max_iter=1000,\n                                                      random_state=42),\n                   n_jobs=1, stack_method='predict_proba')",
+  "preprocessing": {
+    "zero_as_missing_columns": [
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI"
+    ],
+    "imputation_strategy": "SimpleImputer(strategy='median')",
+    "scaling_strategy": "StandardScaler()"
+  },
+  "train_test_split": {
+    "train_rows": 36614,
+    "test_rows": 9154,
+    "stratify": true,
+    "random_state": 42
+  },
+  "selected_metrics": {
+    "Model": "Stacking (Tuned)",
+    "CV_Acc": 0.9425,
+    "CV_Acc_Std": 0.0011,
+    "CV_F1": 0.9168,
+    "CV_F1_Std": 0.002,
+    "CV_ROC_AUC": 0.9865,
+    "CV_ROC_AUC_Std": 0.0005,
+    "Test_Acc": 0.9481,
+    "Test_Prec": 0.9296,
+    "Test_Rec": 0.9211,
+    "Test_F1": 0.9253,
+    "Test_ROC_AUC": 0.9889,
+    "Test_PR_AUC": 0.9817,
+    "Test_Brier": 0.0372,
+    "Confusion_Matrix": [
+      [
+        5736,
+        223
+      ],
+      [
+        252,
+        2943
+      ]
+    ]
+  },
+  "top_shap_features": [
+    {
+      "feature": "Glucose",
+      "importance": 0.17049
+    },
+    {
+      "feature": "Age",
+      "importance": 0.07656
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "importance": 0.05786
+    },
+    {
+      "feature": "BMI",
+      "importance": 0.05619
+    },
+    {
+      "feature": "Pregnancies",
+      "importance": 0.04394
+    }
+  ],
+  "xai_methods": [
+    "KernelExplainer (kmeans=25, n_explain=80)",
+    "LIME (LimeTabularExplainer)"
+  ],
+  "model_creation_date_utc": "2026-12-24T09:18:41.081846+00:00",
+  "library_versions": {
+    "python": "3.13.1",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "scikit_learn": "1.7.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "joblib": "1.5.1"
+  },
+  "flask_connected": false,
+  "disclaimer": "Academic research prototype only. Not medically validated."
+}

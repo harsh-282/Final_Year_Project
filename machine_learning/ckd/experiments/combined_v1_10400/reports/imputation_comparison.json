@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "imputation_strategy": "SimpleImputer (median + most_frequent)",
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.9987,
+      "cv_f1": 0.9989,
+      "cv_roc_auc": 1.0
+    },
+    {
+      "imputation_strategy": "SimpleImputer (median + most_frequent)",
+      "model": "Random Forest",
+      "cv_accuracy": 0.9995,
+      "cv_f1": 0.9996,
+      "cv_roc_auc": 1.0
+    },
+    {
+      "imputation_strategy": "KNNImputer (k=5, dist) + most_frequent",
+      "model": "Logistic Regression",
+      "cv_accuracy": 0.998,
+      "cv_f1": 0.9984,
+      "cv_roc_auc": 1.0
+    },
+    {
+      "imputation_strategy": "KNNImputer (k=5, dist) + most_frequent",
+      "model": "Random Forest",
+      "cv_accuracy": 0.9992,
+      "cv_f1": 0.9993,
+      "cv_roc_auc": 1.0
+    }
+  ]
+}

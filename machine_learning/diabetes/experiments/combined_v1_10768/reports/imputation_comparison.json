@@ -1,0 +1,46 @@
+[
+  {
+    "Imputation": "Median",
+    "Model": "Logistic Regression",
+    "CV_Acc": 0.7913,
+    "CV_F1": 0.6755,
+    "CV_ROC_AUC": 0.8535,
+    "Test_Acc": 0.7878,
+    "Test_F1": 0.6724,
+    "Test_ROC_AUC": 0.8535,
+    "Test_Brier": 0.1434
+  },
+  {
+    "Imputation": "Median",
+    "Model": "Random Forest",
+    "CV_Acc": 0.7959,
+    "CV_F1": 0.6857,
+    "CV_ROC_AUC": 0.8565,
+    "Test_Acc": 0.7999,
+    "Test_F1": 0.6958,
+    "Test_ROC_AUC": 0.8581,
+    "Test_Brier": 0.1416
+  },
+  {
+    "Imputation": "KNN (k=5)",
+    "Model": "Logistic Regression",
+    "CV_Acc": 0.7908,
+    "CV_F1": 0.6764,
+    "CV_ROC_AUC": 0.8529,
+    "Test_Acc": 0.7883,
+    "Test_F1": 0.6729,
+    "Test_ROC_AUC": 0.8536,
+    "Test_Brier": 0.1435
+  },
+  {
+    "Imputation": "KNN (k=5)",
+    "Model": "Random Forest",
+    "CV_Acc": 0.7945,
+    "CV_F1": 0.6834,
+    "CV_ROC_AUC": 0.8555,
+    "Test_Acc": 0.7981,
+    "Test_F1": 0.6873,
+    "Test_ROC_AUC": 0.8552,
+    "Test_Brier": 0.1423
+  }
+]

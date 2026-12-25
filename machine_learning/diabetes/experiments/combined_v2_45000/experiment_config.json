@@ -1,0 +1,41 @@
+{
+  "experiment_name": "Diabetes Combined Dataset Experiment — Version 2",
+  "experiment_id": "combined_v2_45000",
+  "disease": "diabetes",
+  "dataset_relative_path": "machine_learning/diabetes/dataset/diabetes_dataset_45768.csv",
+  "v1_dataset_relative_path": "machine_learning/diabetes/dataset/diabetes_dataset_10768.csv",
+  "original_dataset_relative_path": "machine_learning/diabetes/dataset/pima-indians-diabetes.csv",
+  "target_column": "Outcome",
+  "target_mapping": {
+    "0": "No Diabetes",
+    "1": "Diabetes"
+  },
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "zero_as_missing_columns": [
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratify": true
+  },
+  "cv": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "flask_connected": false
+}

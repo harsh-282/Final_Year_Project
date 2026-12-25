@@ -1,0 +1,143 @@
+{
+  "best_tuned_individual": "SVM",
+  "selected_final_model": "Soft Voting (Tuned)",
+  "selection_criterion": "Primary selection by 5-fold Stratified CV ROC-AUC on training data, verified for generalization, F1-score, PR-AUC, and Brier calibration.",
+  "selected_metrics": {
+    "Model": "Soft Voting (Tuned)",
+    "CV_Acc": 0.9122,
+    "CV_Acc_Std": 0.0032,
+    "CV_F1": 0.9038,
+    "CV_F1_Std": 0.0042,
+    "CV_ROC_AUC": 0.9686,
+    "CV_ROC_AUC_Std": 0.0027,
+    "Test_Acc": 0.918,
+    "Test_Prec": 0.9199,
+    "Test_Rec": 0.8995,
+    "Test_F1": 0.9096,
+    "Test_ROC_AUC": 0.9721,
+    "Test_PR_AUC": 0.9693,
+    "Test_Brier": 0.0635,
+    "Confusion_Matrix": [
+      [
+        1042,
+        74
+      ],
+      [
+        95,
+        850
+      ]
+    ]
+  },
+  "candidate_comparison": [
+    {
+      "Model": "SVM (Best Tuned Individual)",
+      "CV_Acc": 0.91,
+      "CV_Acc_Std": 0.0026,
+      "CV_F1": 0.9014,
+      "CV_F1_Std": 0.0027,
+      "CV_ROC_AUC": 0.9682,
+      "CV_ROC_AUC_Std": 0.0029,
+      "Test_Acc": 0.9214,
+      "Test_Prec": 0.9223,
+      "Test_Rec": 0.9048,
+      "Test_F1": 0.9135,
+      "Test_ROC_AUC": 0.9725,
+      "Test_PR_AUC": 0.9698,
+      "Test_Brier": 0.0611,
+      "Confusion_Matrix": [
+        [
+          1044,
+          72
+        ],
+        [
+          90,
+          855
+        ]
+      ]
+    },
+    {
+      "Model": "Soft Voting (Tuned)",
+      "CV_Acc": 0.9122,
+      "CV_Acc_Std": 0.0032,
+      "CV_F1": 0.9038,
+      "CV_F1_Std": 0.0042,
+      "CV_ROC_AUC": 0.9686,
+      "CV_ROC_AUC_Std": 0.0027,
+      "Test_Acc": 0.918,
+      "Test_Prec": 0.9199,
+      "Test_Rec": 0.8995,
+      "Test_F1": 0.9096,
+      "Test_ROC_AUC": 0.9721,
+      "Test_PR_AUC": 0.9693,
+      "Test_Brier": 0.0635,
+      "Confusion_Matrix": [
+        [
+          1042,
+          74
+        ],
+        [
+          95,
+          850
+        ]
+      ]
+    },
+    {
+      "Model": "Stacking (Tuned)",
+      "CV_Acc": 0.9112,
+      "CV_Acc_Std": 0.0035,
+      "CV_F1": 0.9028,
+      "CV_F1_Std": 0.0041,
+      "CV_ROC_AUC": 0.9684,
+      "CV_ROC_AUC_Std": 0.0027,
+      "Test_Acc": 0.9195,
+      "Test_Prec": 0.9193,
+      "Test_Rec": 0.9037,
+      "Test_F1": 0.9114,
+      "Test_ROC_AUC": 0.9721,
+      "Test_PR_AUC": 0.9691,
+      "Test_Brier": 0.0618,
+      "Confusion_Matrix": [
+        [
+          1041,
+          75
+        ],
+        [
+          91,
+          854
+        ]
+      ]
+    }
+  ],
+  "tuning_summary": [
+    {
+      "Model": "Logistic Regression",
+      "Best_CV_ROC_AUC": 0.9658,
+      "Best_Params": "{'clf__C': 0.05}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Best_CV_ROC_AUC": 0.9427,
+      "Best_Params": "{'clf__max_depth': 6, 'clf__min_samples_leaf': 10}"
+    },
+    {
+      "Model": "Random Forest",
+      "Best_CV_ROC_AUC": 0.9643,
+      "Best_Params": "{'clf__n_estimators': 150, 'clf__min_samples_leaf': 1, 'clf__max_depth': 8}"
+    },
+    {
+      "Model": "SVM",
+      "Best_CV_ROC_AUC": 0.9682,
+      "Best_Params": "{'clf__C': 1.0, 'clf__gamma': 0.05}"
+    },
+    {
+      "Model": "KNN",
+      "Best_CV_ROC_AUC": 0.9551,
+      "Best_Params": "{'clf__n_neighbors': 13, 'clf__weights': 'distance'}"
+    },
+    {
+      "Model": "XGBoost",
+      "Best_CV_ROC_AUC": 0.968,
+      "Best_Params": "{'clf__n_estimators': 250, 'clf__max_depth': 3, 'clf__learning_rate': 0.1}"
+    }
+  ]
+}

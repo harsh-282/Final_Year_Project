@@ -1,0 +1,206 @@
+{
+  "experiment": "Heart Disease Combined Dataset Experiment — Version 1",
+  "dataset_path": "machine_learning/heart_disease/dataset/heart_disease_dataset_10303.csv",
+  "shape": {
+    "rows": 10303,
+    "columns": 14
+  },
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+    "target"
+  ],
+  "dtypes": {
+    "age": "int64",
+    "sex": "int64",
+    "cp": "int64",
+    "trestbps": "int64",
+    "chol": "int64",
+    "fbs": "int64",
+    "restecg": "int64",
+    "thalach": "int64",
+    "exang": "int64",
+    "oldpeak": "float64",
+    "slope": "int64",
+    "ca": "float64",
+    "thal": "float64",
+    "target": "int64"
+  },
+  "numerical_features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+  ],
+  "categorical_features": [
+    "sex",
+    "fbs",
+    "exang",
+    "ca",
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "target_distribution": {
+    "0": 5577,
+    "1": 4726
+  },
+  "target_percentages": {
+    "0": 54.13,
+    "1": 45.87
+  },
+  "missing_counts": {
+    "age": 0,
+    "sex": 0,
+    "cp": 0,
+    "trestbps": 0,
+    "chol": 0,
+    "fbs": 0,
+    "restecg": 0,
+    "thalach": 0,
+    "exang": 0,
+    "oldpeak": 0,
+    "slope": 0,
+    "ca": 128,
+    "thal": 58,
+    "target": 0
+  },
+  "missing_percentages": {
+    "age": 0.0,
+    "sex": 0.0,
+    "cp": 0.0,
+    "trestbps": 0.0,
+    "chol": 0.0,
+    "fbs": 0.0,
+    "restecg": 0.0,
+    "thalach": 0.0,
+    "exang": 0.0,
+    "oldpeak": 0.0,
+    "slope": 0.0,
+    "ca": 1.2424,
+    "thal": 0.5629,
+    "target": 0.0
+  },
+  "duplicate_rows": 0,
+  "exact_non_null_overlap_with_cleveland_303": 297,
+  "descriptive_statistics": {
+    "age": {
+      "count": 10303,
+      "mean": 54.3658,
+      "median": 55.0,
+      "std": 9.1025,
+      "min": 29.0,
+      "max": 77.0
+    },
+    "trestbps": {
+      "count": 10303,
+      "mean": 131.5296,
+      "median": 131.0,
+      "std": 17.3537,
+      "min": 94.0,
+      "max": 200.0
+    },
+    "chol": {
+      "count": 10303,
+      "mean": 246.5733,
+      "median": 242.0,
+      "std": 50.396,
+      "min": 126.0,
+      "max": 564.0
+    },
+    "thalach": {
+      "count": 10303,
+      "mean": 149.6307,
+      "median": 151.0,
+      "std": 23.2404,
+      "min": 71.0,
+      "max": 202.0
+    },
+    "oldpeak": {
+      "count": 10303,
+      "mean": 1.066,
+      "median": 0.7,
+      "std": 1.1635,
+      "min": 0.0,
+      "max": 6.2
+    }
+  },
+  "iqr_outlier_counts": {
+    "age": 0,
+    "trestbps": 62,
+    "chol": 177,
+    "thalach": 41,
+    "oldpeak": 512
+  },
+  "categorical_distributions": {
+    "sex": {
+      "0": 3283,
+      "1": 7020
+    },
+    "fbs": {
+      "0": 8769,
+      "1": 1534
+    },
+    "exang": {
+      "0": 6927,
+      "1": 3376
+    },
+    "ca": {
+      "0": 5993,
+      "1": 2273,
+      "2": 1219,
+      "3": 690,
+      "NaN": 128
+    },
+    "cp": {
+      "1": 797,
+      "2": 1700,
+      "3": 2921,
+      "4": 4885
+    },
+    "restecg": {
+      "0": 5136,
+      "1": 128,
+      "2": 5039
+    },
+    "slope": {
+      "1": 4801,
+      "2": 4797,
+      "3": 705
+    },
+    "thal": {
+      "3": 5668,
+      "6": 608,
+      "7": 3969,
+      "NaN": 58
+    }
+  },
+  "pearson_correlation_with_target": {
+    "age": 0.2165,
+    "sex": 0.2838,
+    "cp": 0.4145,
+    "trestbps": 0.1262,
+    "chol": 0.0876,
+    "fbs": 0.0133,
+    "restecg": 0.1702,
+    "thalach": -0.4251,
+    "exang": 0.4301,
+    "oldpeak": 0.4135,
+    "slope": 0.3336,
+    "ca": 0.4578,
+    "thal": 0.514
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "train_shape": [
+    36614,
+    8
+  ],
+  "test_shape": [
+    9154,
+    8
+  ],
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "train_class_distribution": {
+    "0": 23837,
+    "1": 12777
+  },
+  "test_class_distribution": {
+    "0": 5959,
+    "1": 3195
+  },
+  "train_test_index_overlap": 0,
+  "nan_after_transform": 0,
+  "inf_after_transform": 0,
+  "preprocessor_saved_path": "machine_learning/diabetes/experiments/combined_v2_45000/saved_models/diabetes_v2_preprocessor.joblib"
+}

@@ -1,0 +1,132 @@
+{
+  "total_records": 10400,
+  "features": [
+    {
+      "feature": "age",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "bp",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "sg",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "al",
+      "zero_count": 4876,
+      "zero_percentage": 46.8846,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid ordinal value",
+      "reason": "Valid ordinal level (0 = absence of albumin in urine)."
+    },
+    {
+      "feature": "su",
+      "zero_count": 6721,
+      "zero_percentage": 64.625,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid ordinal value",
+      "reason": "Valid ordinal level (0 = absence of sugar in urine)."
+    },
+    {
+      "feature": "bgr",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "bu",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "sc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "sod",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "pot",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "hemo",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "pcv",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "wc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    },
+    {
+      "feature": "rc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed in clinical measurement."
+    }
+  ],
+  "summary": "Zeros appear only in ordinal urine measurements al (0) and su (0), both clinically valid. No zero-to-NaN replacement is needed."
+}

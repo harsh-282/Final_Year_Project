@@ -1,0 +1,150 @@
+{
+  "disease": "heart_disease",
+  "model_name": "Soft Voting (Tuned)",
+  "prediction": {
+    "class": 0,
+    "label": "No Heart Disease",
+    "probability": 0.4098
+  },
+  "explanation": {
+    "method": "SHAP",
+    "type": "local",
+    "features": [
+      {
+        "feature": "cp",
+        "value": 4.0,
+        "contribution": 0.12219,
+        "direction": "positive"
+      },
+      {
+        "feature": "exang",
+        "value": 1.0,
+        "contribution": 0.10221,
+        "direction": "positive"
+      },
+      {
+        "feature": "sex",
+        "value": 0.0,
+        "contribution": -0.09064,
+        "direction": "negative"
+      },
+      {
+        "feature": "slope",
+        "value": 2.0,
+        "contribution": 0.08552,
+        "direction": "positive"
+      },
+      {
+        "feature": "thal",
+        "value": 3.0,
+        "contribution": -0.07822,
+        "direction": "negative"
+      },
+      {
+        "feature": "ca",
+        "value": 0.0,
+        "contribution": -0.0732,
+        "direction": "negative"
+      },
+      {
+        "feature": "thalach",
+        "value": 165.0,
+        "contribution": -0.04159,
+        "direction": "negative"
+      },
+      {
+        "feature": "restecg",
+        "value": 0.0,
+        "contribution": -0.0272,
+        "direction": "negative"
+      },
+      {
+        "feature": "chol",
+        "value": 315.0,
+        "contribution": 0.01523,
+        "direction": "positive"
+      },
+      {
+        "feature": "age",
+        "value": 57.0,
+        "contribution": 0.0,
+        "direction": "positive"
+      },
+      {
+        "feature": "trestbps",
+        "value": 144.0,
+        "contribution": 0.0,
+        "direction": "positive"
+      },
+      {
+        "feature": "fbs",
+        "value": 0.0,
+        "contribution": 0.0,
+        "direction": "positive"
+      },
+      {
+        "feature": "oldpeak",
+        "value": 1.2,
+        "contribution": 0.0,
+        "direction": "positive"
+      }
+    ]
+  },
+  "global_feature_importance": [
+    {
+      "feature": "thal",
+      "importance": 0.09479
+    },
+    {
+      "feature": "cp",
+      "importance": 0.09165
+    },
+    {
+      "feature": "ca",
+      "importance": 0.07291
+    },
+    {
+      "feature": "exang",
+      "importance": 0.06424
+    },
+    {
+      "feature": "slope",
+      "importance": 0.05391
+    },
+    {
+      "feature": "thalach",
+      "importance": 0.04773
+    },
+    {
+      "feature": "oldpeak",
+      "importance": 0.03538
+    },
+    {
+      "feature": "sex",
+      "importance": 0.02985
+    },
+    {
+      "feature": "restecg",
+      "importance": 0.0154
+    },
+    {
+      "feature": "trestbps",
+      "importance": 0.00637
+    },
+    {
+      "feature": "age",
+      "importance": 0.00411
+    },
+    {
+      "feature": "chol",
+      "importance": 0.004
+    },
+    {
+      "feature": "fbs",
+      "importance": 0.00239
+    }
+  ],
+  "disclaimer": "This is an AI-generated prediction for research and decision-support purposes, not a medical diagnosis.",
+  "explainer_type": "KernelExplainer (kmeans=25, n_explain=80)",
+  "sample_actual_label": 0
+}

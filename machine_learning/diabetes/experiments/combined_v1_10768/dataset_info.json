@@ -1,0 +1,42 @@
+{
+  "dataset_filename": "diabetes_dataset_10768.csv",
+  "dataset_path": "machine_learning\\diabetes\\dataset\\diabetes_dataset_10768.csv",
+  "rows": 10768,
+  "columns": 9,
+  "feature_order": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "target_column": "Outcome",
+  "target_mapping": {
+    "0": "No Diabetes",
+    "1": "Diabetes"
+  },
+  "target_distribution": {
+    "0": {
+      "count": 7010,
+      "percentage": 65.1
+    },
+    "1": {
+      "count": 3758,
+      "percentage": 34.9
+    }
+  },
+  "provenance_overlap_with_pima_768": {
+    "checked": true,
+    "original_pima_rows": 768,
+    "first_768_rows_identical_to_pima": true,
+    "combined_rows_matching_pima_set": 768,
+    "additional_rows_count": 10000,
+    "additional_rows_target_counts": {
+      "0": 6510,
+      "1": 3490
+    }
+  }
+}

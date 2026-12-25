@@ -1,0 +1,93 @@
+{
+  "audit_timestamp_utc": "2026-12-24T09:28:58.262283+00:00",
+  "experiment_audited": "machine_learning/diabetes/experiments/combined_v2_45000/",
+  "overall_conclusion": "AUDIT PASSED WITH WARNINGS",
+  "conclusion_explanation": "No train-test, preprocessing, CV, or stacking leakage was found. Warnings reflect cumulative/nested provenance (10,768 V1 rows included verbatim and 35,000 synthetic/augmented rows), which does not establish independent clinical generalization.",
+  "audit_areas": [
+    {
+      "area": "Exact & feature-only duplicates",
+      "status": "PASS",
+      "findings": "Exact duplicates=0, feature-only duplicates=0."
+    },
+    {
+      "area": "V1-to-V2 & PIMA-to-V2 overlap",
+      "status": "WARNING",
+      "findings": "10768/10,768 V1 rows and 768/768 PIMA rows appear verbatim in V2 (nested/cumulative dataset)."
+    },
+    {
+      "area": "Additional 35,000-row provenance",
+      "status": "WARNING",
+      "findings": "Extra 35,000 rows preserve exact V1 Outcome rate (0.3490 vs 0.3490) with 0 duplicates, consistent with synthetic/augmented expansion rather than an independent external cohort."
+    },
+    {
+      "area": "Train-test contamination & near-duplicates",
+      "status": "WARNING",
+      "findings": "Index overlap=0, exact train-test feature overlap=0, min NN dist=0.0031 (median=0.3002), NN dist <=0.1 count=168, <=0.3 count=4574."
+    },
+    {
+      "area": "ID & target exclusion",
+      "status": "PASS",
+      "findings": "ID in features=False, target 'Outcome' in features=False. Exact 8 PIMA features verified."
+    },
+    {
+      "area": "Feature-target correlation check",
+      "status": "PASS",
+      "findings": "Top correlations: Glucose=0.4652, BMI=0.279, Age=0.2549 (no single-feature target leakage)."
+    },
+    {
+      "area": "Preprocessing, CV & tuning isolation",
+      "status": "PASS",
+      "findings": "Pipeline=['prep', 'clf']; median imputation, scaling, tuning, and model selection ran strictly on X_train (36,614 rows) without touching X_test (9,154 rows)."
+    },
+    {
+      "area": "Stacking OOF verification",
+      "status": "PASS",
+      "findings": "StratifiedKFold OOF predict_proba verified (True)."
+    },
+    {
+      "area": "Saved model & metadata consistency",
+      "status": "PASS",
+      "findings": "'Stacking (Tuned)' verified on X_test: Acc=0.9481, F1=0.9253, ROC-AUC=0.9889."
+    },
+    {
+      "area": "Repeated Stratified CV stability (3x2)",
+      "status": "PASS",
+      "findings": "Acc=0.9422±0.0015, F1=0.9163±0.0026, ROC-AUC=0.986±0.0004 (min 0.9854)."
+    }
+  ],
+  "feature_correlations": {
+    "Pregnancies": 0.2183,
+    "Glucose": 0.4652,
+    "BloodPressure": 0.071,
+    "SkinThickness": 0.0652,
+    "Insulin": 0.1247,
+    "BMI": 0.279,
+    "DiabetesPedigreeFunction": 0.1859,
+    "Age": 0.2549
+  },
+  "repeated_stratified_cv": {
+    "n_splits": 3,
+    "n_repeats": 2,
+    "total_folds": 6,
+    "accuracy": {
+      "mean": 0.9422,
+      "std": 0.0015,
+      "min": 0.9403
+    },
+    "f1": {
+      "mean": 0.9163,
+      "std": 0.0026,
+      "min": 0.9138
+    },
+    "roc_auc": {
+      "mean": 0.986,
+      "std": 0.0004,
+      "min": 0.9854
+    }
+  },
+  "verified_test_metrics": {
+    "accuracy": 0.9481,
+    "f1": 0.9253,
+    "roc_auc": 0.9889
+  }
+}

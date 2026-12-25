@@ -1,0 +1,132 @@
+{
+  "total_records": 45400,
+  "features": [
+    {
+      "feature": "age",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "bp",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "sg",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "al",
+      "zero_count": 22275,
+      "zero_percentage": 49.06,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid ordinal value",
+      "reason": "Valid ordinal level (0 = absence of albumin in urine)."
+    },
+    {
+      "feature": "su",
+      "zero_count": 32163,
+      "zero_percentage": 70.84,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Preserve as valid ordinal value",
+      "reason": "Valid ordinal level (0 = absence of sugar in urine)."
+    },
+    {
+      "feature": "bgr",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "bu",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "sc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "sod",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "pot",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "hemo",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "pcv",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "wc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    },
+    {
+      "feature": "rc",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "zero_is_valid": true,
+      "suspicious_missing": false,
+      "recommended_treatment": "Keep (no zeros observed)",
+      "reason": "No zeros observed."
+    }
+  ],
+  "summary": "Zeros appear only in valid ordinal urine measurements al (0) and su (0), matching original UCI CKD and V1."
+}

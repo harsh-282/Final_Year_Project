@@ -1,0 +1,69 @@
+{
+  "dataset": "diabetes_dataset_10768.csv",
+  "total_rows": 10768,
+  "columns": [
+    {
+      "column": "Pregnancies",
+      "zero_count": 1477,
+      "zero_percentage": 13.72,
+      "interpretation": "Valid zero value",
+      "recommended_action": "Preserve 0"
+    },
+    {
+      "column": "Glucose",
+      "zero_count": 87,
+      "zero_percentage": 0.81,
+      "interpretation": "Unrecorded/biologically invalid zero -> convert to NaN",
+      "recommended_action": "Convert 0 to NaN and impute (train-only)"
+    },
+    {
+      "column": "BloodPressure",
+      "zero_count": 471,
+      "zero_percentage": 4.37,
+      "interpretation": "Unrecorded/biologically invalid zero -> convert to NaN",
+      "recommended_action": "Convert 0 to NaN and impute (train-only)"
+    },
+    {
+      "column": "SkinThickness",
+      "zero_count": 3190,
+      "zero_percentage": 29.62,
+      "interpretation": "Unrecorded/biologically invalid zero -> convert to NaN",
+      "recommended_action": "Convert 0 to NaN and impute (train-only)"
+    },
+    {
+      "column": "Insulin",
+      "zero_count": 5195,
+      "zero_percentage": 48.24,
+      "interpretation": "Unrecorded/biologically invalid zero -> convert to NaN",
+      "recommended_action": "Convert 0 to NaN and impute (train-only)"
+    },
+    {
+      "column": "BMI",
+      "zero_count": 159,
+      "zero_percentage": 1.48,
+      "interpretation": "Unrecorded/biologically invalid zero -> convert to NaN",
+      "recommended_action": "Convert 0 to NaN and impute (train-only)"
+    },
+    {
+      "column": "DiabetesPedigreeFunction",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "interpretation": "No zeros expected/observed",
+      "recommended_action": "Preserve"
+    },
+    {
+      "column": "Age",
+      "zero_count": 0,
+      "zero_percentage": 0.0,
+      "interpretation": "No zeros expected/observed",
+      "recommended_action": "Preserve"
+    },
+    {
+      "column": "Outcome",
+      "zero_count": 7010,
+      "zero_percentage": 65.1,
+      "interpretation": "Valid zero value",
+      "recommended_action": "Preserve 0"
+    }
+  ]
+}

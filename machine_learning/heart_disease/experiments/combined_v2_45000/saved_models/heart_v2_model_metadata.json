@@ -1,0 +1,108 @@
+{
+  "project_title": "An AI-Assisted Clinical Decision Support Framework Using Ensemble ML for Chronic Disease Prediction",
+  "disease_name": "Heart Disease",
+  "experiment_name": "Heart Disease Combined Dataset Experiment — Version 2",
+  "dataset_name": "heart_disease_dataset_45303.csv",
+  "dataset_record_count": 45303,
+  "input_feature_names": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "target_column": "target",
+  "target_encoding": {
+    "0": "No Heart Disease",
+    "1": "Heart Disease"
+  },
+  "selected_model_name": "Random Forest (Tuned)",
+  "model_parameters": "RandomForestClassifier(n_estimators=250, n_jobs=-1, random_state=42)",
+  "preprocessing": {
+    "transformed_feature_count": 22,
+    "imputation_strategy": {
+      "numerical": "SimpleImputer(strategy='median')",
+      "categorical": "SimpleImputer(strategy='most_frequent')"
+    },
+    "encoding_strategy": "OneHotEncoder(handle_unknown='ignore', sparse_output=False) on nominal features; StandardScaler() on numeric & ordinal/binary features",
+    "scaling_strategy": "StandardScaler()"
+  },
+  "train_test_split": {
+    "train_rows": 36242,
+    "test_rows": 9061,
+    "stratify": true,
+    "random_state": 42
+  },
+  "selected_metrics": {
+    "Model": "Random Forest (Tuned)",
+    "CV_Acc": 0.978,
+    "CV_Acc_Std": 0.0018,
+    "CV_F1": 0.976,
+    "CV_F1_Std": 0.002,
+    "CV_ROC_AUC": 0.998,
+    "CV_ROC_AUC_Std": 0.0003,
+    "Test_Acc": 0.977,
+    "Test_Prec": 0.9748,
+    "Test_Rec": 0.9752,
+    "Test_F1": 0.975,
+    "Test_ROC_AUC": 0.9976,
+    "Test_PR_AUC": 0.9972,
+    "Test_Brier": 0.0178,
+    "Confusion_Matrix": [
+      [
+        4799,
+        105
+      ],
+      [
+        103,
+        4054
+      ]
+    ]
+  },
+  "top_shap_features": [
+    {
+      "feature": "thal",
+      "importance": 0.14629
+    },
+    {
+      "feature": "cp",
+      "importance": 0.14096
+    },
+    {
+      "feature": "ca",
+      "importance": 0.1086
+    },
+    {
+      "feature": "slope",
+      "importance": 0.07275
+    },
+    {
+      "feature": "exang",
+      "importance": 0.06266
+    }
+  ],
+  "xai_methods": [
+    "TreeExplainer",
+    "LIME (LimeTabularExplainer)"
+  ],
+  "model_creation_date_utc": "2026-12-24T16:31:49.534554+00:00",
+  "library_versions": {
+    "python": "3.13.1",
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "scikit_learn": "1.7.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "joblib": "1.5.1"
+  },
+  "flask_connected": false,
+  "disclaimer": "Academic research prototype only. Not medically validated."
+}

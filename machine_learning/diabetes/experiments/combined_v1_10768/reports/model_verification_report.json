@@ -1,0 +1,28 @@
+{
+  "status": "ALL_TESTS_PASSED",
+  "model_loaded": true,
+  "preprocessor_loaded": true,
+  "feature_count": 8,
+  "feature_order_verified": true,
+  "synthetic_predictions": [
+    {
+      "record": 1,
+      "pred": 0,
+      "p0": 0.9317,
+      "p1": 0.0683
+    },
+    {
+      "record": 2,
+      "pred": 1,
+      "p0": 0.0692,
+      "p1": 0.9308
+    }
+  ],
+  "reload_consistency_test_rows": 2154,
+  "invalid_input_rejections": [
+    "missing_feature",
+    "wrong_feature_count",
+    "non_numeric_value"
+  ],
+  "xai_outputs_verified": true
+}

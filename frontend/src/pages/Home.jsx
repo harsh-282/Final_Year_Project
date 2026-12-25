@@ -10,6 +10,8 @@ const DISEASE_MODULES = [
     title: "Heart Disease Prediction",
     description:
       "Cardiovascular risk assessment using Cleveland clinical attributes, preprocessing pipeline, and dedicated prediction endpoint.",
+    featureCount: "13 Cleveland Features",
+    modelLabel: "Logistic Regression",
     endpoint: "/api/heart/predict",
     routePath: "/heart-disease",
     status: "Module Ready",
@@ -20,6 +22,8 @@ const DISEASE_MODULES = [
     title: "Diabetes Prediction",
     description:
       "Metabolic screening module designed for verified PIMA glycemic features, ensemble modeling, and explainable outputs.",
+    featureCount: "8 PIMA Features",
+    modelLabel: "Random Forest + SHAP",
     endpoint: "/api/diabetes/predict",
     routePath: "/diabetes",
     status: "Module Ready",
@@ -30,6 +34,8 @@ const DISEASE_MODULES = [
     title: "Chronic Kidney Disease",
     description:
       "Renal function analysis supporting heterogeneous clinical attributes, imputation pipelines, and SHAP/LIME explanations.",
+    featureCount: "24 Clinical Features",
+    modelLabel: "Soft Voting Ensemble",
     endpoint: "/api/ckd/predict",
     routePath: "/ckd",
     status: "Module Ready",
